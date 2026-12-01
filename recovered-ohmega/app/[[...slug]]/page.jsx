@@ -265,6 +265,23 @@ function Home({t,lang}){return <>
             <ExtLink href={`/projects/${p.slug}`} className="workRowLink">{lang==="fr"?"Ouvrir l’étude de cas":"Open case study"} <span aria-hidden="true">↗</span></ExtLink>
           </div>
         </article>)}
+        <article className="workRow motionItem" key="aerovolt-preview" id="aerovolt-preview">
+          <div className="workRowIndex">{String(projects.length+1).padStart(2,"0")}</div>
+          <div className="workRowMain">
+            <p className="workField">{lang==="fr"?"Électrification aéronautique · Systèmes de puissance":"Aircraft electrification · Electrical power systems"}<span className="workProgressLabel">{lang==="fr"?"En développement":"In development"}</span></p>
+            <h3>AeroVolt — Aircraft Electrification</h3>
+          </div>
+          <p className="workRowSummary">{lang==="fr"?"Projet en cours pour le MathWorks Global Student Challenge 2026 (sujet 200). Un premier modèle intégré sous Simulink/Simscape permet d’étudier les architectures électriques embarquées, le stockage et la continuité d’alimentation. Les simulations initiales sont réalisées ; la commande et la validation se poursuivent.":"Ongoing project for the MathWorks Global Student Challenge 2026 (Project 200). An initial integrated Simulink/Simscape model explores aircraft electrical architectures, energy storage and power continuity. Initial simulations have been run; control development and validation are ongoing."}</p>
+          <div className="workRowMeta">
+            <div className="projectTags" aria-label={lang==="fr"?"Compétences et logiciels":"Skills and software"}>
+              <span className="projectTag">{lang==="fr"?"Systèmes de puissance":"Power systems"}</span>
+              <span className="projectTag">{lang==="fr"?"Électronique de puissance":"Power electronics"}</span>
+              <span className="projectTag toolTag">MATLAB / Simulink</span>
+            </div>
+            <p className="workField">{lang==="fr"?"Premier aperçu · Dépôt privé":"Early preview · Private repository"}</p>
+            <ExtLink href="https://github.com/mathworks/MATLAB-Simulink-Challenge-Project-Hub/tree/main/projects/Electrification%20of%20Aircraft" className="workRowLink">{lang==="fr"?"Sujet officiel MathWorks":"MathWorks challenge brief"}</ExtLink>
+          </div>
+        </article>
       </div>
       <div className="workArchive motionItem">
         <div><strong><AnimatedCount value={engineeringProjectTotal} suffix="+"/></strong><span>{lang==="fr"?"projets d’ingénierie":"engineering projects"}</span></div>
