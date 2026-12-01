@@ -268,7 +268,7 @@ function Home({t,lang}){return <>
         <article className="workRow motionItem" key="aerovolt-preview" id="aerovolt-preview">
           <div className="workRowIndex">{String(projects.length+1).padStart(2,"0")}</div>
           <div className="workRowMain">
-            <p className="workField">{lang==="fr"?"Électrification aéronautique · Systèmes de puissance":"Aircraft electrification · Electrical power systems"}<span className="workProgressLabel aeroOngoing" aria-label={lang==="fr"?"Projet en cours":"Project ongoing"}><span className="aeroOngoingDot" aria-hidden="true"/>ONGOING</span></p>
+            <p className="workField">{lang==="fr"?"Électrification aéronautique · Systèmes de puissance":"Aircraft electrification · Electrical power systems"}<span className="workProgressLabel aeroOngoing" aria-label={lang==="fr"?"Projet en cours":"Project ongoing"}><span className="aeroOngoingDot" aria-hidden="true"/>{lang==="fr"?"EN DÉVELOPPEMENT":"IN DEVELOPMENT"}</span></p>
             <h3>AeroVolt — Aircraft Electrification</h3>
           </div>
           <div className="aeroPreviewSummary"><p className="workRowSummary">{lang==="fr"?"Projet en cours pour le MathWorks Global Student Challenge 2026 (sujet 200). Un premier modèle intégré sous Simulink/Simscape permet d’étudier les architectures électriques embarquées, le stockage et la continuité d’alimentation. Les simulations initiales sont réalisées ; la commande et la validation se poursuivent.":"Ongoing project for the MathWorks Global Student Challenge 2026 (Project 200). An initial integrated Simulink/Simscape model explores aircraft electrical architectures, energy storage and power continuity. Initial simulations have been run; control development and validation are ongoing."}</p>
