@@ -249,24 +249,8 @@ function Home({t,lang}){return <>
 
     <Section id="projects" title={lang==="fr"?"Projets sélectionnés":"Selected Work"} subtitle={lang==="fr"?`Une sélection parmi plus de ${engineeringProjectTotal} projets`:`A selection from ${engineeringProjectTotal}+ engineering projects`}>
       <div className="workList">
-        {projects.map(p=><article className="workRow motionItem" key={p.slug}>
-          <div className="workRowIndex">{p.no}</div>
-          <div className="workRowMain">
-            <p className="workField">{p.field[lang]}{p.stage ? <span className="workProgressLabel">{p.stage[lang]}</span> : null}</p>
-            <h3><ExtLink href={`/projects/${p.slug}`} className="titleLink">{p.title}</ExtLink></h3>
-          </div>
-          <p className="workRowSummary">{p.body[lang]}</p>
-          <div className="workRowMeta">
-            <div className="projectTags" aria-label={lang==="fr"?"Compétences et logiciels":"Skills and software"}>
-              {projectTags[p.slug]?.skills[lang].slice(0,2).map(tag=><span className="projectTag" key={`skill-${tag}`}>{tag}</span>)}
-              {projectTags[p.slug]?.tools.slice(0,1).map(tag=><span className="projectTag toolTag" key={`tool-${tag}`}>{tag}</span>)}
-            </div>
-            {sceneForProject(p.slug) && <a className="workAnimationLink" href={`/univers#${sceneForProject(p.slug).id}`} aria-label={`${lang==="fr"?"Animation 3D":"3D animation"} — ${p.title}`}>{lang==="fr"?"Animation 3D interactive":"Interactive 3D animation"}</a>}
-            <ExtLink href={`/projects/${p.slug}`} className="workRowLink">{lang==="fr"?"Ouvrir l’étude de cas":"Open case study"} <span aria-hidden="true">↗</span></ExtLink>
-          </div>
-        </article>)}
         <article className="workRow motionItem" key="aerovolt-preview" id="aerovolt-preview">
-          <div className="workRowIndex">{String(projects.length+1).padStart(2,"0")}</div>
+          <div className="workRowIndex">01</div>
           <div className="workRowMain">
             <p className="workField">{lang==="fr"?"Électrification aéronautique · Systèmes de puissance":"Aircraft electrification · Electrical power systems"}<span className="workProgressLabel aeroOngoing" aria-label={lang==="fr"?"Projet en cours":"Project ongoing"}><span className="aeroOngoingDot" aria-hidden="true"/>{lang==="fr"?"EN DÉVELOPPEMENT":"IN DEVELOPMENT"}</span></p>
             <h3>AeroVolt — Aircraft Electrification</h3>
@@ -308,6 +292,22 @@ function Home({t,lang}){return <>
             <ExtLink href="https://github.com/mathworks/MATLAB-Simulink-Challenge-Project-Hub/tree/main/projects/Electrification%20of%20Aircraft" className="workRowLink">{lang==="fr"?"Sujet officiel MathWorks":"MathWorks challenge brief"}</ExtLink>
           </div>
         </article>
+        {projects.map((p,index)=><article className="workRow motionItem" key={p.slug}>
+          <div className="workRowIndex">{String(index+2).padStart(2,"0")}</div>
+          <div className="workRowMain">
+            <p className="workField">{p.field[lang]}{p.stage ? <span className="workProgressLabel">{p.stage[lang]}</span> : null}</p>
+            <h3><ExtLink href={`/projects/${p.slug}`} className="titleLink">{p.title}</ExtLink></h3>
+          </div>
+          <p className="workRowSummary">{p.body[lang]}</p>
+          <div className="workRowMeta">
+            <div className="projectTags" aria-label={lang==="fr"?"Compétences et logiciels":"Skills and software"}>
+              {projectTags[p.slug]?.skills[lang].slice(0,2).map(tag=><span className="projectTag" key={`skill-${tag}`}>{tag}</span>)}
+              {projectTags[p.slug]?.tools.slice(0,1).map(tag=><span className="projectTag toolTag" key={`tool-${tag}`}>{tag}</span>)}
+            </div>
+            {sceneForProject(p.slug) && <a className="workAnimationLink" href={`/univers#${sceneForProject(p.slug).id}`} aria-label={`${lang==="fr"?"Animation 3D":"3D animation"} — ${p.title}`}>{lang==="fr"?"Animation 3D interactive":"Interactive 3D animation"}</a>}
+            <ExtLink href={`/projects/${p.slug}`} className="workRowLink">{lang==="fr"?"Ouvrir l’étude de cas":"Open case study"} <span aria-hidden="true">↗</span></ExtLink>
+          </div>
+        </article>)}
       </div>
       <div className="workArchive motionItem">
         <div><strong><AnimatedCount value={engineeringProjectTotal} suffix="+"/></strong><span>{lang==="fr"?"projets d’ingénierie":"engineering projects"}</span></div>
