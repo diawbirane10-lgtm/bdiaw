@@ -268,10 +268,36 @@ function Home({t,lang}){return <>
         <article className="workRow motionItem" key="aerovolt-preview" id="aerovolt-preview">
           <div className="workRowIndex">{String(projects.length+1).padStart(2,"0")}</div>
           <div className="workRowMain">
-            <p className="workField">{lang==="fr"?"Électrification aéronautique · Systèmes de puissance":"Aircraft electrification · Electrical power systems"}<span className="workProgressLabel">{lang==="fr"?"En développement":"In development"}</span></p>
+            <p className="workField">{lang==="fr"?"Électrification aéronautique · Systèmes de puissance":"Aircraft electrification · Electrical power systems"}<span className="workProgressLabel aeroOngoing" aria-label={lang==="fr"?"Projet en cours":"Project ongoing"}><span className="aeroOngoingDot" aria-hidden="true"/>ONGOING</span></p>
             <h3>AeroVolt — Aircraft Electrification</h3>
           </div>
-          <p className="workRowSummary">{lang==="fr"?"Projet en cours pour le MathWorks Global Student Challenge 2026 (sujet 200). Un premier modèle intégré sous Simulink/Simscape permet d’étudier les architectures électriques embarquées, le stockage et la continuité d’alimentation. Les simulations initiales sont réalisées ; la commande et la validation se poursuivent.":"Ongoing project for the MathWorks Global Student Challenge 2026 (Project 200). An initial integrated Simulink/Simscape model explores aircraft electrical architectures, energy storage and power continuity. Initial simulations have been run; control development and validation are ongoing."}</p>
+          <div className="aeroPreviewSummary"><p className="workRowSummary">{lang==="fr"?"Projet en cours pour le MathWorks Global Student Challenge 2026 (sujet 200). Un premier modèle intégré sous Simulink/Simscape permet d’étudier les architectures électriques embarquées, le stockage et la continuité d’alimentation. Les simulations initiales sont réalisées ; la commande et la validation se poursuivent.":"Ongoing project for the MathWorks Global Student Challenge 2026 (Project 200). An initial integrated Simulink/Simscape model explores aircraft electrical architectures, energy storage and power continuity. Initial simulations have been run; control development and validation are ongoing."}</p>
+            <div className="aeroEarlyResults">
+              <p className="aeroResultsLabel">{lang==="fr"?"Premiers résultats · Simulation · 30 nov. 2026":"First results · Simulation · Nov. 30, 2026"}</p>
+              <p>{lang==="fr"?"Profil de mission simulé de 75 km — énergie consommée à service modélisé égal :":"75 km simulated mission — energy consumption at equal modeled service:"}</p>
+              <dl className="aeroResultsGrid">
+                {[["DC","216.65"],["AC","219.64"],[lang==="fr"?"Mixte":"Mixed","218.50"]].map(([label,value])=><div key={label}><dt>{label}</dt><dd>{lang==="fr"?value.replace(".",","):value} <small>kWh</small></dd></div>)}
+              </dl>
+              <p>{lang==="fr"?"En simulation de double perte de source, tension minimale des deux zones 28 V : 26,84 / 26,85 V.":"In a simulated double source-loss scenario, minimum voltage across the two 28 V zones: 26.84 / 26.85 V."}</p>
+              <p className="aeroResultsNote">{lang==="fr"?"Résultats provisoires, dépendants du modèle et susceptibles d’évoluer. Validation matérielle non réalisée.":"Preliminary, model-dependent results; subject to revision. No hardware validation yet."}</p>
+            </div>
+          </div>
+          <style>{`
+            #aerovolt-preview .aeroOngoing{display:inline-flex;align-items:center;gap:6px;color:#b45309;font-weight:800;white-space:nowrap}
+            #aerovolt-preview .aeroOngoingDot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#f97316;flex:none;animation:aeroOngoingPulse 1.8s ease-in-out infinite}
+            @keyframes aeroOngoingPulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(249,115,22,.25)}50%{opacity:.4;box-shadow:0 0 0 4px rgba(249,115,22,.10)}}
+            @media(prefers-reduced-motion:reduce){#aerovolt-preview .aeroOngoingDot{animation:none}}
+            #aerovolt-preview .aeroPreviewSummary{min-width:0}
+            #aerovolt-preview .aeroEarlyResults{margin-top:12px;padding-top:10px;border-top:1px solid rgba(127,127,127,.3);font-size:12px;line-height:1.5}
+            #aerovolt-preview .aeroEarlyResults p{margin:0 0 7px}
+            #aerovolt-preview .aeroResultsLabel{font-weight:750;text-transform:uppercase;letter-spacing:.04em}
+            #aerovolt-preview .aeroResultsGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:8px 0 10px}
+            #aerovolt-preview .aeroResultsGrid div{border-left:2px solid #f97316;padding-left:6px;min-width:0}
+            #aerovolt-preview .aeroResultsGrid dt{font-size:10px;font-weight:700}
+            #aerovolt-preview .aeroResultsGrid dd{margin:0;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+            #aerovolt-preview .aeroResultsGrid small{font-size:10px;font-weight:500}
+            #aerovolt-preview .aeroResultsNote{font-size:11px;opacity:.82}
+          `}</style>
           <div className="workRowMeta">
             <div className="projectTags" aria-label={lang==="fr"?"Compétences et logiciels":"Skills and software"}>
               <span className="projectTag">{lang==="fr"?"Systèmes de puissance":"Power systems"}</span>
