@@ -5,6 +5,7 @@ const pages = [
   { path: '/', changeFrequency: 'weekly', priority: 1 },
   { path: '/univers', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/research/grid-forming-vsm-hvdc-bess', changeFrequency: 'monthly', priority: 0.8 },
+  { path: '/research/synthetic-inertia-hvdc-wind-bess', changeFrequency: 'monthly', priority: 0.8 },
   ...projects.map(project => ({
     path: `/projects/${project.slug}`,
     changeFrequency: project.stage ? 'weekly' : 'monthly',
