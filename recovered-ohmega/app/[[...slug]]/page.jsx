@@ -22,6 +22,18 @@ const researchAbstracts={
 };
 
 const researchPublications={
+  "synthetic-inertia-hvdc-wind-bess":{
+    key:"iet",
+    type:{en:"Book chapter",fr:"Chapitre d’ouvrage"},
+    status:{en:"Accepted for publication · Forthcoming",fr:"Accepté pour publication · À paraître"},
+    title:"Risk-Aware Co-Design of Synthetic Inertia and Battery Support for HVDC-Connected Wind Power Plants under Grid and Wind Uncertainty",
+    venue:{en:"The Institution of Engineering and Technology (IET) · Cybersecurity and Control of Microgrids with Wind, PV, and Battery Systems · Chapter 9 · Edited by Prof. Badre Bossoufi",fr:"The Institution of Engineering and Technology (IET) · Cybersecurity and Control of Microgrids with Wind, PV, and Battery Systems · Chapitre 9 · Sous la direction du Prof. Badre Bossoufi"},
+    abstract:{en:"Replacing synchronous generation with converter-interfaced wind, solar, and storage resources reduces the natural kinetic response available after a power imbalance. Offshore wind power plants connected via voltage-source converter (VSC) high-voltage direct current (HVDC) links can provide fast active power. Still, the available support is spread across different physical reserves. Wind rotors, the HVDC link, and battery storage differ in response speed, usable energy, recovery behavior, and sensitivity to weak-grid conditions. A controller tuned at one operating point may therefore improve the frequency nadir while drawing excessive rotor energy, depressing direct current (DC) voltage, or using battery energy inefficiently. This chapter develops a reduced-order, risk-aware co-design framework for an aggregated Type-4 offshore wind power plant, a VSC-HVDC link, and an alternating current (AC)-coupled battery energy storage system (BESS). The nonlinear model retains grid frequency, primary response, rotor speed, wind-power actuation, DC-link energy, HVDC transfer, battery power, state of charge, and filtered frequency measurement. Three strategies are assessed: an uncoordinated reference, fixed supplementary gains, and an adaptive controller whose wind, HVDC, and battery participation changes with rotor reserve, DC-voltage headroom, state of charge, converter margin, and grid strength. The gain vector is selected by minimizing expected composite loss together with conditional value-at-risk (CVaR). Numerical linearization, Jacobian eigenvalues, and spectral abscissa maps are used for local stability screening, while Latin-hypercube Monte Carlo scenarios quantify performance under uncertainty. In the reported 120-scenario validation, the adaptive strategy reduces mean loss by 10.4% and 90%-CVaR by 6.4% relative to fixed gains, with no violations of the sampled constraint. The results also reveal a practical trade-off: faster frequency containment requires greater use of kinetic and battery energy and may reduce the local damping margin.",fr:"Le remplacement de la production synchrone par des ressources éoliennes, solaires et de stockage interfacées par des convertisseurs réduit la réponse cinétique naturelle disponible après un déséquilibre de puissance. Les parcs éoliens offshore raccordés par des liaisons à courant continu haute tension (HVDC) à convertisseurs de source de tension (VSC) peuvent fournir rapidement de la puissance active. Cependant, le soutien disponible se répartit entre différentes réserves physiques. Les rotors éoliens, la liaison HVDC et le stockage par batteries diffèrent par leur vitesse de réponse, leur énergie utilisable, leur comportement lors de la récupération et leur sensibilité aux réseaux faibles. Un contrôleur réglé pour un seul point de fonctionnement peut ainsi améliorer le nadir de fréquence tout en prélevant une énergie rotorique excessive, en abaissant la tension continue ou en utilisant inefficacement l’énergie des batteries. Ce chapitre développe un cadre de co-conception à ordre réduit intégrant le risque pour un parc éolien offshore agrégé de type 4, une liaison VSC-HVDC et un système de stockage d’énergie par batteries (BESS) couplé côté alternatif. Le modèle non linéaire conserve la fréquence du réseau, la réponse primaire, la vitesse rotorique, l’actionnement de la puissance éolienne, l’énergie du bus continu, le transfert HVDC, la puissance de la batterie, son état de charge et la mesure filtrée de fréquence. Trois stratégies sont évaluées : une référence non coordonnée, des gains supplémentaires fixes et un contrôleur adaptatif dont la participation de l’éolien, du HVDC et du stockage varie selon la réserve rotorique, la marge de tension continue, l’état de charge, la marge du convertisseur et la robustesse du réseau. Le vecteur de gains est déterminé en minimisant la perte composite espérée et la valeur à risque conditionnelle (CVaR). La linéarisation numérique, les valeurs propres du Jacobien et les cartes d’abscisse spectrale servent à évaluer la stabilité locale, tandis que des scénarios Monte-Carlo par hypercube latin quantifient les performances sous incertitude. Dans la validation sur 120 scénarios, la stratégie adaptative réduit la perte moyenne de 10,4 % et la CVaR à 90 % de 6,4 % par rapport aux gains fixes, sans violation de la contrainte dans les scénarios échantillonnés. Les résultats mettent également en évidence un compromis pratique : une maîtrise plus rapide de la fréquence nécessite davantage d’énergie cinétique et de stockage et peut réduire la marge d’amortissement local."},
+    logo:"/iet-logo.png",
+    logoAlt:"The Institution of Engineering and Technology (IET) logo",
+    publisherUrl:"https://www.theiet.org/",
+    publisherLabel:{en:"IET website",fr:"Site de l’IET"}
+  },
   "grid-forming-vsm-hvdc-bess":{
     key:"juri",
     type:{en:"Journal article",fr:"Article de revue"},
@@ -263,19 +275,19 @@ function Home({t,lang}){return <>
 
     <Section id="research" title={lang==="fr"?"Recherche":"Research"} subtitle={lang==="fr"?"Publications sélectionnées":"Selected publications"}>
       <div className="researchList">
-        <article className="researchFeature motionItem juriPublication">
-          <div className="researchBrand"><a href={juri} target="_blank" rel="noreferrer"><img src={logos.juri} alt="Journal of Undergraduate Research International logo"/></a></div>
+        {Object.entries(researchPublications).map(([slug,publication])=><article key={slug} className={`researchFeature motionItem ${publication.key}Publication`}>
+          <div className="researchBrand"><a href={publication.publisherUrl} target="_blank" rel="noreferrer"><img src={publication.logo} alt={publication.logoAlt}/></a></div>
           <div className="researchContent">
-            <p className="meta">{lang==="fr"?"Accepté pour publication · DOI à venir":"Accepted for publication · DOI forthcoming"}</p>
-            <h3>Grid-Forming Virtual Synchronous Machine Control with Battery Storage for Frequency Stability in Multiterminal High-Voltage Direct-Current Systems</h3>
-            <ExtLink href="/research/grid-forming-vsm-hvdc-bess" className="abstractPageLink">{lang==="fr"?"Voir l’abstract":"View abstract"} <span aria-hidden="true">↗</span></ExtLink>
-            <p className="journal">{t.research.meta}</p>
+            <p className="meta">{publication.key==="juri"?publication.status[lang]:publication.type[lang]+" · "+publication.status[lang]}</p>
+            <h3>{publication.title}</h3>
+            <ExtLink href={`/research/${slug}`} className="abstractPageLink">{lang==="fr"?"Voir l’abstract":"View abstract"} <span aria-hidden="true">↗</span></ExtLink>
+            <p className="journal">{publication.key==="juri"?t.research.meta:publication.venue[lang]}</p>
             <nav className="researchActions">
-              <ExtLink href={juri}>{t.research.link}</ExtLink>
+              <ExtLink href={publication.publisherUrl}>{publication.key==="juri"?t.research.link:publication.publisherLabel[lang]}</ExtLink>
               <ExtLink href={orcid}>ORCID 0009-0003-4015-7854</ExtLink>
             </nav>
           </div>
-        </article>
+        </article>)}
       </div>
     </Section>
 
