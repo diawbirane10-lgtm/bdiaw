@@ -15,11 +15,11 @@ const publicName = 'Birane DIAW';
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${publicName} — Electrical Engineering & Intelligent Systems`,
+    default: `${publicName} — Electrical Power Systems & Control Systems Engineering`,
     template: `%s | ${publicName}`,
   },
   description:
-    `Electrical engineering portfolio of ${publicName}: power systems, smart grids, HVDC/HVAC, grid-forming control, renewable energy, industrial automation, digital twins and embedded systems.`,
+    `Engineering portfolio of ${publicName}, Electrical Engineering and Intelligent Systems student at EMSI: electrical power systems, advanced control, power electronics, electrification, industrial automation and applied AI.`,
   authors: [{ name: 'Birane DIAW', url: siteUrl }],
   creator: 'Birane DIAW',
   publisher: 'Birane DIAW',
@@ -29,18 +29,18 @@ export const metadata = {
   openGraph: {
     type: 'profile',
     url: siteUrl,
-    siteName: `${publicName} — OHMEGA`,
-    title: `${publicName} — Electrical Engineering & Intelligent Systems`,
+    siteName: `${publicName} — BD`,
+    title: `${publicName} — Electrical Power Systems & Control Systems Engineering`,
     description:
-      'Power systems, HVDC/HVAC, smart grids, control, automation, digital twins and embedded electronics.',
-    images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: `OHMEGA — ${publicName}` }],
+      'Engineering portfolio and research in electrical power systems, advanced control, power electronics, electrification and industrial automation.',
+    images: [{ url: '/opengraph-image?brand=bd', width: 1200, height: 630, alt: `BD — ${publicName}: Electrical Power Systems & Control Systems Engineering` }],
   },
   twitter: {
-    card: 'summary',
-    title: `${publicName} — Electrical Engineering & Intelligent Systems`,
+    card: 'summary_large_image',
+    title: `${publicName} — Electrical Power Systems & Control Systems Engineering`,
     description:
-      'Power systems, HVDC/HVAC, smart grids, control, automation, digital twins and embedded electronics.',
-    images: ['/opengraph-image'],
+      'Engineering portfolio and research in electrical power systems, advanced control, power electronics, electrification and industrial automation.',
+    images: ['/opengraph-image?brand=bd'],
   },
   icons: {
     icon: '/icon.svg',
@@ -65,7 +65,7 @@ const profileJsonLd = [
     '@type': 'WebSite',
     '@id': siteUrl + '/#website',
     url: siteUrl,
-    name: 'Birane DIAW — OHMEGA',
+    name: 'Birane DIAW — BD',
     inLanguage: 'en',
     publisher: {
       '@type': 'Person',
@@ -130,6 +130,8 @@ const profileJsonLd = [
       knowsAbout: [
         'Electrical engineering',
         'Power systems',
+        'Control systems engineering',
+        'Power electronics',
         'Smart grids',
         'HVDC',
         'HVAC',
