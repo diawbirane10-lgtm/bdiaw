@@ -1,1 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#151515"/><text x="32" y="45" text-anchor="middle" font-size="42" fill="#fff" font-family="Georgia,serif">Ω</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#151515"/><g transform="translate(5.6 12.8) scale(.6)" stroke="#fff" stroke-width="5.8" fill="none" stroke-linejoin="miter"><path d="M8 54 V10 H26 L38 21 L26 32 H8 M26 32 L40 43 L26 54 H8"/><path d="M49 10 H62 L79 27 V37 L62 54 H49 V10"/></g></svg>
