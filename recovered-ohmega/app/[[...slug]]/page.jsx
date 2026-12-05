@@ -123,7 +123,7 @@ function Top({t,lang,setLang,navOpen,setNavOpen}){
   const navTargets=["/#about","/#projects","/#research","/#experience","/#contact"];
   const navItems=[...t.nav.slice(0,4).map((label,i)=>({label,href:navTargets[i]})),{label:"Certifications",href:"/#certifications"},{label:t.nav[4],href:navTargets[4]}];
   return <div className="topbar">
-    <a className="brand" href="/"><span className="brandMark" aria-hidden="true">Ω</span><span className="brandText">OHMEGA</span></a>
+    <a className="brand" href="/" aria-label="Birane DIAW — BD"><span className="brandMark" aria-hidden="true"><svg viewBox="0 0 88 64" width="76%" height="76%" aria-hidden="true" focusable="false" style={{display:"block",flexShrink:0}}><g stroke="currentColor" strokeWidth="5" fill="none" strokeLinejoin="miter"><path d="M8 54 V10 H26 L38 21 L26 32 H8 M26 32 L40 43 L26 54 H8"/><path d="M49 10 H62 L79 27 V37 L62 54 H49 V10"/></g></svg></span></a>
     <nav className="topNavDesktop" aria-label={lang==="fr"?"Navigation du portfolio":"Portfolio navigation"}>
       {navItems.map(({label,href})=><a href={href} key={href}>{label}</a>)}
     </nav>
@@ -425,7 +425,7 @@ function Home({t,lang}){return <>
         </div>
       </section>
       <div className="footerBottom">
-        <a className="footerBrand" href="#top" aria-label={lang==="fr"?"Retour en haut":"Back to top"}><span className="footerOmega">Ω</span><span>OHMEGA</span></a>
+        <a className="footerBrand" href="#top" aria-label={lang==="fr"?"Retour en haut":"Back to top"}><span className="footerOmega" aria-hidden="true"><svg viewBox="0 0 88 64" width="76%" height="76%" aria-hidden="true" focusable="false" style={{display:"block",flexShrink:0}}><g stroke="currentColor" strokeWidth="5" fill="none" strokeLinejoin="miter"><path d="M8 54 V10 H26 L38 21 L26 32 H8 M26 32 L40 43 L26 54 H8"/><path d="M49 10 H62 L79 27 V37 L62 54 H49 V10"/></g></svg></span></a>
         <nav className="contactLinks" aria-label="Professional profiles">
           <a href={mail} aria-label="Email">
             <span className="contactIcon brandIcon gmailIcon" aria-hidden="true">
