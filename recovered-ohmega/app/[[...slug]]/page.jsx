@@ -319,7 +319,7 @@ function ProjectDetail({project,t,lang}) {
   <div className="smartSenseGalleryHeading">
     <p className="category">{lang==="fr"?"DOCUMENTATION DE CONCEPTION":"ENGINEERING DESIGN DOCUMENTATION"}</p>
     <h2>{isCircuitFlow?(lang==="fr"?"Les 14 folios électriques":"All 14 electrical schematic sheets"):(lang==="fr"?"Schémas électroniques et routage PCB":"Electronic schematics & PCB layout")}</h2>
-    <p>{isCircuitFlow?(lang==="fr"?"Rendus vectoriels du fichier QET réel. Chaque folio est consultable en grand. Les exemples proviennent du projet libre qet-simulador.":"Vector views of the actual QET file. Each sheet opens at full size. Examples derive from the open-source qet-simulador project."):(lang==="fr"?"Vues issues des fichiers CAO KiCad. Elles illustrent la conception en cours et ne constituent pas des photographies du matériel fabriqué.":"Figures derived from KiCad CAD files. These document ongoing design, not photographs of assembled hardware.")}</p>
+    <p>{isCircuitFlow?(lang==="fr"?"Rendus vectoriels du dossier électrique CircuitFlow. Chaque folio est consultable en grand, avec ses connexions et repères.":"Vector views of the CircuitFlow electrical project. Each sheet opens at full size, including connections and component references."):(lang==="fr"?"Vues issues des fichiers CAO KiCad. Elles illustrent la conception en cours et ne constituent pas des photographies du matériel fabriqué.":"Figures derived from KiCad CAD files. These document ongoing design, not photographs of assembled hardware.")}</p>
   </div>
   <div className="smartSenseGalleryGrid">
     {!isCircuitFlow && <figure className="smartSenseGalleryItem smartSenseCoverCard">
