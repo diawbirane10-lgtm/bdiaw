@@ -156,21 +156,21 @@ export const projects = [
     "fr": "Un schéma seul ne prouve pas le bon fonctionnement des relais, verrouillages et temporisations. Vérifier les séquences avant câblage peut aider à repérer des erreurs logiques, former les techniciens et préparer le dépannage."
   },
   "solution": {
-    "en": "Extend an existing open-source simulator to support a single QElectroTech file containing 13 circuits across 14 sheets (source credits in the CircuitFlow repository). Isolate each circuit, preserve linked power/control sheets and use Python and JavaScript logic engines to explore switching states.",
-    "fr": "Adapter un simulateur open source existant à un fichier QElectroTech regroupant 13 circuits sur 14 folios (crédits dans le dépôt CircuitFlow). Isoler les circuits, conserver les liaisons puissance/commande et exploiter les moteurs logiques Python et JavaScript pour explorer les états de commutation."
+    "en": "CircuitFlow combines a unified QElectroTech project of 13 circuits across 14 sheets with a dedicated circuit-selection layer and open-source Python and JavaScript logic engines. It preserves power/control links and enables independent functional testing of each supported circuit.",
+    "fr": "CircuitFlow réunit 13 circuits sur 14 folios QElectroTech, une couche dédiée de sélection des circuits et des moteurs logiques open source en Python et JavaScript. Il conserve les liaisons puissance/commande et permet de tester indépendamment le fonctionnement des circuits pris en charge."
   },
   "steps": {
     "en": [
-      "Consolidate and localize the 13 upstream circuit examples.",
-      "Implement circuit selection, isolation and cross-reference checks.",
-      "Compare the states obtained by both engines against reference scenarios.",
-      "Render each of the 14 actual schematic sheets."
+      "Assemble a unified electrical project with 13 circuit groups and 14 schematic sheets.",
+      "Develop the multi-sheet selection and isolation layer, preserving electrical connections and cross-references.",
+      "Integrate interactive logic simulation and compare Python and JavaScript results across 12 reference scenarios.",
+      "Generate individual vector views of all 14 sheets for inspection and technical documentation."
     ],
     "fr": [
-      "Regrouper et franciser les 13 exemples amont.",
-      "Implémenter la sélection, l’isolation et le contrôle des références croisées.",
-      "Comparer les états des deux moteurs aux scénarios de référence.",
-      "Rendre chacun des 14 folios réels consultable séparément."
+      "Constituer un dossier électrique unifié de 13 circuits et 14 folios.",
+      "Développer la sélection et l’isolation multifolio en préservant les connexions électriques et les références croisées.",
+      "Intégrer la simulation logique interactive et comparer les résultats Python et JavaScript sur 12 scénarios de référence.",
+      "Produire les vues vectorielles individuelles des 14 folios pour la consultation et la documentation technique."
     ]
   },
   "discussion": {
