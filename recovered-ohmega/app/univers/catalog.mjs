@@ -21,7 +21,7 @@ export const scenes = [
     "eyebrow": "Du schéma à la commande",
     "title": "Vérifier la logique avant le câblage.",
     "text": "Explorer une chaîne de démarrage direct et observer le principe de l’alimentation du moteur après fermeture du contacteur.",
-    "caption": "Vue 3D de principe d’un départ moteur : l’animation illustre une commande marche/arrêt, sans calcul physique ni géométrie d’une armoire fabriquée. Les 14 folios réels figurent dans l’étude.",
+    "caption": "Vue 3D schématique des folios 03.1 et 03.2 : Q1, Q2, alimentation 24 V CC, K1, F1, S0, S1 et M1. Les états logiques suivent un modèle dédié vérifié contre les essais CircuitFlow ; ni calcul physique ni plan de câblage d’armoire.",
     "status": "Prototype logiciel · essais de logique · aucune qualification industrielle",
     "points": [
       "Protection",
@@ -34,7 +34,7 @@ export const scenes = [
     "eyebrow": "From schematic to control logic",
     "title": "Check the logic before wiring.",
     "text": "Explore a direct-on-line motor starter and see how closing the contactor permits motor operation.",
-    "caption": "Conceptual 3D motor feeder: the animation illustrates start/stop control, not a physical calculation or the geometry of a built panel. The case study contains the actual 14 sheets.",
+    "caption": "Schematic 3D view of sheets 03.1 and 03.2: Q1, Q2, 24 V DC supply, K1, F1, S0, S1 and M1. A dedicated logic model checked against CircuitFlow tests drives the states; no physical calculation or panel wiring drawing.",
     "status": "Software prototype · logic tests · no industrial qualification",
     "points": [
       "Protection",
