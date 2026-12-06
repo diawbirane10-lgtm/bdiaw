@@ -52,13 +52,13 @@ export async function generateMetadata({ params }) {
       url: siteUrl + path,
       title: project.title,
       description: project.description,
-      images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'OHMEGA — Birane DIAW' }],
+      images: [{ url: '/opengraph-image?brand=bd', width: 1200, height: 630, alt: 'BD — Birane DIAW' }],
     },
     twitter: {
-      card: 'summary',
+      card: 'summary_large_image',
       title: project.title,
       description: project.description,
-      images: ['/opengraph-image'],
+      images: ['/opengraph-image?brand=bd'],
     },
   };
 }
@@ -111,7 +111,7 @@ export default async function ProjectSeoLayout({ children, params }) {
             {
               '@type': 'ListItem',
               position: 1,
-              name: 'Birane DIAW — OHMEGA',
+              name: 'Birane DIAW — BD',
               item: siteUrl + '/',
             },
             {
