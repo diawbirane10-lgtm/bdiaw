@@ -35,18 +35,19 @@ export const metadata = {
     title: `${publicName} — Electrical Power Systems & Control Systems Engineering`,
     description:
       'Engineering portfolio and research in electrical power systems, advanced control, power electronics, electrification and industrial automation.',
-    images: [{ url: '/opengraph-image?brand=bd', width: 1200, height: 630, alt: `BD — ${publicName}: Electrical Power Systems & Control Systems Engineering` }],
+    images: [{ url: '/bd-share-v2.png', width: 1200, height: 630, alt: `BD — ${publicName}: Electrical Power Systems & Control Systems Engineering` }],
   },
   twitter: {
     card: 'summary_large_image',
     title: `${publicName} — Electrical Power Systems & Control Systems Engineering`,
     description:
       'Engineering portfolio and research in electrical power systems, advanced control, power electronics, electrification and industrial automation.',
-    images: ['/opengraph-image?brand=bd'],
+    images: ['/bd-share-v2.png'],
   },
   icons: {
-    icon: '/icon.svg',
-    apple: '/icon.svg',
+    icon: [{url:'/bd-icon-v2.png',type:'image/png',sizes:'48x48'},{url:'/bd-mark-v2.svg',type:'image/svg+xml'}],
+    shortcut: '/favicon.ico',
+    apple: [{url:'/apple-touch-icon.png?v=bd2',sizes:'180x180',type:'image/png'}],
   },
   robots: {
     index: true,
