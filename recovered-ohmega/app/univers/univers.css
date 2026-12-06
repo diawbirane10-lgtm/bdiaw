@@ -34,3 +34,5 @@
 .u-project-select{display:none;min-height:44px;max-width:230px;min-width:0;padding:8px 30px 8px 12px;color:#102f4c;background:#fff;border:1px solid #b9cddd;font:14px/1.4 inherit}
 @media(max-width:1050px){.u-universe .u-chapter-links{display:none}.u-project-select{display:block}.u-chapter-nav{max-width:calc(100% - 24px)}}
 @media(min-width:1051px){.u-chapter-nav button{padding-inline:11px}}
+
+.u-universe .u-scene-frame{grid-template-columns:minmax(0,.65fr) minmax(0,1.35fr);gap:24px 3.5vw}.u-universe .u-live-scene{border:0;background:#fff}.u-universe .u-viewport .u-live-canvas{height:clamp(330px,40vw,500px)}.u-research-exhibits{max-width:1250px}.u-research-item{padding:36px 0;border-top:1px solid #d0dce7;margin-top:28px}.u-research-item .bd-engineering-demo{margin:16px 0}.u-universe .u-scene-copy h2{font-size:clamp(50px,5.7vw,94px)}@media(max-width:720px){.u-universe .u-scene-copy h2{font-size:57px}.u-research-item{padding:24px 0}}
