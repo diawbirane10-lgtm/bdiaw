@@ -144,3 +144,59 @@ export function driveWorld(world) {
     energy(time);switchA.material.color.set(action?C.blue:C.gold);switchB.material.color.set(action?C.gold:C.blue);marker.visible=true;
   };
 }
+
+
+// CircuitFlow: conceptual direct-on-line motor feeder. This is an illustrative
+// start/stop sequence, not a numerical solver or a wiring-ready cabinet.
+export function circuitFlowWorld(world) {
+  const navy=mat(C.navy), metal=mat(C.metal), light=mat(C.white), dark=mat(0x303f49);
+  const rail=mat(0x9bafbf), copper=mat(0xb77541);
+  const panel=new THREE.Group(); panel.position.set(-1.8,0,-.45); world.add(panel);
+  box(panel,[3.7,3.0,.14],[0,1.66,-.28],mat(0xe5edf2));
+  box(panel,[3.4,.13,.10],[0,2.25,-.12],rail);
+  box(panel,[3.4,.13,.10],[0,1.05,-.12],rail);
+  const devices=[];
+  for(const [i,x] of [-1.02,0,1.02].entries()){
+    const g=new THREE.Group();g.position.set(x,1.72,0);panel.add(g);
+    box(g,[.82,1.1,.56],[0,0,.18],i===1?dark:light);
+    box(g,[.66,.27,.06],[0,.27,.49],i===1?navy:mat(0xbed1df));
+    for(const k of [-.22,0,.22]){
+      for(const y of [-.44,.44]){
+        box(g,[.15,.13,.07],[k,y,.48],metal);
+        cyl(g,.035,.055,[k,y,.53],dark).rotation.x=Math.PI/2;
+      }
+    }
+    devices.push(g);
+  }
+  const contact=box(devices[1],[.46,.18,.08],[0,-.05,.51],mat(0xb2bac1));
+  const pilot=box(devices[1],[.12,.12,.05],[.25,.27,.54],mat(0x75828b));
+  const pushStart=cyl(panel,.105,.10,[-.52,.72,.05],mat(C.green));pushStart.rotation.x=Math.PI/2;
+  const pushStop=cyl(panel,.105,.10,[.52,.72,.05],mat(0xba4141));pushStop.rotation.x=Math.PI/2;
+  // Three separate phase paths between the concept devices, not terminal assignments.
+  const flows=[];
+  for(let i=0;i<3;i++){
+    const z=.18+i*.16;
+    flows.push(flow(world,[[.25,.36,z],[.7,.36,z],[1.15,.36,z],[1.7,.75,z]],C.blue));
+  }
+  const motor=new THREE.Group();motor.position.set(2.6,.96,.05);world.add(motor);
+  const body=cyl(motor,.61,1.48,[0,0,0],navy);body.rotation.z=Math.PI/2;
+  for(let i=0;i<12;i++){
+    const a=i*Math.PI/6;
+    const fin=box(motor,[1.30,.13,.05],[0,.65*Math.cos(a),.65*Math.sin(a)],navy);fin.rotation.x=a;
+  }
+  for(const x of [-.78,.78]){
+    const bell=cyl(motor,.64,.16,[x,0,0],metal);bell.rotation.z=Math.PI/2;
+  }
+  box(motor,[.54,.26,.48],[0,.72,0],navy);
+  box(motor,[1.20,.20,.93],[0,-.72,0],metal);
+  const shaft=new THREE.Group();shaft.position.set(.88,0,0);motor.add(shaft);
+  const rod=cyl(shaft,.13,.7,[.35,0,0],metal);rod.rotation.z=Math.PI/2;
+  box(shaft,[.13,.15,.32],[.65,.13,0],copper);
+  let angle=0;
+  return (time,delta,action,immediate,blend=Number(action))=>{
+    angle+=delta*3*blend;shaft.rotation.x=angle;
+    contact.position.y=-.05+.12*blend;
+    pilot.material.color.set(action?C.green:0x75828b);
+    flows.forEach(f=>f(time,1,action));
+  };
+}

@@ -10,7 +10,39 @@ export const scenes = [
     en: { verb: 'Convert.', eyebrow: 'From energy to motion', title: 'Let energy flow in both directions.', text: 'From the overhead line to the motor, explore conversion and control. Under braking, study energy return when the network can absorb it.', caption: 'An illustrative traction chain; the depicted energy flows are conceptual.', status: '25 kV AC traction model · regenerative braking', points: ['Overhead-line supply', 'Conversion and control', 'Regenerative braking'] } },
 {"id": "houle", "project": "Wave energy · Grid injection", "href": "/projects/wave-energy-conversion", "tag": "MATLAB · PMSG / FOC · Grid injection", "fr": {"verb": "Capter.", "eyebrow": "De la houle au réseau", "title": "Transformer les vagues en énergie électrique.", "text": "Suivre le mouvement de la bouée, la génératrice à aimants permanents et la conversion électronique, jusqu’à l’injection côté réseau.", "caption": "Chaîne houlomotrice 3D de principe : les flux animés sont illustratifs.", "status": "Modèle houlomoteur · commande vectorielle · injection réseau", "points": []}, "en": {"verb": "Harvest.", "eyebrow": "From waves to the grid", "title": "Turn wave motion into electrical energy.", "text": "Follow the buoy, permanent-magnet generator and power converters through to grid-side injection.", "caption": "Conceptual wave-energy chain; animated flows are illustrative.", "status": "Wave-energy model · field-oriented control · grid injection", "points": []}},
 {"id": "batterie", "project": "Digital twin · Li-ion battery", "href": "/projects/digital-twin-liion-battery", "tag": "Python · ECM 2RC / EKF · Diagnostics CSV", "fr": {"verb": "Stocker.", "eyebrow": "Du pack au jumeau numérique", "title": "Explorer le stockage dans les deux sens.", "text": "Observer les cellules et le circuit de puissance, puis passer de la charge à la décharge. Le dossier distingue simulation du pack et diagnostic des données CSV.", "caption": "Pack 3D conceptuel ; aucune mesure ni estimation d’état de charge réelle n’est affichée.", "status": "Jumeau numérique · modèle électrique · diagnostic de télémétrie", "points": []}, "en": {"verb": "Store.", "eyebrow": "From a pack to its digital twin", "title": "Explore storage in both directions.", "text": "Inspect the cells and power circuit, then switch between charging and discharging. The study separates pack simulation from CSV diagnostics.", "caption": "Conceptual 3D pack; no real measurements or state-of-charge estimates are displayed.", "status": "Digital twin · electrical model · telemetry diagnostics", "points": []}},
-{"id": "entrainement", "project": "Digital twin · Electric drive", "href": "/projects/digital-twin-electric-drive", "tag": "Python · State-space · H-bridge / PI", "fr": {"verb": "Piloter.", "eyebrow": "De la commande à la rotation", "title": "Relier conversion, commande et mouvement.", "text": "Explorer le pont électronique, le stator et le rotor, puis inverser le sens de rotation pour visualiser le rôle de la commande.", "caption": "Entraînement 3D de principe ; la vitesse animée ne représente pas un résultat de calcul.", "status": "Modèle d’état · pont en H · commande PI en cascade", "points": []}, "en": {"verb": "Drive.", "eyebrow": "From control to rotation", "title": "Connect conversion, control and motion.", "text": "Explore the power bridge, stator and rotor, then reverse rotation to visualise the role of control.", "caption": "Conceptual 3D drive; animated speed is not a computed engineering result.", "status": "State-space model · H-bridge · cascaded PI control", "points": []}}
+{"id": "entrainement", "project": "Digital twin · Electric drive", "href": "/projects/digital-twin-electric-drive", "tag": "Python · State-space · H-bridge / PI", "fr": {"verb": "Piloter.", "eyebrow": "De la commande à la rotation", "title": "Relier conversion, commande et mouvement.", "text": "Explorer le pont électronique, le stator et le rotor, puis inverser le sens de rotation pour visualiser le rôle de la commande.", "caption": "Entraînement 3D de principe ; la vitesse animée ne représente pas un résultat de calcul.", "status": "Modèle d’état · pont en H · commande PI en cascade", "points": []}, "en": {"verb": "Drive.", "eyebrow": "From control to rotation", "title": "Connect conversion, control and motion.", "text": "Explore the power bridge, stator and rotor, then reverse rotation to visualise the role of control.", "caption": "Conceptual 3D drive; animated speed is not a computed engineering result.", "status": "State-space model · H-bridge · cascaded PI control", "points": []}},
+{
+  "id": "circuitflow",
+  "project": "CircuitFlow",
+  "href": "/projects/circuitflow",
+  "tag": "QElectroTech · Python · JavaScript",
+  "fr": {
+    "verb": "Vérifier.",
+    "eyebrow": "Du schéma à la commande",
+    "title": "Vérifier la logique avant le câblage.",
+    "text": "Explorer une chaîne de démarrage direct et observer le principe de l’alimentation du moteur après fermeture du contacteur.",
+    "caption": "Vue 3D de principe d’un départ moteur : l’animation illustre une commande marche/arrêt, sans calcul physique ni géométrie d’une armoire fabriquée. Les 14 folios réels figurent dans l’étude.",
+    "status": "Prototype logiciel · essais de logique · aucune qualification industrielle",
+    "points": [
+      "Protection",
+      "Contacteur",
+      "Moteur"
+    ]
+  },
+  "en": {
+    "verb": "Verify.",
+    "eyebrow": "From schematic to control logic",
+    "title": "Check the logic before wiring.",
+    "text": "Explore a direct-on-line motor starter and see how closing the contactor permits motor operation.",
+    "caption": "Conceptual 3D motor feeder: the animation illustrates start/stop control, not a physical calculation or the geometry of a built panel. The case study contains the actual 14 sheets.",
+    "status": "Software prototype · logic tests · no industrial qualification",
+    "points": [
+      "Protection",
+      "Contactor",
+      "Motor"
+    ]
+  }
+}
 ];
 
 export function sceneForProject(slug) { return scenes.find(scene => scene.href === `/projects/${slug}`); }
