@@ -1,5 +1,6 @@
 "use client";
 
+import {UIIcon} from "./UIIcon";
 const ministryLogo="/mep-logo-official.svg";
 const iaeaLogo="/brand-iaea.svg";
 
@@ -63,8 +64,8 @@ export default function EventsSection({lang="en",sectionId="engagement"}){
       <h2 id="engagement-title">{lang==="fr"?"Atelier AIEA / NEPIO — Programme électronucléaire du Sénégal":"IAEA / NEPIO Workshop — Senegal Nuclear Power Programme"}</h2>
       <p>{t.body}</p>
       <nav className="engagementLinks" aria-label={lang==="fr"?"Sources de l’atelier":"Workshop sources"}>
-        <a href={workshopNote} target="_blank" rel="noreferrer">{t.official} ↗</a>
-        <a href={milestones} target="_blank" rel="noreferrer">{t.guide} ↗</a>
+        <a href={workshopNote} target="_blank" rel="noreferrer">{t.official} <UIIcon name="external"/></a>
+        <a href={milestones} target="_blank" rel="noreferrer">{t.guide} <UIIcon name="external"/></a>
       </nav>
     </div>
   </aside>;
