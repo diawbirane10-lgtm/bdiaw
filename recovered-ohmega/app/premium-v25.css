@@ -21,3 +21,14 @@
 /* Preserve technical drawing legibility without overflowing the page. */
 .pv-asrs-viewport{max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-inline:contain}.pv-asrs-viewport:focus-visible{outline:2px solid #276553;outline-offset:3px}.pv-asrs-scroll-note{display:none}
 @media(max-width:760px){.pv-system-svg text[font-size="13"]{font-size:18px}.pv-system-svg text[font-size="10"]{font-size:13px}.pv-asrs-viewport .bd-diagram{width:760px;min-width:760px;max-width:none;height:auto}.pv-asrs .pv-asrs-scroll-note{display:block;font-size:11px;color:var(--pv-muted);margin-top:8px}}
+
+/* Domain map: no arrows, physical quantities or fictitious technical relationships. */
+.pv-root .pv-domain-map{margin:0;padding:18px 20px;background:#fafbf9;align-self:center;min-width:0}
+.pv-domain-core{padding:24px 0 22px;border-bottom:1px solid #dce3df;display:grid;gap:9px}
+.pv-domain-core .pv-mono{color:#52665d}
+.pv-domain-core strong{font:600 clamp(22px,2.4vw,32px)/1.17 Arial,Helvetica,sans-serif;letter-spacing:-.035em;max-width:360px;color:#243b31}
+.pv-domain-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
+.pv-domain-tile{min-width:0;min-height:84px;display:flex;flex-direction:column;justify-content:space-between;gap:9px;background:white;border:1px solid #dce3df;padding:13px 12px;font-size:13px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.pv-domain-index{color:#52665d;font-weight:400}
+.pv-domain-map .pv-panel-foot{font-size:9px;justify-content:flex-start}
+@media(max-width:760px){.pv-root .pv-domain-map{padding:14px}.pv-domain-core{padding:18px 0}.pv-domain-tile{min-height:76px;padding:10px;font-size:12px}.pv-domain-grid{gap:6px}.pv-domain-map .pv-panel-head{font-size:10px}}
