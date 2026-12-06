@@ -23,3 +23,18 @@ html[data-bd-intro="1"] .bd-splash{display:flex;animation:bd-splash-exit 1.95s e
 .bd-engineering-demo .u-live-controls button[aria-pressed=true]{background:#143954;color:white}
 .bd-engineering-demo .u-live-status{font-size:12px}
 .bd-engineering-demo .u-live-fallback img{max-width:100%}
+
+/* Engineering viewport v2 — technical exhibit, consistent in all project pages. */
+.bd-viewport{--scene-accent:#2879a9;background:#f5f8fa;border:1px solid #c7d4dd;overflow:hidden}
+.bd-viewport-header{display:flex;justify-content:space-between;gap:8px;padding:11px 14px;background:#fff;border-bottom:1px solid #d4dfe6;font:600 10px/1.4 ui-monospace,monospace;letter-spacing:.08em;color:#3b5263}
+.bd-viewport-header>span:first-child{color:var(--scene-accent);font-weight:800}
+.bd-canvas-wrap{position:relative;background:radial-gradient(ellipse at 50% 48%,#fff 10%,#e9eff3 90%)}
+.bd-viewport .u-live-canvas{height:clamp(290px,44vw,490px);background:transparent}
+.bd-anchors{position:absolute;inset:0;pointer-events:none}
+.bd-anchor{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:#fff;border:1px solid var(--scene-accent);color:var(--scene-accent);display:grid;place-items:center;box-shadow:0 2px 8px #102f4c25;font:700 11px ui-monospace,monospace}
+.bd-component-key{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:white;border-top:1px solid #d4dfe6}
+.bd-component-key>div{display:flex;gap:8px;align-items:center;padding:10px;font-size:12px;line-height:1.35;color:#233f52;min-width:0}
+.bd-component-key>div+div{border-left:1px solid #d4dfe6}
+.bd-component-key span{color:var(--scene-accent);font:700 11px ui-monospace,monospace}
+.u-live-controls button:first-child{background:#143954;color:#fff}
+@media(max-width:600px){.bd-viewport .u-live-canvas{height:315px}.bd-component-key{grid-template-columns:1fr}.bd-component-key>div{padding:6px 10px}.bd-component-key>div+div{border-left:0;border-top:1px solid #e2e8ed}.bd-viewport-header{font-size:9px;letter-spacing:.025em}}
