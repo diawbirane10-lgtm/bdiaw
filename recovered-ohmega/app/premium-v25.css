@@ -32,3 +32,6 @@
 .pv-domain-index{color:#52665d;font-weight:400}
 .pv-domain-map .pv-panel-foot{font-size:9px;justify-content:flex-start}
 @media(max-width:760px){.pv-root .pv-domain-map{padding:14px}.pv-domain-core{padding:18px 0}.pv-domain-tile{min-height:76px;padding:10px;font-size:12px}.pv-domain-grid{gap:6px}.pv-domain-map .pv-panel-head{font-size:10px}}
+
+/* Explicit functional example, not a wiring schematic. */
+.pv-root .pv-voltage-panel{margin:0;min-width:0;max-width:100%}.pv-voltage-svg{display:block;width:100%;height:auto;margin:12px 0;font-family:Arial,Helvetica,sans-serif}.pv-v-node{font-size:12px;font-weight:600;fill:#243b31}.pv-v-var{font-size:13px;fill:#243b31}.pv-v-label{font-size:13px;font-weight:600;fill:#276553}.pv-v-small{font-size:10px;fill:#52665d}.pv-voltage-panel .pv-panel-foot{flex-wrap:wrap;gap:8px 12px}.pv-voltage-panel .pv-panel-foot a{text-decoration:underline;text-underline-offset:3px}@media(max-width:760px){.pv-v-node{font-size:14px}.pv-v-var,.pv-v-label{font-size:15px}.pv-v-small{font-size:12px}.pv-voltage-svg{margin:8px 0}.pv-voltage-panel .pv-panel-foot{font-size:9px}}
