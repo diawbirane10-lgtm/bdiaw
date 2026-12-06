@@ -1,0 +1,2 @@
+import { ImageResponse } from 'next/og';
+export function renderBD(size){return new ImageResponse(<div style={{width:'100%',height:'100%',background:'#151515',display:'flex',alignItems:'center',justifyContent:'center',borderRadius:Math.round(size*.21)}}><svg viewBox="0 0 88 64" width={Math.round(size*.82)} height={Math.round(size*.60)} fill="none" stroke="#fff" strokeWidth="6" strokeLinejoin="miter"><path d="M8 54 V10 H26 L38 21 L26 32 H8 M26 32 L40 43 L26 54 H8"/><path d="M49 10 H62 L79 27 V37 L62 54 H49 V10"/></svg></div>,{width:size,height:size});}
