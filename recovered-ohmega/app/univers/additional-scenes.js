@@ -57,7 +57,7 @@ export function waveWorld(world) {
   const generatorFlow=flow(world,[[.25,.3,-.3],[.25,.3,.55],[1.65,.3,.55]]);
   const gridFlow=flow(world,[[2.05,.3,.55],[3.1,.3,.55],[3.1,.3,-.7]]);
   const contact=box(world,[.32,.07,.12],[2.7,.4,.55],gold);
-  return (time, delta, action) => {
+  return (time, delta, action, immediate, blend=Number(action)) => {
     for(let i=0;i<positions.count;i++) {
       const x=positions.getX(i),z=positions.getZ(i);
       positions.setY(i,.11*Math.sin(x*2.3-time*1.6)+.055*Math.sin(z*2.8+time));
@@ -66,7 +66,7 @@ export function waveWorld(world) {
     buoy.position.y=.9+.15*Math.sin(time*1.6);buoy.rotation.z=.055*Math.sin(time*1.6+.4);
     rotor.rotation.y=-time*1.6;
     ptoFlow(time);generatorFlow(time);gridFlow(time,1,!action);
-    contact.rotation.z=action?-.7:0;
+    contact.rotation.z=-.7*blend;
   };
 }
 
@@ -87,9 +87,13 @@ export function batteryWorld(world) {
   cabinet(world,2.7,-.2,C.blue);
   const wireFlow=flow(world,[[1.25,.68,.75],[1.9,.4,.75],[2.7,.4,.75],[2.7,.7,.25]],C.gold);
   const arrow=mesh(world,new THREE.ConeGeometry(.14,.4,8),mat(C.gold),[1.85,.6,.75]);
-  return (time,delta,action) => {
-    wireFlow(time,action?-1:1);
-    arrow.rotation.z=action?Math.PI/2:-Math.PI/2;
+  const lid=new THREE.Group();pack.add(lid);
+  box(lid,[4.2,.12,2.9],[0,2.1,0],new THREE.MeshStandardMaterial({color:C.metal,transparent:true,opacity:.24,depthWrite:false,roughness:.4}));
+  let phase=0;
+  return (time,delta,action,immediate,blend=Number(action)) => {
+    phase+=delta*(1-2*blend);wireFlow(phase,1);
+    arrow.rotation.z=THREE.MathUtils.lerp(-Math.PI/2,Math.PI/2,blend);
+    lid.position.y=.9*blend;lid.position.z=-.55*blend;
   };
 }
 
@@ -117,8 +121,9 @@ export function driveWorld(world) {
   const switchA=box(world,[.28,.1,.28],[-2.3,.38,.5],mat(C.gold));
   const switchB=box(world,[.28,.1,.28],[-2.3,.38,1.1],mat(C.blue));
   let angle=0;
-  return (time,delta,action) => {
-    angle+=delta*(action?-1:1)*2;
+  return (time,delta,action,immediate,blend=Number(action)) => {
+    angle+=delta*(1-2*blend)*2;
+    rotor.position.x=.68*blend;
     rotor.rotation.x=angle;
     energy(time);
     switchA.material.color.set(action?C.blue:C.gold);switchB.material.color.set(action?C.gold:C.blue);
