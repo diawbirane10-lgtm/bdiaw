@@ -211,15 +211,15 @@ function VoltageControlVisual({fr,disabled}){
  </svg><figcaption className="pv-panel-foot pv-mono"><span><i className="pv-system-legend"/> {fr?"Puissance":"Power path"}</span><span><i className="pv-system-legend pv-system-dashed"/> {fr?"Signaux":"Signals"}</span><a href="https://www.mathworks.com/help/mcb/ug/desing-and-simulate-nonisolated-converter-control.html" target="_blank" rel="noreferrer">{fr?"Référence":"Reference"} ↗</a></figcaption><div className="pv-voltage-motion-note"><span>{fr?"Animation illustrative, hors échelle temporelle":"Illustrative animation · not to time scale"}</span>{!disabled&&<button type="button" disabled={!introFinished} onClick={()=>setReplay(n=>n+1)}>{fr?"Rejouer":"Replay"} <span aria-hidden="true">↻</span></button>}</div></figure>;
 }
 function Home({t,lang,setLang,navOpen,setNavOpen}){
- const fr=lang==="fr",reduced=useReducedMotion(),[filter,setFilter]=useState("all"),[motionOff,setMotionOff]=useState(false);
- const disableMotion=reduced||motionOff;
+ const fr=lang==="fr",reduced=useReducedMotion(),[filter,setFilter]=useState("all");
+ const disableMotion=Boolean(reduced);
  const categories={"smartsense":["control","automation"],"ufls-smartgrid":["power","control"],"wave-energy-conversion":["power","control"],"railway-traction-25kv":["power","control"],"digital-twin-liion-battery":["power","twin"],"digital-twin-electric-drive":["control","twin"]};
  const cover=p=>p.slug==="smartsense"?"/project-images/smartsense/assembly-open.webp":p.image;
  const nav=[["about",fr?"À propos":"About"],["projects",fr?"Projets sélectionnés":"Selected Projects"],["research",fr?"Recherche":"Research"],["experience",fr?"Expérience":"Experience"],["certifications",fr?"Certifications":"Certifications"],["software",fr?"Logiciels":"Software"],["engagement",fr?"Engagement":"Engagement"],["contact",fr?"Contact":"Contact"]];
  const hover=disableMotion?undefined:{scale:1.025};
  const imageTransition={duration:.35,ease:[.22,1,.36,1]};
- return <div className={"pv-root"+(motionOff?" pv-no-motion":"")} id="top">
- <div className="pv-topline"><div className="pv-wrap"><span>{fr?"PORTFOLIO · GÉNIE ÉLECTRIQUE":"PORTFOLIO · ELECTRICAL ENGINEERING"}</span><span className="pv-loc">🇸🇳 DAKAR, SENEGAL / RABAT, MOROCCO</span><button type="button" aria-pressed={!motionOff} onClick={()=>setMotionOff(v=>!v)}>{motionOff?"Motion off":"Motion on"}</button></div></div>
+ return <div className="pv-root" id="top">
+ <div className="pv-topline"><div className="pv-wrap"><span>{fr?"PORTFOLIO · GÉNIE ÉLECTRIQUE":"PORTFOLIO · ELECTRICAL ENGINEERING"}</span><span className="pv-loc">🇸🇳 DAKAR, SENEGAL / RABAT, MOROCCO</span></div></div>
  <header className="pv-header"><div className="pv-wrap"><a href="/" aria-label="Birane DIAW — BD" className="pv-brand"><img src="/bd-mark-v2.svg" alt="BD" width="36" height="36"/></a>
  <nav className={"pv-nav"+(navOpen?" pv-open":"")} id="premium-nav" aria-label={fr?"Navigation":"Main navigation"}>{nav.map(([id,label])=><a key={id} href={"#"+id} onClick={()=>setNavOpen(false)}>{label}</a>)}</nav>
  <div className="pv-nav-buttons"><button className="pv-lang" type="button" onClick={()=>setLang(fr?"en":"fr")}>{fr?"EN":"FR"}</button><button className="pv-menu" type="button" aria-controls="premium-nav" aria-expanded={navOpen} aria-label={fr?"Ouvrir le menu":"Toggle navigation"} onClick={()=>setNavOpen(v=>!v)}>☰</button></div></div><div className="pv-progress" aria-hidden="true"/></header>
