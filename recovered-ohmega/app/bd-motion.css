@@ -1,6 +1,6 @@
 /* BD opening sequence: independent CSS failsafe even if hydration is slow. */
 .bd-splash{display:none;position:fixed;inset:0;z-index:2147483646;align-items:center;justify-content:center;background:#fff;pointer-events:none}
-html[data-bd-intro="1"] .bd-splash{display:flex;animation:bd-splash-exit 1.95s ease-in-out both}
+html[data-bd-intro="1"] .bd-splash{display:flex;animation:none}
 .bd-splash svg{width:clamp(108px,16vw,152px);height:auto}
 @keyframes bd-splash-exit{0%,72%{opacity:1;visibility:visible}99%{opacity:0;visibility:visible}100%{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){html[data-bd-intro="1"] .bd-splash{display:none!important}}
@@ -38,3 +38,5 @@ html[data-bd-intro="1"] .bd-splash{display:flex;animation:bd-splash-exit 1.95s e
 .bd-component-key span{color:var(--scene-accent);font:700 11px ui-monospace,monospace}
 .u-live-controls button:first-child{background:#143954;color:#fff}
 @media(max-width:600px){.bd-viewport .u-live-canvas{height:315px}.bd-component-key{grid-template-columns:1fr}.bd-component-key>div{padding:6px 10px}.bd-component-key>div+div{border-left:0;border-top:1px solid #e2e8ed}.bd-viewport-header{font-size:9px;letter-spacing:.025em}}
+
+html[data-bd-intro="1"] .bd-splash path{stroke-dasharray:1;stroke-dashoffset:1;animation:bd-trace .65s .08s ease-in-out forwards}html[data-bd-intro="1"] .bd-splash path:nth-child(2){animation-delay:.73s}@keyframes bd-trace{to{stroke-dashoffset:0}}

@@ -175,179 +175,38 @@ function ProfileStats({lang,experienceCount}){
   return <dl className="profileStats">{metrics.map(metric=><div className="profileStat" key={metric.label}><dt><AnimatedCount value={metric.value} suffix={metric.suffix}/></dt><dd>{metric.label}</dd></div>)}</dl>
 }
 
-function Home({t,lang}){const [filter,setFilter]=useState("all");const reduced=useReducedMotion();const categories={"smartsense":["control","automation"],"ufls-smartgrid":["power","control"],"wave-energy-conversion":["power","control"],"railway-traction-25kv":["power","control"],"digital-twin-liion-battery":["power","twin"],"digital-twin-electric-drive":["control","twin"]};return <>
-    <header className="hero heroReveal" id="top">
-      <div className="heroPanel heroPrimaryPanel">
-        <div className="heroKicker">
-          <span>{lang==="fr"?"PORTFOLIO · GÉNIE ÉLECTRIQUE":"PORTFOLIO · ELECTRICAL ENGINEERING"}</span>
-        </div>
-        <h1>{t.title}</h1>
-        <p className="lead">{t.subtitle}</p>
-        <p className="introCopy">{t.intro}</p>
-        <a href="/univers" className="heroUniverseLink">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Z"/><path d="m3 7 9 5 9-5M12 12v10M7.5 4.5l9 5v5"/></svg>
-          <span>{lang==="fr"?"Explorer mon univers d’ingénierie":"Explore my engineering world"}</span>
-        </a>
-        <a href="#certifications" className="heroCertificationLink" style={{display:"inline-flex",alignItems:"center",gap:10,marginTop:18,border:"1px solid currentColor",padding:"11px 15px",fontSize:12,fontWeight:800,letterSpacing:".04em",textTransform:"uppercase",textDecoration:"none"}}>{lang==="fr"?"Certifications & formations":"Certifications & Training"} <span aria-hidden="true">↗</span></a>
-        <a className="heroScrollCue" href="#about" aria-label={lang==="fr"?"Découvrir le portfolio":"Explore the portfolio"}>
-          <span>{lang==="fr"?"Découvrir":"Explore"}</span><span aria-hidden="true">↓</span>
-        </a>
-      </div>
 
-      <aside className="heroPanel heroProfilePanel" aria-label={lang==="fr"?"Profil et disponibilité":"Profile and availability"}>
-        <span className="heroIdentityStack">
-          <span className="senegalMark">
-            <svg className="senegalFlag" viewBox="0 0 30 20" aria-hidden="true" focusable="false">
-              <rect x="0" y="0" width="10" height="20" fill="#00853F"/>
-              <rect x="10" y="0" width="10" height="20" fill="#FDEF42"/>
-              <rect x="20" y="0" width="10" height="20" fill="#E31B23"/>
-              <polygon fill="#00853F" points="15,5.2 16.2,8.8 20,8.8 16.9,11 18.1,14.6 15,12.4 11.9,14.6 13.1,11 10,8.8 13.8,8.8"/>
-            </svg>
-            <span><span className="identityLead">ORIGINALLY FROM</span> — DAKAR, SENEGAL, WEST AFRICA</span>
-          </span>
-          <span className="moroccoMark">
-            <svg className="moroccoFlag" viewBox="0 0 30 20" aria-hidden="true" focusable="false">
-              <rect x="0" y="0" width="30" height="20" fill="#C1272D"/>
-              <polygon points="15,4.2 16.7,9.1 21.9,9.2 17.8,12.2 19.3,17 15,14.1 10.7,17 12.2,12.2 8.1,9.2 13.3,9.1"
-                fill="none" stroke="#006233" stroke-width="1.15" stroke-linejoin="round"/>
-            </svg>
-            <span><span className="identityLead">BASED IN</span> — RABAT, MOROCCO, NORTH AFRICA</span>
-          </span>
-        </span>
-
-        <div className="availabilityBar" aria-label={lang==="fr"?"Disponibilités":"Availability"}>
-          <span className="availabilityDot" aria-hidden="true"></span>
-          <div className="availabilityCopy">
-            <span className="availabilityLabel">{lang==="fr"?"DISPONIBLE À L’INTERNATIONAL POUR":"AVAILABLE WORLDWIDE FOR"}</span>
-            <strong className="availabilityValue">{lang==="fr"?"STAGES · COLLABORATIONS DE RECHERCHE · FELLOWSHIPS":"INTERNSHIPS · RESEARCH COLLABORATIONS · FELLOWSHIPS"}</strong>
-          </div>
-        </div>
-      </aside>
-
-    </header>
-
-    <Section id="about" title={lang==="fr"?"À propos":"About"} subtitle={lang==="fr"?"Profil d’ingénierie":"Engineering profile"}>
-      <div className="aboutGrid">
-        <div className="aboutStatement motionItem">
-          <p>{lang==="fr"?"Je suis élève ingénieur en quatrième année de Génie électrique et systèmes intelligents à l’EMSI, au Maroc. Mes intérêts couvrent les réseaux électriques, l’électronique de puissance, l’électrification, la commande avancée, l’automatisation industrielle et l’IA appliquée, avec un intérêt pour la modélisation, la conception et la commande de systèmes électriques et électromécaniques complexes.":"I’m a fourth-year Electrical Engineering and Intelligent Systems student at EMSI, Morocco. My interests span power systems, power electronics, electrification, advanced control, industrial automation and applied AI, with a focus on modelling, design and control of complex electrical and electromechanical systems."}</p>
-        </div>
-        <ProfileStats lang={lang} experienceCount={sharedCopy[lang].experience.items.length}/>
-      </div>
-      <a className="educationStrip motionItem" href="https://emsi.ma/" target="_blank" rel="noreferrer" aria-label={lang==="fr"?"École Marocaine des Sciences de l’Ingénieur — site officiel":"École Marocaine des Sciences de l’Ingénieur — official website"}>
-        <span className="educationLogo" aria-hidden="true"><img src="https://emsi.ma/wp-content/uploads/2024/03/favicon.svg" alt=""/></span>
-        <span className="educationCopy">
-          <span className="educationEyebrow">{lang==="fr"?"FORMATION ACTUELLE":"CURRENT EDUCATION"}</span>
-          <strong>École Marocaine des Sciences de l’Ingénieur · Rabat</strong>
-          <span>{lang==="fr"?"Génie Électrique & Systèmes Intelligents":"Electrical Engineering & Intelligent Systems"}</span>
-        </span>
-        <span className="educationArrow" aria-hidden="true">↗</span>
-      </a>
-    </Section>
-
-    <Section id="projects" title={lang==="fr"?"Projets sélectionnés":"Selected Projects"} subtitle={lang==="fr"?`Une sélection parmi plus de ${engineeringProjectTotal} projets`:`A selection from ${engineeringProjectTotal}+ engineering projects`}>
-      <div className="workList premiumWorkGrid">
-        <article className="workRow motionItem" key="aerovolt-preview" id="aerovolt-preview">
-          <div className="workRowIndex">01</div>
-          <div className="workRowMain">
-            <p className="workField">{lang==="fr"?"Électrification aéronautique · Systèmes de puissance":"Aircraft electrification · Electrical power systems"}<span className="workProgressLabel aeroOngoing" aria-label={lang==="fr"?"Projet en cours":"Project ongoing"}><span className="aeroOngoingDot" aria-hidden="true"/>{lang==="fr"?"EN DÉVELOPPEMENT":"IN DEVELOPMENT"}</span></p>
-            <h3>AeroVolt — Aircraft Electrification</h3>
-          </div>
-          <div className="aeroPreviewSummary"><p className="workRowSummary">{lang==="fr"?"Projet en cours pour le MathWorks Global Student Challenge 2026 (sujet 200). Un premier modèle intégré sous Simulink/Simscape permet d’étudier les architectures électriques embarquées, le stockage et la continuité d’alimentation. Les simulations initiales sont réalisées ; la commande et la validation se poursuivent.":"Ongoing project for the MathWorks Global Student Challenge 2026 (Project 200). An initial integrated Simulink/Simscape model explores aircraft electrical architectures, energy storage and power continuity. Initial simulations have been run; control development and validation are ongoing."}</p>
-            <div className="aeroEarlyResults">
-              <p className="aeroResultsLabel">{lang==="fr"?"Premiers résultats · Simulation · 30 nov. 2026":"First results · Simulation · Nov. 30, 2026"}</p>
-              <p>{lang==="fr"?"Profil de mission simulé de 75 km — énergie consommée à service modélisé égal :":"75 km simulated mission — energy consumption at equal modeled service:"}</p>
-              <dl className="aeroResultsGrid">
-                {[["DC","216.65"],["AC","219.64"],[lang==="fr"?"Mixte":"Mixed","218.50"]].map(([label,value])=><div key={label}><dt>{label}</dt><dd>{lang==="fr"?value.replace(".",","):value} <small>kWh</small></dd></div>)}
-              </dl>
-              <p>{lang==="fr"?"En simulation de double perte de source, tension minimale des deux zones 28 V : 26,84 / 26,85 V.":"In a simulated double source-loss scenario, minimum voltage across the two 28 V zones: 26.84 / 26.85 V."}</p>
-              <p className="aeroResultsNote">{lang==="fr"?"Résultats provisoires, dépendants du modèle et susceptibles d’évoluer. Validation matérielle non réalisée.":"Preliminary, model-dependent results; subject to revision. No hardware validation yet."}</p>
-            </div>
-          </div>
-          <style>{`
-            #aerovolt-preview .aeroOngoing{display:inline-flex;align-items:center;gap:6px;color:#b45309;font-weight:800;white-space:nowrap}
-            #aerovolt-preview .aeroOngoingDot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#f97316;flex:none;animation:aeroOngoingPulse 1.8s ease-in-out infinite}
-            @keyframes aeroOngoingPulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(249,115,22,.25)}50%{opacity:.4;box-shadow:0 0 0 4px rgba(249,115,22,.10)}}
-            @media(prefers-reduced-motion:reduce){#aerovolt-preview .aeroOngoingDot{animation:none}}
-            #aerovolt-preview .aeroPreviewSummary{min-width:0}
-            #aerovolt-preview .aeroEarlyResults{margin-top:12px;padding-top:10px;border-top:1px solid rgba(127,127,127,.3);font-size:12px;line-height:1.5}
-            #aerovolt-preview .aeroEarlyResults p{margin:0 0 7px}
-            #aerovolt-preview .aeroResultsLabel{font-weight:750;text-transform:uppercase;letter-spacing:.04em}
-            #aerovolt-preview .aeroResultsGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:8px 0 10px}
-            #aerovolt-preview .aeroResultsGrid div{border-left:2px solid #f97316;padding-left:6px;min-width:0}
-            #aerovolt-preview .aeroResultsGrid dt{font-size:10px;font-weight:700}
-            #aerovolt-preview .aeroResultsGrid dd{margin:0;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-            #aerovolt-preview .aeroResultsGrid small{font-size:10px;font-weight:500}
-            #aerovolt-preview .aeroResultsNote{font-size:11px;opacity:.82}
-          `}</style>
-          <div className="workRowMeta">
-            <div className="projectTags" aria-label={lang==="fr"?"Compétences et logiciels":"Skills and software"}>
-              <span className="projectTag">{lang==="fr"?"Systèmes de puissance":"Power systems"}</span>
-              <span className="projectTag">{lang==="fr"?"Électronique de puissance":"Power electronics"}</span>
-              <span className="projectTag toolTag">MATLAB / Simulink</span>
-            </div>
-            <p className="workField">{lang==="fr"?"Premier aperçu · Dépôt privé":"Early preview · Private repository"}</p>
-            <ExtLink href="https://github.com/mathworks/MATLAB-Simulink-Challenge-Project-Hub/tree/main/projects/Electrification%20of%20Aircraft" className="workRowLink">{lang==="fr"?"Sujet officiel MathWorks":"MathWorks challenge brief"}</ExtLink>
-          </div>
-        </article>
-        <div className="premiumFilters" aria-label={lang==="fr"?"Filtrer les projets":"Filter projects"}>{[["all",lang==="fr"?"Tous":"All"],["power",lang==="fr"?"Puissance":"Power systems"],["control",lang==="fr"?"Commande":"Control"],["automation",lang==="fr"?"Automatisation":"Automation"],["twin",lang==="fr"?"Jumeaux numériques":"Digital twins"]].map(([id,label])=><button type="button" key={id} aria-pressed={filter===id} onClick={()=>setFilter(id)}>{label}</button>)}</div>
-        {projects.map((p,index)=>({p,index})).filter(({p})=>filter==="all"||categories[p.slug]?.includes(filter)).map(({p,index})=><article className="workRow motionItem premiumProjectCard" key={p.slug}>
-          {p.image&&<a className="premiumProjectVisual" href={"/projects/"+p.slug} aria-label={p.title}><motion.img src={p.image} alt={p.title} loading="lazy" decoding="async" whileHover={reduced?undefined:{scale:1.025}} transition={{duration:.35,ease:"easeOut"}}/></a>}
-          <p className="premiumVisualCaption">{p.slug==="smartsense"?(lang==="fr"?"Vue CAO originale":"Original CAD view"):(lang==="fr"?"Illustration conceptuelle originale":"Original concept illustration")}</p>
-          <div className="workRowIndex">{String(index+2).padStart(2,"0")}</div>
-          <div className="workRowMain">
-            <p className="workField">{p.field[lang]}{p.stage ? <span className="workProgressLabel">{p.stage[lang]}</span> : null}</p>
-            <h3><ExtLink href={`/projects/${p.slug}`} className="titleLink">{p.title}</ExtLink></h3>
-          </div>
-          <p className="workRowSummary">{p.body[lang]}</p>
-          <div className="workRowMeta">
-            <div className="projectTags" aria-label={lang==="fr"?"Compétences et logiciels":"Skills and software"}>
-              {projectTags[p.slug]?.skills[lang].slice(0,2).map(tag=><span className="projectTag" key={`skill-${tag}`}>{tag}</span>)}
-              {projectTags[p.slug]?.tools.slice(0,1).map(tag=><span className="projectTag toolTag" key={`tool-${tag}`}>{tag}</span>)}
-            </div>
-            {sceneForProject(p.slug) && <a className="workAnimationLink" href={`/univers#${sceneForProject(p.slug).id}`} aria-label={`${lang==="fr"?"Animation 3D":"3D animation"} — ${p.title}`}>{lang==="fr"?"Animation 3D interactive":"Interactive 3D animation"}</a>}
-            <ExtLink href={`/projects/${p.slug}`} className="workRowLink">{lang==="fr"?"Ouvrir l’étude de cas":"Open case study"} <span aria-hidden="true">↗</span></ExtLink>
-          </div>
-        </article>)}
-      </div>
-      <div className="workArchive motionItem">
-        <div><strong><AnimatedCount value={engineeringProjectTotal} suffix="+"/></strong><span>{lang==="fr"?"projets d’ingénierie":"engineering projects"}</span></div>
-        <p>{lang==="fr"?"Cette page n’en montre qu’une sélection. Le reste est disponible sur GitHub.":"This page shows only a selection. More projects are available on GitHub."}</p>
-        <ExtLink href={github}>{lang==="fr"?"Explorer GitHub":"Explore GitHub"}</ExtLink>
-      </div>
-    </Section>
-
-    <Section id="research" title={lang==="fr"?"Recherche":"Research"} subtitle={lang==="fr"?"Publications sélectionnées":"Selected publications"}>
-      <div className="researchList">
-        {Object.entries(researchPublications).map(([slug,publication])=><article key={slug} className={`researchFeature motionItem ${publication.key}Publication`}>
-          <div className="researchBrand"><a href={publication.publisherUrl} target="_blank" rel="noreferrer"><img src={publication.logo} alt={publication.logoAlt}/></a></div>
-          <div className="researchContent">
-            <p className="meta">{publication.key==="juri"?publication.status[lang]:publication.type[lang]+" · "+publication.status[lang]}</p>
-            <h3>{publication.title}</h3>
-            <ExtLink href={`/research/${slug}`} className="abstractPageLink">{lang==="fr"?"Voir l’abstract":"View abstract"} <span aria-hidden="true">↗</span></ExtLink>
-            <p className="journal">{publication.key==="juri"?t.research.meta:publication.venue[lang]}</p>
-            <nav className="researchActions">
-              <ExtLink href={publication.publisherUrl}>{publication.key==="juri"?t.research.link:publication.publisherLabel[lang]}</ExtLink>
-              <ExtLink href={orcid}>ORCID 0009-0003-4015-7854</ExtLink>
-            </nav>
-          </div>
-        </article>)}
-      </div>
-    </Section>
-
-    <Section id="experience" title={lang==="fr"?"Expérience":"Experience"} subtitle={t.experience.heading}>
-      <div className="experienceList">{sharedCopy[lang].experience.items.map(([role,company,date,description,tags,logoKey,standards,id])=><article id={id} className="experienceItem motionItem" key={id}>
-        <span className="experienceDate">{date}</span>
-        <div className="experienceContent">
-          <div className="experienceHeader"><div><h3>{role}</h3><p className="experienceMeta">{company}</p></div><div className={`experienceLogo ${logoKey==="menara"?"menaraLogo":"s4eLogo"}`}><img src={experienceLogos[logoKey]} alt={`${company.split(" · ")[0]} logo`}/></div></div>
-          {description.split("\n\n").map(paragraph=><p className="experienceBody" key={paragraph}>{paragraph}</p>)}{logoKey==="menara"?<MenaraMotion lang={lang}/>:null}
-          <div className="experienceTags">{tags.split(" · ").slice(0,5).map(tag=><span className="experienceTag" key={tag}>{tag}</span>)}{standards?.split(" · ").slice(0,2).map(tag=><span className="experienceTag standardTag" key={`standard-${tag}`}>{tag}</span>)}</div>
-        </div>
-      </article>)}</div>
-    </Section>
-
-
-    <Section id="certifications" title={lang==="fr"?"Certifications & formations":"Certifications & Training"} subtitle={lang==="fr"?"Attestations, formations validées et apprentissages en cours":"Verified certificates, completed programmes and ongoing learning"}>
-      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit, minmax(min(100%, 340px), 1fr))",gap:16}}>
+function PremiumSection({id,no,title,kicker,subtitle,children}){return <section id={id} className="pv-section"><div className="pv-section-head"><div><div className="pv-mono pv-muted">{no} / {kicker}</div><h2>{title}</h2></div><p>{subtitle}</p></div>{children}</section>}
+function Home({t,lang,setLang,navOpen,setNavOpen}){
+ const fr=lang==="fr",reduced=useReducedMotion(),[filter,setFilter]=useState("all"),[motionOff,setMotionOff]=useState(false);
+ const disableMotion=reduced||motionOff;
+ const categories={"smartsense":["control","automation"],"ufls-smartgrid":["power","control"],"wave-energy-conversion":["power","control"],"railway-traction-25kv":["power","control"],"digital-twin-liion-battery":["power","twin"],"digital-twin-electric-drive":["control","twin"]};
+ const cover=p=>p.slug==="smartsense"?"/project-images/smartsense/assembly-open.webp":p.image;
+ const gallery=[["smartsense",fr?"Assemblage CAO SmartSense":"SmartSense · CAD assembly"],["ufls-smartgrid",fr?"Protection réseau":"Grid protection"],["railway-traction-25kv",fr?"Électrification ferroviaire":"Rail electrification"]];
+ const nav=[["about",fr?"À propos":"About"],["projects",fr?"Projets sélectionnés":"Selected Projects"],["research",fr?"Recherche":"Research"],["experience",fr?"Expérience":"Experience"],["certifications",fr?"Certifications":"Certifications"],["software",fr?"Logiciels":"Software"],["engagement",fr?"Engagement":"Engagement"],["contact",fr?"Contact":"Contact"]];
+ const hover=disableMotion?undefined:{scale:1.025};
+ const imageTransition={duration:.35,ease:[.22,1,.36,1]};
+ return <div className={"pv-root"+(motionOff?" pv-no-motion":"")} id="top">
+ <div className="pv-topline"><div className="pv-wrap"><span>{fr?"PORTFOLIO · GÉNIE ÉLECTRIQUE":"PORTFOLIO · ELECTRICAL ENGINEERING"}</span><span className="pv-loc">🇸🇳 DAKAR, SENEGAL / RABAT, MOROCCO</span><button type="button" aria-pressed={!motionOff} onClick={()=>setMotionOff(v=>!v)}>{motionOff?"Motion off":"Motion on"}</button></div></div>
+ <header className="pv-header"><div className="pv-wrap"><a href="/" aria-label="Birane DIAW — BD" className="pv-brand"><img src="/bd-mark-v2.svg" alt="BD" width="36" height="36"/></a>
+ <nav className={"pv-nav"+(navOpen?" pv-open":"")} id="premium-nav" aria-label={fr?"Navigation":"Main navigation"}>{nav.map(([id,label])=><a key={id} href={"#"+id} onClick={()=>setNavOpen(false)}>{label}</a>)}</nav>
+ <div className="pv-nav-buttons"><button className="pv-lang" type="button" onClick={()=>setLang(fr?"en":"fr")}>{fr?"EN":"FR"}</button><button className="pv-menu" type="button" aria-controls="premium-nav" aria-expanded={navOpen} aria-label={fr?"Ouvrir le menu":"Toggle navigation"} onClick={()=>setNavOpen(v=>!v)}>☰</button></div></div><div className="pv-progress" aria-hidden="true"/></header>
+ <main className="pv-wrap">
+ <div className="pv-hero"><div><div className="pv-eyebrow pv-mono"><span className="pv-dot"/>{fr?"Disponible à l’international · Stages · Recherche · Fellowships":"Available worldwide · Internships · Research · Fellowships"}</div><h1>{t.title}</h1><p className="pv-role">{t.subtitle}</p><p className="pv-desc">{t.intro}</p><div className="pv-actions"><a className="pv-btn pv-primary" href="#projects">{fr?"Découvrir les projets":"Explore selected work"} ↘</a><a className="pv-btn" href="/univers">{fr?"Univers d’ingénierie":"Engineering universe"} ↗</a><a className="pv-link" href="#certifications">{fr?"Certifications":"Certifications & Training"} ↗</a></div></div>
+ <div className="pv-panel"><div className="pv-panel-head pv-mono"><span>{fr?"Portfolio / index visuel":"Engineering portfolio / visual index"}</span><span>01—03</span></div><div className="pv-gallery">{gallery.map(([slug,label],i)=>{const p=projects.find(p=>p.slug===slug);if(!p)return null;return <a key={slug} className={i===0?"pv-gallery-main":""} href={"/projects/"+slug}><motion.img src={cover(p)} alt={label} whileHover={hover} transition={imageTransition}/><span>{String(i+1).padStart(2,"0")} / {label} ↗</span></a>})}</div><div className="pv-panel-foot pv-mono"><span>{fr?"Visuels originaux":"Original project visuals"}</span><span>CAD &amp; concept views</span></div></div></div>
+ <PremiumSection id="about" no="01" title={fr?"À propos":"About"} kicker={fr?"Profil d’ingénierie":"Engineering profile"} subtitle={fr?"Modélisation, simulation et ingénierie système.":"Modelling, simulation & system-level engineering."}>
+ <div className="pv-about-grid"><div className="pv-about-copy"><p>{lang==="fr"?"Je suis élève ingénieur en quatrième année de Génie électrique et systèmes intelligents à l’EMSI, au Maroc. Mes intérêts couvrent les réseaux électriques, l’électronique de puissance, l’électrification, la commande avancée, l’automatisation industrielle et l’IA appliquée, avec un intérêt pour la modélisation, la conception et la commande de systèmes électriques et électromécaniques complexes.":"I’m a fourth-year Electrical Engineering and Intelligent Systems student at EMSI, Morocco. My interests span power systems, power electronics, electrification, advanced control, industrial automation and applied AI, with a focus on modelling, design and control of complex electrical and electromechanical systems."}</p></div><div className="pv-education"><div className="pv-mono pv-muted">{fr?"Formation actuelle":"Current education"}</div><a href="https://emsi.ma/" target="_blank" rel="noreferrer"><img src="https://emsi.ma/wp-content/uploads/2024/03/favicon.svg" alt="EMSI"/><div><h3>École Marocaine des Sciences de l’Ingénieur</h3><p>Rabat · {fr?"Génie électrique & systèmes intelligents":"Electrical Engineering & Intelligent Systems"} ↗</p></div></a><div className="pv-geo"><span className="pv-mono pv-muted">{fr?"Originaire de":"Originally from"}</span><b>🇸🇳 Dakar, Senegal</b><span className="pv-mono pv-muted">{fr?"Basé à":"Based in"}</span><b>🇲🇦 Rabat, Morocco</b></div></div></div>
+ <div className="pv-strip">{[[String(engineeringProjectTotal)+"+",fr?"Projets d’ingénierie":"Engineering projects"],["02",fr?"Travaux de recherche acceptés":"Research works accepted"],[String(sharedCopy[lang].experience.items.length).padStart(2,"0"),fr?"Expériences d’ingénierie":"Engineering experiences"]].map(([n,label])=><div className="pv-stat" key={label}><strong>{n}</strong><span>{label}</span></div>)}</div></PremiumSection>
+ <PremiumSection id="projects" no="02" title={fr?"Projets sélectionnés":"Selected Projects"} kicker={fr?"Projets d’ingénierie":"Engineering projects"} subtitle={fr?"Une sélection de projets, simulations et travaux de conception.":"A selection of engineering projects, simulations and design work."}>
+ <article id="aerovolt-preview" className="pv-featured"><div className="pv-feature-copy"><span className="pv-status pv-mono"><span className="pv-orange-dot"/>{fr?"EN DÉVELOPPEMENT":"IN DEVELOPMENT"}</span><div className="pv-mono pv-muted" style={{marginTop:14}}>01 / {fr?"Électrification aéronautique · Systèmes de puissance":"Aircraft electrification · Electrical power systems"}</div><h3>AeroVolt<br/>{fr?"Électrification aéronautique":"Aircraft electrification"}</h3><p>{fr?"MathWorks Global Student Challenge 2026 · Projet 200. Architecture électrique intégrée, stockage et continuité d’alimentation sous Simulink et Simscape.":"MathWorks Global Student Challenge 2026 · Project 200. Integrated electrical architecture, energy storage and power continuity using Simulink and Simscape."}</p><div className="pv-tags">{[fr?"Systèmes de puissance":"Power systems","Simscape",fr?"Commande":"Control"].map(s=><span key={s}>{s}</span>)}</div><a className="pv-link" href="https://github.com/mathworks/MATLAB-Simulink-Challenge-Project-Hub/tree/main/projects/Electrification%20of%20Aircraft" target="_blank" rel="noreferrer">{fr?"Sujet officiel MathWorks":"MathWorks challenge brief"} ↗</a></div><div className="pv-feature-data"><div className="pv-mono pv-muted">{fr?"Simulation initiale / 30 nov. 2026":"Initial simulation / 30 Nov 2026"}</div><strong className="pv-chart-title">{fr?"Énergie · mission simulée de 75 km":"Energy use · 75 km modelled mission"}</strong><div className="pv-chart" aria-label="DC 216.65 kWh; AC 219.64 kWh; Mixed 218.50 kWh">{[["DC",216.65],["AC",219.64],[fr?"Mixte":"Mixed",218.50]].map(([label,v])=><div className="pv-barline" key={label}><span>{label}</span><div className="pv-track"><div className="pv-bar" style={{width:(v/219.64*100)+"%"}}/></div><b>{v.toFixed(2).replace(".",fr?",":".")} kWh</b></div>)}</div><div className="pv-callout"><strong>26.84 / 26.85 V</strong>{fr?"Tension minimale simulée des deux zones 28 V après double perte de source.":"Minimum simulated voltage across the two 28 V zones under double source loss."}<p>{fr?"Résultats préliminaires, dépendants du modèle. Aucune validation matérielle.":"Preliminary, model-dependent results. No hardware validation yet."}</p></div></div></article>
+ <div className="pv-filters" aria-label={fr?"Filtrer les projets":"Filter projects"}>{[["all",fr?"Tous":"All"],["power",fr?"Puissance":"Power systems"],["control",fr?"Commande":"Control"],["automation",fr?"Automatisation":"Automation"],["twin",fr?"Jumeaux numériques":"Digital twins"]].map(([id,label])=><button key={id} type="button" aria-pressed={filter===id} onClick={()=>setFilter(id)}>{label}</button>)}</div>
+ <div className="pv-projects">{projects.map((p,index)=>({p,index})).filter(({p})=>filter==="all"||categories[p.slug]?.includes(filter)).map(({p,index})=><article className="pv-project" key={p.slug}><a className="pv-visual" href={"/projects/"+p.slug} aria-label={p.title}><motion.img src={cover(p)} alt={p.title} loading="lazy" decoding="async" whileHover={hover} transition={imageTransition}/><span className="pv-visual-open" aria-hidden="true">↗</span></a><div className="pv-visual-caption pv-mono">{p.slug==="smartsense"?(fr?"Assemblage CAO Fusion · non fabriqué":"Original Fusion 360 CAD assembly · not manufactured"):(fr?"Illustration conceptuelle originale":"Original project concept illustration")}</div><div className="pv-project-copy"><div className="pv-mono pv-muted">{String(index+2).padStart(2,"0")} / {p.field[lang]}</div><h3>{p.title}</h3><p>{p.body[lang]}</p><div className="pv-tags">{[...(projectTags[p.slug]?.skills[lang].slice(0,2)||[]),...(projectTags[p.slug]?.tools.slice(0,1)||[])].map(tag=><span key={tag}>{tag}</span>)}</div><div className="pv-card-actions"><a className="pv-link" href={"/projects/"+p.slug}>{fr?"Ouvrir l’étude de cas":"Open case study"} ↗</a>{sceneForProject(p.slug)&&<a className="pv-link pv-muted" href={"/univers#"+sceneForProject(p.slug).id}>{fr?"Animation 3D":"Interactive 3D"} ↗</a>}</div></div></article>)}</div>
+ <div className="pv-more"><p><b>{engineeringProjectTotal}+ </b>{fr?"projets d’ingénierie. Retrouvez les autres travaux sur GitHub.":"engineering projects. Explore additional work on GitHub."}</p><a className="pv-link" href={github} target="_blank" rel="noreferrer">GitHub ↗</a></div></PremiumSection>
+ <PremiumSection id="research" no="03" title={fr?"Recherche":"Research"} kicker={fr?"Publications sélectionnées":"Selected publications"} subtitle={fr?"Travaux de recherche acceptés pour publication.":"Research works accepted for publication."}>
+ {Object.entries(researchPublications).map(([slug,p])=><article key={slug} className="pv-research-row"><a href={p.publisherUrl} className="pv-pubmark" target="_blank" rel="noreferrer"><img src={p.logo} alt={p.logoAlt}/></a><div><div className="pv-mono pv-muted">{p.type[lang]} · {p.status[lang]}</div><h3>{p.title}</h3><p>{p.venue[lang]}</p><div className="pv-pub-links"><a className="pv-link" href={"/research/"+slug}>{fr?"Voir le résumé":"View abstract"} ↗</a><a className="pv-link" href={p.publisherUrl} target="_blank" rel="noreferrer">{fr?"Éditeur":"Publisher"} ↗</a><a className="pv-link" href={orcid} target="_blank" rel="noreferrer">ORCID ↗</a></div></div></article>)}</PremiumSection>
+ <PremiumSection id="experience" no="04" title={fr?"Expérience":"Experience"} kicker={fr?"Expérience professionnelle":"Engineering experience"} subtitle={t.experience.heading}>
+ {sharedCopy[lang].experience.items.map(([role,company,date,description,tags,logoKey,standards,id])=><article className="pv-timeline" key={id} id={id}><div className="pv-mono pv-muted">{date}</div><div><h3>{role}</h3>{description.split("\n\n").map(p=><p key={p}>{p}</p>)}<div className="pv-tags">{tags.split(" · ").slice(0,5).map(tag=><span key={tag}>{tag}</span>)}</div>{logoKey==="menara"&&<a className="pv-link" href="#quadra-motion">QUADRA 10 — AS/RS ↘</a>}</div><div className="pv-location"><img src={experienceLogos[logoKey]} alt={company.split(" · ")[0]+" logo"}/><b>{company}</b></div>{logoKey==="menara"&&<div className="pv-quadra"><MenaraMotion lang={lang}/></div>}</article>)}</PremiumSection>
+ <PremiumSection id="certifications" no="05" title={fr?"Certifications & formations":"Certifications & Training"} kicker={fr?"Formation continue":"Continuous learning"} subtitle={fr?"Attestations et formations validées.":"Verified certificates and completed programmes."}>      <div className="pv-cert-grid">
         {[
           {title:"AI Foundations: How Artificial Intelligence Works",issuer:"IBM · Coursera",date:"19 Nov 2026",frDate:"19 nov. 2026",kind:"course",verify:"https://coursera.org/verify/EVF66W43MKQA",pdf:"/certificates/IBM_AI_Foundations_2026.pdf"},
           {title:"Explore Electrical Engineering Job Simulation",issuer:"GE Aerospace · Forage",date:"10 Jun 2026",frDate:"10 juin 2026",kind:"simulation",pdf:"/certificates/GE_Aerospace_Forage_2026.pdf"},
@@ -377,105 +236,12 @@ function Home({t,lang}){const [filter,setFilter]=useState("all");const reduced=u
           </div>
         </article>
       </div>
-    </Section>
-
-    <Section id="software" title={lang==="fr"?"Logiciels d’ingénierie":"Engineering Software"} subtitle={lang==="fr"?"Environnements techniques & outils de travail":"Engineering environments & work tools"}>
-      <div className="softwareGroups">
-        {softwareGroups.map(group=><article className="softwareGroup motionItem" key={group.key}>
-          <h3 className="softwareGroupTitle">{group.title[lang]}</h3>
-          <div className="softwareList">
-            {group.items.map(item=><div className="softwareItem" key={item.name}>
-              <span className={`softwareLogo${item.fit?` is-${item.fit}`:""}`} aria-hidden="true"><img src={item.logo} alt=""/></span>
-              <span className="softwareName">{item.name}{item.primary?` (${lang==="fr"?"environnement principal":"main environment"})`:""}</span>
-            </div>)}
-          </div>
-        </article>)}
-      </div>
-    </Section>
-
-    <EventsSection lang={lang}/>
-
-    <footer id="contact" className="footer motionSection">
-      <div className="footerIndex">07</div>
-      <h2 className="footerSectionTitle">Contact</h2>
-      <div className="footerContactGrid">
-        <div><h3 className="footerHeadline">{t.contact.heading}</h3><span className="footerIntro">{t.contact.body}</span></div>
-        <div className="contactDetails">
-          <div className="contactDetail"><span className="contactLabel">{lang==="fr"?"Localisation":"Location"}</span><div className="contactValue">{lang==="fr"?"Rabat, Maroc / Dakar, Sénégal":"Rabat, Morocco / Dakar, Senegal"}</div></div>
-          <div className="contactDetail"><span className="contactLabel">Email</span><div className="contactValue"><a href={mail}>diawbirane10@gmail.com</a></div></div>
-        </div>
-      </div>
-      <section className="jotformContact" aria-labelledby="jotform-contact-title">
-        <div className="jotformContactCopy">
-          <span className="jotformContactEyebrow">{lang==="fr"?"MESSAGE DIRECT":"DIRECT MESSAGE"}</span>
-          <h3 id="jotform-contact-title">{lang==="fr"?"Écrivez-moi.":"Send a message."}</h3>
-          <p>{lang==="fr"?"Pour un projet, un stage ou une collaboration de recherche, laissez-moi quelques mots.":"For a project, internship or research collaboration, feel free to leave a note."}</p>
-          <a href="https://form.jotform.com/263254975530058" target="_blank" rel="noopener noreferrer">
-            {lang==="fr"?"Ouvrir le formulaire séparément":"Open the form in a new tab"}
-            <span aria-hidden="true"> ↗</span>
-          </a>
-        </div>
-        <div className="jotformContactFrame">
-          <iframe
-            src="https://form.jotform.com/263254975530058"
-            title={lang==="fr"?"Formulaire de contact pour Birane Diaw":"Contact form for Birane Diaw"}
-            loading="lazy"
-            referrerPolicy="strict-origin-when-cross-origin"
-          />
-        </div>
-      </section>
-      <div className="footerBottom">
-        <a className="footerBrand" href="#top" aria-label={lang==="fr"?"Retour en haut":"Back to top"}><span className="footerOmega" aria-hidden="true"><svg viewBox="0 0 88 64" width="76%" height="76%" aria-hidden="true" focusable="false" style={{display:"block",flexShrink:0}}><g stroke="currentColor" strokeWidth="5" fill="none" strokeLinejoin="miter"><path d="M8 54 V10 H26 L38 21 L26 32 H8 M26 32 L40 43 L26 54 H8"/><path d="M49 10 H62 L79 27 V37 L62 54 H49 V10"/></g></svg></span></a>
-        <nav className="contactLinks" aria-label="Professional profiles">
-          <a href={mail} aria-label="Email">
-            <span className="contactIcon brandIcon gmailIcon" aria-hidden="true">
-              <svg viewBox="0 0 48 48">
-                <path fill="#4285F4" d="M6 38V16.5l8 6.1V38H6Z"/>
-                <path fill="#34A853" d="M34 38V22.6l8-6.1V38h-8Z"/>
-                <path fill="#EA4335" d="M6 16.5V11c0-3.1 3.6-4.9 6.1-3L24 17l11.9-9c2.5-1.9 6.1-.1 6.1 3v5.5l-18 13.7L6 16.5Z"/>
-                <path fill="#FBBC04" d="M34 22.6 42 16.5v-5.2l-8 6.1v5.2Z"/>
-                <path fill="#C5221F" d="M6 11.3v5.2l8 6.1v-5.2l-8-6.1Z"/>
-              </svg>
-            </span>
-            <span>Email</span>
-          </a>
-          <a href={linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
-            <span className="contactIcon brandIcon linkedinIcon" aria-hidden="true">
-              <svg viewBox="0 0 48 48">
-                <circle cx="24" cy="24" r="22" fill="#0A66C2"/>
-                <path fill="#fff" d="M16.2 19.4h-5.1V35h5.1V19.4Zm-2.5-7.5a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM35.9 26c0-4.8-2.6-7-6.1-7-2.8 0-4.1 1.6-4.8 2.7v-2.3h-5.1V35H25v-7.7c0-2 .4-4 3-4 2.6 0 2.7 2.5 2.7 4.2V35h5.1l.1-9Z"/>
-              </svg>
-            </span>
-            <span>LinkedIn</span>
-          </a>
-          <a href={github} target="_blank" rel="noreferrer" aria-label="GitHub">
-            <span className="contactIcon brandIcon githubIcon" aria-hidden="true">
-              <svg viewBox="0 0 48 48">
-                <circle cx="24" cy="24" r="22" fill="#000"/>
-                <path fill="#fff" d="M24 10.5A13.5 13.5 0 0 0 19.7 36.8c.7.1.9-.3.9-.7v-2.6c-4 .9-4.9-1.7-4.9-1.7-.6-1.7-1.6-2.2-1.6-2.2-1.3-.9.1-.9.1-.9 1.5.1 2.2 1.5 2.2 1.5 1.3 2.2 3.4 1.6 4.2 1.2.1-.9.5-1.6.9-2-3.2-.4-6.6-1.6-6.6-7.2 0-1.6.6-2.9 1.5-4-.2-.4-.7-1.9.1-4 0 0 1.2-.4 4.1 1.5a14 14 0 0 1 7.4 0c2.8-1.9 4-1.5 4-1.5.8 2.1.3 3.6.2 4 .9 1.1 1.5 2.4 1.5 4 0 5.6-3.4 6.8-6.7 7.2.5.5 1 1.4 1 2.8v4c0 .4.2.8.9.7A13.5 13.5 0 0 0 24 10.5Z"/>
-              </svg>
-            </span>
-            <span>GitHub</span>
-          </a>
-          <a href={x} target="_blank" rel="noreferrer" aria-label="X">
-            <span className="contactIcon brandIcon xIcon" aria-hidden="true">
-              <svg viewBox="0 0 48 48">
-                <rect x="2" y="2" width="44" height="44" rx="2" fill="#fff"/>
-                <path fill="#11161C" d="M31.2 10h6.5L27 22.2 39.5 38H29.7l-7.6-9.8L13.5 38H7l11.9-13.6L6.9 10h10.1l6.8 8.7L31.2 10Zm-2.3 25.2h3.6L15.1 12.6h-3.9l17.7 22.6Z"/>
-              </svg>
-            </span>
-            <span>X</span>
-          </a>
-          <a href={orcid} target="_blank" rel="noreferrer" aria-label="ORCID">
-            <span className="contactIcon brandIcon orcidIcon" aria-hidden="true">
-              <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/ORCID_iD.svg" alt=""/>
-            </span>
-            <span>ORCID</span>
-          </a>
-        </nav>
-      </div>
-    </footer>
-  </>
+</PremiumSection>
+ <PremiumSection id="software" no="06" title={fr?"Logiciels d’ingénierie":"Engineering Software"} kicker={fr?"Environnements techniques":"Engineering tools"} subtitle={fr?"Environnements de conception, simulation et travail.":"Modelling, simulation, design and productivity environments."}>{softwareGroups.map(group=><div key={group.key}><h3 className="pv-subhead">{group.title[lang]}</h3><div className="pv-tools">{group.items.map(item=><div className="pv-tool" key={item.name}><span className="pv-tool-image"><img src={item.logo} alt="" loading="lazy"/></span><span>{item.name}{item.primary&&<small>{fr?"Environnement principal":"Main environment"}</small>}</span></div>)}</div></div>)}</PremiumSection>
+ <PremiumSection id="engagement" no="07" title={fr?"Engagement institutionnel":"Institutional Engagement"} kicker={fr?"Engagement institutionnel":"Institutional engagement"} subtitle={fr?"7–11 septembre 2026 · Participant · Dakar":"7–11 September 2026 · Participant · Dakar, Senegal"}><EventsSection lang={lang}/></PremiumSection>
+ </main>
+ <section className="pv-contact" id="contact"><div className="pv-wrap"><div><div className="pv-mono">08 / Contact</div><h2>{t.contact.heading.replace(/[.]$/,"")}</h2><p>{t.contact.body}</p><div className="pv-contact-links">{[["LinkedIn",linkedin],["GitHub",github],["X",x],["ORCID",orcid]].map(([label,href])=><a key={label} href={href} target="_blank" rel="noreferrer">{label} ↗</a>)}</div></div><div className="pv-contact-right"><div className="pv-mono">Rabat, Morocco / Dakar, Senegal</div><a className="pv-btn" href={mail}>{fr?"Me contacter":"Get in touch"} ↗</a><a className="pv-link" href="https://form.jotform.com/263254975530058" target="_blank" rel="noreferrer">{fr?"Ouvrir le formulaire":"Open message form"} ↗</a></div></div></section>
+ <footer className="pv-footer"><div className="pv-wrap"><span>© Birane DIAW</span><a href="#top">{fr?"Retour en haut":"Back to top"} ↑</a></div></footer></div>
 }
 function ResearchDetail({publication,lang}){return <>
   <header className="projectHero researchHero">
@@ -560,4 +326,4 @@ function ProjectDetail({project,t,lang}) {
     </div>
   </div>
 )}<section className="detailGrid"><article><p>{t.detail[1]}</p><h2>{project.problem[lang]}</h2></article><article><p>{t.detail[2]}</p><h2>{project.solution[lang]}</h2></article><article><p>{t.detail[3]}</p><ol>{project.steps[lang].map(s=><li key={s}>{s}</li>)}</ol></article><article><p>{t.detail[4]}</p><h2>{project.discussion[lang]}</h2></article><article className="wide"><p>{t.detail[5]}</p><nav className="inline">{project.links.map(([label,href])=><ExtLink href={href} key={label}>{resourceLabel(label,lang)}</ExtLink>)}</nav></article></section></>}
-export default function Portfolio(){const pathname=usePathname();const[lang,setLang]=useState("en");const[navOpen,setNavOpen]=useState(false);useEffect(()=>{setLang(readLanguage());document.documentElement.dataset.theme="light"},[]);useEffect(()=>{document.documentElement.dataset.theme="light";document.documentElement.lang=lang;saveLanguage(lang)},[lang]);useEffect(()=>{setNavOpen(false)},[pathname]);const t=useMemo(()=>copy[lang],[lang]);const projectSlug=pathname?.startsWith("/projects/")?pathname.split("/projects/")[1]?.split("/")[0]:null;const researchSlug=pathname?.startsWith("/research/")?pathname.split("/research/")[1]?.split("/")[0]:null;const project=projects.find(p=>p.slug===projectSlug);const publication=researchSlug?researchPublications[researchSlug]:null;return <main className={`site${!project&&!publication?" premiumHome":""}`}><Top t={t} lang={lang} setLang={setLang} navOpen={navOpen} setNavOpen={setNavOpen}/>{project?<ProjectDetail project={project} t={t} lang={lang}/>:publication?<ResearchDetail publication={publication} lang={lang}/>:<Home t={t} lang={lang}/>}</main>}
+export default function Portfolio(){const pathname=usePathname();const[lang,setLang]=useState("en");const[navOpen,setNavOpen]=useState(false);useEffect(()=>{setLang(readLanguage());document.documentElement.dataset.theme="light"},[]);useEffect(()=>{document.documentElement.dataset.theme="light";document.documentElement.lang=lang;saveLanguage(lang)},[lang]);useEffect(()=>{setNavOpen(false)},[pathname]);const t=useMemo(()=>copy[lang],[lang]);const projectSlug=pathname?.startsWith("/projects/")?pathname.split("/projects/")[1]?.split("/")[0]:null;const researchSlug=pathname?.startsWith("/research/")?pathname.split("/research/")[1]?.split("/")[0]:null;const project=projects.find(p=>p.slug===projectSlug);const publication=researchSlug?researchPublications[researchSlug]:null;if(!project&&!publication)return <Home t={t} lang={lang} setLang={setLang} navOpen={navOpen} setNavOpen={setNavOpen}/>;return <main className="site"><Top t={t} lang={lang} setLang={setLang} navOpen={navOpen} setNavOpen={setNavOpen}/>{project?<ProjectDetail project={project} t={t} lang={lang}/>:publication?<ResearchDetail publication={publication} lang={lang}/>:null}</main>}

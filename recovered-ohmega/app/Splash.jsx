@@ -1,27 +1,17 @@
 'use client';
-import { useEffect, useRef } from 'react';
-import { animate } from 'framer-motion';
-
+import {useEffect,useRef} from 'react';
+import {animate} from 'framer-motion';
 export default function Splash(){
-  const overlay=useRef(null);
-  useEffect(()=>{
-    const el=overlay.current;
-    if(!el || document.documentElement.dataset.bdIntro!=='1')return;
-    const finish=()=>{delete document.documentElement.dataset.bdIntro;};
-    const remaining=Math.max(0,1900-(performance.now()-(window.__bdIntroStart||0)));
-    if(remaining<300){finish();return;}
-    const jobs=[];
-    const logo=el.querySelector('svg');
-    const paths=el.querySelectorAll('path');
-    paths.forEach((path,i)=>{
-      const len=path.getTotalLength();
-      path.style.strokeDasharray=String(len);
-      path.style.strokeDashoffset=String(len);
-      jobs.push(animate(len,0,{duration:Math.min(.65,remaining/3000),delay:i*.10,ease:[.22,1,.36,1],onUpdate:v=>{path.style.strokeDashoffset=String(v)}}));
-    });
-    jobs.push(animate(.88,1,{duration:.5,ease:[.22,1,.36,1],onUpdate:v=>{logo.style.transform='scale('+v+')'}}));
-    const timer=setTimeout(finish,remaining);
-    return()=>{clearTimeout(timer);jobs.forEach(job=>job.stop());finish();};
-  },[]);
-  return <div className="bd-splash" ref={overlay} aria-hidden="true"><svg viewBox="0 0 120 120" width="120" height="120"><rect width="120" height="120" rx="23" fill="#151515"/><g transform="translate(16 28)" stroke="#fff" strokeWidth="5" fill="none" strokeLinejoin="miter"><path d="M8 54 V10 H26 L38 21 L26 32 H8 M26 32 L40 43 L26 54 H8"/><path d="M49 10 H62 L79 27 V37 L62 54 H49 V10"/></g></svg></div>;
+ const overlay=useRef(null);
+ useEffect(()=>{
+  const el=overlay.current;
+  if(!el||document.documentElement.dataset.bdIntro!=='1')return;
+  const paths=Array.from(el.querySelectorAll('path'));
+  const jobs=[];
+  paths.forEach((p,i)=>{p.style.animation='none';p.style.strokeDasharray='1';p.style.strokeDashoffset='1';jobs.push(animate(1,0,{duration:i===0?.62:.66,delay:i===0?.08:.73,ease:[.42,0,.35,1],onUpdate:v=>{p.style.strokeDashoffset=String(v)}}));});
+  const fade=setTimeout(()=>{jobs.push(animate(1,0,{duration:.28,onUpdate:v=>{el.style.opacity=String(v)}}));},1730);
+  const done=setTimeout(()=>{delete document.documentElement.dataset.bdIntro;},2030);
+  return()=>{clearTimeout(fade);clearTimeout(done);jobs.forEach(j=>j.stop());};
+ },[]);
+ return <div className="bd-splash" ref={overlay} aria-hidden="true"><svg viewBox="0 0 64 64" width="140" height="140"><rect width="64" height="64" rx="14" fill="#151515"/><g transform="translate(5.6 12.8) scale(.6)" stroke="#fff" strokeWidth="5.8" fill="none" strokeLinejoin="miter"><path pathLength="1" d="M8 54 V10 H26 L38 21 L26 32 H8 M26 32 L40 43 L26 54 H8"/><path pathLength="1" d="M49 10 H62 L79 27 V37 L62 54 H49 V10"/></g></svg></div>;
 }
