@@ -3,6 +3,7 @@ import {useEffect,useMemo,useState} from "react";
 import {usePathname} from "next/navigation";
 import { sceneForProject } from "../univers/catalog.mjs";
 import EventsSection from "../EventsSection";
+import {ProjectMotion,ResearchMotion,MenaraMotion} from "../EngineeringDemos";
 import {copy as sharedCopy, projects as sharedProjects, projectTags as sharedProjectTags} from "../portfolio-data";
 import {readLanguage,saveLanguage} from "../browser-preferences.mjs";
 import {reportDownloadHref} from "../report-catalog.mjs";
@@ -339,7 +340,7 @@ function Home({t,lang}){return <>
         <span className="experienceDate">{date}</span>
         <div className="experienceContent">
           <div className="experienceHeader"><div><h3>{role}</h3><p className="experienceMeta">{company}</p></div><div className={`experienceLogo ${logoKey==="menara"?"menaraLogo":"s4eLogo"}`}><img src={experienceLogos[logoKey]} alt={`${company.split(" · ")[0]} logo`}/></div></div>
-          {description.split("\n\n").map(paragraph=><p className="experienceBody" key={paragraph}>{paragraph}</p>)}
+          {description.split("\n\n").map(paragraph=><p className="experienceBody" key={paragraph}>{paragraph}</p>)}{logoKey==="menara"?<MenaraMotion lang={lang}/>:null}
           <div className="experienceTags">{tags.split(" · ").slice(0,5).map(tag=><span className="experienceTag" key={tag}>{tag}</span>)}{standards?.split(" · ").slice(0,2).map(tag=><span className="experienceTag standardTag" key={`standard-${tag}`}>{tag}</span>)}</div>
         </div>
       </article>)}</div>
@@ -485,6 +486,7 @@ function ResearchDetail({publication,lang}){return <>
     <h2>{publication.venue[lang]}</h2>
     <div className="researchDetailBrand"><img src={publication.logo} alt={publication.logoAlt}/></div>
   </header>
+  <ResearchMotion kind={publication.key} lang={lang}/>
   <section className="detailGrid researchDetailGrid">
     <article className="wide researchAbstractArticle">
       <div className="abstractFrame">
@@ -511,7 +513,7 @@ function ProjectDetail({project,t,lang}) {
     window.addEventListener("keydown",onEscape);
     return ()=>window.removeEventListener("keydown",onEscape);
   },[activeImage]);
-  return <><header className="projectHero"><ExtLink href="/">{t.detail[0]}</ExtLink><p>{project.no} · {project.field[lang]}{project.stage ? <span className="projectStageLabel">{project.stage[lang]}</span> : null}</p><h1>{project.title}</h1><h2>{project.body[lang]}</h2>{sceneForProject(project.slug) && <a className="projectAnimationLink" href={`/univers#${sceneForProject(project.slug).id}`}>{lang==="fr"?"Explorer l’animation 3D":"Explore the 3D animation"}</a>}{projectTags[project.slug]?.standards?.length?<div className="caseStudyStandards" aria-label={lang==="fr"?"Normes de référence":"Reference standards"}>{projectTags[project.slug].standards.map(tag=><span className="projectTag standardTag" key={tag}>{tag}</span>)}</div>:null}</header>{project.image?<figure className={project.gallery?.length?"projectVisual smartSenseLeadVisual motionSection":"projectVisual motionSection"}><div className="projectVisualFrame">{project.gallery?.length?
+  return <><header className="projectHero"><ExtLink href="/">{t.detail[0]}</ExtLink><p>{project.no} · {project.field[lang]}{project.stage ? <span className="projectStageLabel">{project.stage[lang]}</span> : null}</p><h1>{project.title}</h1><h2>{project.body[lang]}</h2>{sceneForProject(project.slug) && <a className="projectAnimationLink" href={`/univers#${sceneForProject(project.slug).id}`}>{lang==="fr"?"Explorer l’animation 3D":"Explore the 3D animation"}</a>}{projectTags[project.slug]?.standards?.length?<div className="caseStudyStandards" aria-label={lang==="fr"?"Normes de référence":"Reference standards"}>{projectTags[project.slug].standards.map(tag=><span className="projectTag standardTag" key={tag}>{tag}</span>)}</div>:null}</header>{sceneForProject(project.slug)?<ProjectMotion key={project.slug} slug={project.slug} lang={lang}/>:null}{project.image?<figure className={project.gallery?.length?"projectVisual smartSenseLeadVisual motionSection":"projectVisual motionSection"}><div className="projectVisualFrame">{project.gallery?.length?
   <button type="button" className="smartSenseCoverOpen" onClick={()=>setActiveImage({src:project.image,caption:project.visualNote?.[lang]||project.title})} aria-label={lang==="fr"?"Agrandir la vue PCB principale":"Enlarge main PCB view"}>
     <img src={project.image} alt={project.title}/>
   </button>:
