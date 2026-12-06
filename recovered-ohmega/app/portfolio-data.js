@@ -156,8 +156,8 @@ export const projects = [
     "fr": "Un schéma seul ne prouve pas le bon fonctionnement des relais, verrouillages et temporisations. Vérifier les séquences avant câblage peut aider à repérer des erreurs logiques, former les techniciens et préparer le dépannage."
   },
   "solution": {
-    "en": "Adapt the open-source qet-simulador project to a single QElectroTech file containing 13 circuits across 14 sheets. Isolate each circuit, preserve linked power/control sheets and use Python and JavaScript logic engines to explore switching states.",
-    "fr": "Adapter le projet libre qet-simulador à un fichier QElectroTech regroupant 13 circuits sur 14 folios. Isoler les circuits, conserver les liaisons puissance/commande et exploiter les moteurs logiques Python et JavaScript pour explorer les états de commutation."
+    "en": "Extend an existing open-source simulator to support a single QElectroTech file containing 13 circuits across 14 sheets (source credits in the CircuitFlow repository). Isolate each circuit, preserve linked power/control sheets and use Python and JavaScript logic engines to explore switching states.",
+    "fr": "Adapter un simulateur open source existant à un fichier QElectroTech regroupant 13 circuits sur 14 folios (crédits dans le dépôt CircuitFlow). Isoler les circuits, conserver les liaisons puissance/commande et exploiter les moteurs logiques Python et JavaScript pour explorer les états de commutation."
   },
   "steps": {
     "en": [
@@ -281,10 +281,6 @@ export const projects = [
     [
       "GitHub · CircuitFlow",
       "https://github.com/diawbirane10-lgtm/CircuitFlow"
-    ],
-    [
-      "Upstream simulator · qet-simulador",
-      "https://github.com/tonymarim/qet-simulador"
     ]
   ]
 },
