@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
-import { animate as motionAnimate } from 'framer-motion';
+import { animate as motionAnimate, motion, useReducedMotion } from 'framer-motion';
 import { waveWorld, batteryWorld, driveWorld } from './additional-scenes';
 import { SVGRenderer } from 'three/addons/renderers/SVGRenderer.js';
 
@@ -39,8 +39,15 @@ function pulses(group, curve, mat, count = 4, radius = .065) {
   });
 }
 
+const views=[
+{en:['IR / ultrasonic sensing','Conditioning PCB','Signal path'],fr:['Capteurs IR / ultrasons','PCB de conditionnement','Trajet du signal'],positions:[[-1.2,.7,2],[0,.8,0],[1,1.1,-.6]],accent:'#22846f'},
+{en:['Transmission','Protection relay','Outgoing feeders'],fr:['Transport','Relais de protection','Départs'],positions:[[-2.4,3.5,-.9],[.1,1.4,-.7],[1.9,1.3,1.65]],accent:'#2879a9'},
+{en:['25 kV overhead line','Pantograph','Traction & recovery'],fr:['Caténaire 25 kV','Pantographe','Traction et récupération'],positions:[[-2,3.05,0],[-.3,3.04,0],[.6,.8,.65]],accent:'#2879a9'},
+{en:['Wave capture','PMSG / conversion','Grid connection'],fr:['Captage de la houle','PMSG / conversion','Raccordement réseau'],positions:[[-2,1.5,0],[.25,1.4,-.65],[3.1,2.7,-.7]],accent:'#147c91'},
+{en:['Battery cells','Busbar / pack','Power interface'],fr:['Cellules','Busbar / pack','Interface de puissance'],positions:[[-1.8,1.6,0],[.2,1.8,.2],[2.7,1.2,-.2]],accent:'#22846f'},
+{en:['Power bridge','Stator & windings','Rotor & shaft'],fr:['Pont de puissance','Stator et bobinages','Rotor et arbre'],positions:[[-2.8,1.35,-.6],[.25,2.0,0],[2.5,1.45,0]],accent:'#b56e32'}];
 function sensorWorld(world) {
-  const shell = material(0x183343), pcb = material(palette.green), metal = material(palette.metal, { metalness: .65 });
+  const shell = material(0x2b3640,{roughness:.38,metalness:.25}), pcb = material(0x175c43,{roughness:.55}), metal = material(0xadb8c0, { metalness: .72,roughness:.3 });
   const gold = material(0xc6a050), blue = material(palette.blue), chip = material(0x13222b);
   box(world, [3.8, .13, 2.6], [0, .25, 0], shell);
   box(world, [3.8, .85, .13], [0, .72, -1.24], shell);
@@ -50,6 +57,11 @@ function sensorWorld(world) {
   const board = new THREE.Group(); world.add(board);
   box(board, [3.35, .08, 2.12], [0, .47, 0], pcb);
   box(board, [.58, .12, .58], [0, .59, -.02], chip);
+  for(let i=0;i<8;i++){const x=-1.36+(i%4)*.42,z=.25+Math.floor(i/4)*.36;box(board,[.24,.09,.13],[x,.57,z],i%2?chip:metal);for(const side of [-1,1])box(board,[.06,.025,.14],[x+side*.13,.53,z],gold);}
+  for(let i=0;i<5;i++)box(board,[.015,.018,.55],[.6+i*.075,.52,-.15],gold);
+  for(const x of [-1.25,1.25])for(const z of [-.8,.8]){cylinder(board,.075,.025,[x,.53,z],gold);cylinder(board,.034,.03,[x,.545,z],chip);}
+  for(const x of [-1.4,1.4]){const transducer=cylinder(world,.23,.14,[x,.8,1.39],metal,32);transducer.rotation.x=Math.PI/2;const face=cylinder(world,.16,.15,[x,.8,1.46],chip,32);face.rotation.x=Math.PI/2;}
+  for(const x of [-1.7,1.7])for(const z of [-1.1,1.1]){cylinder(world,.12,.9,[x,.72,z],metal,16);}
   for (let i = 0; i < 6; i++) {
     box(board, [.04, .04, .2], [-.23 + i * .09, .59, -.4], metal);
     box(board, [.04, .04, .2], [-.23 + i * .09, .59, .38], metal);
@@ -64,7 +76,9 @@ function sensorWorld(world) {
   for (const x of [-1.55, 1.55]) for (const z of [-.94, .94]) cylinder(world, .07, .35, [x, .58, z], gold);
   const coil = new THREE.Mesh(new THREE.TorusGeometry(.43, .055, 8, 32), gold); coil.rotation.x = Math.PI / 2; coil.position.set(-.82, .65, -.03); board.add(coil);
   const lid = new THREE.Group(); world.add(lid);
-  box(lid, [3.8, .16, 2.6], [0, 0, 0], blue);
+  box(lid, [3.8, .16, 2.6], [0, 0, 0], shell);
+  for(let i=0;i<9;i++)box(lid,[.075,.065,.48],[-1.48+i*.16,.11,.68],metal);
+  for(const x of [-1.65,1.65])for(const z of [-1.1,1.1])cylinder(lid,.085,.035,[x,.11,z],metal);
   box(lid, [1.5, .04, .65], [0, .1, 0], chip);
   box(lid, [1.24, .02, .42], [0, .13, 0], material(0x96cadb, { emissive: 0x164358, emissiveIntensity: .25 }));
   const ringMat = new THREE.MeshBasicMaterial({ color: palette.blue, transparent: true, opacity: .5, depthWrite: false });
@@ -100,6 +114,11 @@ function gridWorld(world) {
   for (const y of [2.5, 3.3]) beam(tower, [-1, y, 0], [1, y, 0], .05, metal);
   for (const z of [-.3, .3]) wire(world, [[-2.4, 3.5, z - .9], [-1.1, 2.8, z - .9], [.2, 3.1, z - .9]], material(0x5f7a90), .018);
   box(world, [1, 1.6, 1], [.1, 1, -.7], navy);
+  for(let i=0;i<3;i++){const x=-.22+i*.32;for(let k=0;k<5;k++)cylinder(world,.105,.055,[x,1.88+k*.1,-.7],pale,16);cylinder(world,.035,.55,[x,2.08,-.7],metal,10);}
+  for(let k=0;k<7;k++)box(world,[.035,1.02,.68],[.62+k*.06,.96,-.7],metal);
+  box(world,[1.52,.14,1.3],[.1,.24,-.7],metal);
+  for(const x of [-3.25,3.25])for(const z of [-2.45,2.45]){cylinder(world,.045,.68,[x,.55,z],metal,8);}
+  for(const z of [-2.45,2.45])for(const y of [.52,.77])beam(world,[-3.25,y,z],[3.25,y,z],.018,metal);
   box(world, [.76, .51, .04], [.1, 1.36, -.18], material(0x92c9de, { emissive: 0x24516a, emissiveIntensity: .4 }));
   for (let i = 0; i < 3; i++) box(world, [.64, .035, .06], [.1, .73 + i * .12, -.17], metal);
   const states = [], flows = [];
@@ -110,6 +129,8 @@ function gridWorld(world) {
     const lampMat = material(palette.blue, { emissive: palette.blue, emissiveIntensity: .45 });
     box(world, [.42, .29, .04], [x, .93, z + .44], lampMat);
     box(world, [.2, .36, .05], [x, .46, z + .44], navy);
+    for(let k=0;k<4;k++)box(world,[.58,.035,.025],[x,.76+k*.06,z+.435],metal);
+    for(const dx of [-.22,0,.22])cylinder(world,.05,.25,[x+dx,1.48,z],navy,12);
     const breaker = box(world, [.28, .06, .11], [x, .34, .83], blue);
     states.push({ lampMat, breaker });
     const path = wire(world, [[.1, .27, -.1], [.1, .27, .45], [x, .27, .75], [x, .27, 1.25]], material(0x87acc5), .025);
@@ -150,12 +171,17 @@ function trainWorld(world) {
   wire(world, Array.from({length:17}, (_,i) => {const x=-3.6+i*.45;return [x,messengerY(x),0];}), metal, .018);
   for (const x of [-3, -2, -1, 0, 1, 2, 3]) beam(world, [x, contactY, 0], [x, messengerY(x), 0], .012, metal);
   const train = new THREE.Group(); world.add(train);
-  box(train, [4.4, .95, 1.28], [0, 1.15, 0], white);
+  const body=box(train,[4.4,.95,1.28],[0,1.15,0],white);
+  const cutaway=new THREE.Group();train.add(cutaway);
+  const equipment=[[-1.28,.99,0],[-.18,.99,0],[.94,.99,0]];
+  equipment.forEach((p,i)=>{box(cutaway,[.67,.42,.83],p,i===0?metal:blue);for(let k=0;k<5;k++)box(cutaway,[.07,.05,.72],[p[0]-.25+k*.125,1.23,0],navy);});
+  for(const x of [-1.45,1.35]){const axle=cylinder(train,.09,1.5,[x,.57,0],metal);axle.rotation.x=Math.PI/2;box(train,[.72,.22,.8],[x,.76,0],navy);}
+  const sidePanels=[];
   box(train, [4.3, .14, 1.33], [0, .88, 0], blue);
   box(train, [3.6, .18, 1.12], [-.2, 1.72, 0], metal);
   const nose = box(train, [.68, .78, 1.2], [2.22, 1.08, 0], white); nose.rotation.z = -.24;
   box(train, [.05, .39, .97], [2.52, 1.25, 0], navy).rotation.z = -.24;
-  for (let i = 0; i < 6; i++) for (const z of [-.655, .655]) box(train, [.4, .38, .025], [-1.67 + i * .57, 1.34, z], navy);
+  for (let i = 0; i < 6; i++) for (const z of [-.655, .655]) sidePanels.push(box(train, [.4, .38, .025], [-1.67 + i * .57, 1.34, z], navy));
   const wheels = [];
   for (const x of [-1.45, 1.35]) for (const z of [-.66, .66]) {
     const wheel = cylinder(train, .25, .13, [x, .57, z], navy); wheel.rotation.x = Math.PI / 2;
@@ -175,7 +201,8 @@ function trainWorld(world) {
   const route = wire(world, [[-2.6, .28, 1.7], [-2.6, .28, 1.1], [.6, .28, 1.1], [.6, .28, .65]], material(0x97b8ce), .025);
   const moving = pulses(world, route, material(0x3a9cc6, { emissive: palette.blue, emissiveIntensity: .6 }), 6, .065);
   let distance = 0, wheelAngle = 0, flowPhase=0;
-  return (time, delta, action, immediate, blend=Number(action)) => {
+  return (time, delta, action, immediate, blend=Number(action),exploded=0) => {
+    body.position.y=1.15+exploded*1.45; sidePanels.forEach(p=>p.position.y=1.34+exploded*1.45);cutaway.visible=exploded>.1;
     distance += delta * THREE.MathUtils.lerp(.9,.3,blend);
     wheelAngle -= delta * THREE.MathUtils.lerp(2.3,.9,blend);
     flowPhase += delta * (1-2*blend);
@@ -187,7 +214,8 @@ function trainWorld(world) {
 
 export default function LiveScene({ index = 0, lang = 'en', onReady }) {
   const mount = useRef(null), runtime = useRef(null), configuration = useRef({ paused: false, action: false });
-  const [paused, setPaused] = useState(false), [action, setAction] = useState(false), [exploded,setExploded]=useState(false), [failed, setFailed] = useState(false);
+  const [paused, setPaused] = useState(false), [action, setAction] = useState(false), [exploded,setExploded]=useState(false), [failed, setFailed] = useState(false),[annotated,setAnnotated]=useState(true);
+  const labelRefs=useRef([]), reduce=useReducedMotion(), view=views[index];
   const fr = lang === 'fr';
   configuration.current = { paused, action, exploded };
 
@@ -205,15 +233,20 @@ export default function LiveScene({ index = 0, lang = 'en', onReady }) {
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(34, 1, .1, 60);
     const world = new THREE.Group(); scene.add(world);
-    const floor = box(world, [9, .15, 6.4], [0, .08, .1], material(0xf2f7fb)); floor.castShadow = false;
+    const floor = box(world, [9.4, .20, 6.8], [0, .05, .1], material(0xe8eef2,{roughness:.83})); floor.castShadow = false;
+    const stage=new THREE.GridHelper(9.1,18,0x9db4c2,0xc9d7df);stage.position.y=.161;stage.material.transparent=true;stage.material.opacity=.47;world.add(stage);
+    const edges=new THREE.LineSegments(new THREE.EdgesGeometry(floor.geometry),new THREE.LineBasicMaterial({color:0x8298a8}));edges.position.copy(floor.position);world.add(edges);
+    const anchors=view.positions.map(p=>new THREE.Vector3(...p));
     renderer.setPixelRatio?.(Math.min(window.devicePixelRatio || 1, 1.5));
     if (renderer.shadowMap) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; }
     renderer.outputColorSpace = THREE.SRGBColorSpace;
+    if(renderer.isWebGLRenderer){renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;}
     renderer.setClearColor(0xffffff, 0);
     renderer.domElement.setAttribute('aria-hidden', 'true'); renderer.domElement.style.touchAction = 'pan-y';
     renderer.domElement.style.display = 'block'; renderer.domElement.style.width = '100%'; renderer.domElement.style.height = '100%';
     host.appendChild(renderer.domElement);
-    scene.add(new THREE.HemisphereLight(0xffffff, 0xa7bed1, 2.8));
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xa7bed1, 2.0));
+    const fill=new THREE.DirectionalLight(0xd9eaff,1.4);fill.position.set(-6,4,-5);scene.add(fill);
     scene.add(new THREE.AmbientLight(0xffffff, .6));
     const light = new THREE.DirectionalLight(0xffffff, 3.2); light.position.set(4, 9, 6); light.castShadow = true;
     light.shadow.mapSize.set(1024, 1024); light.shadow.camera.left = -7; light.shadow.camera.right = 7; light.shadow.camera.top = 7; light.shadow.camera.bottom = -7; light.shadow.normalBias = .04; if (renderer.domElement.tagName.toLowerCase() === 'svg') light.intensity = .65; scene.add(light);
@@ -228,7 +261,7 @@ export default function LiveScene({ index = 0, lang = 'en', onReady }) {
       camera.position.set(Math.sin(yaw) * Math.cos(elevation) * radius, Math.sin(elevation) * radius + target.y, Math.cos(yaw) * Math.cos(elevation) * radius);
       camera.lookAt(target);
     }
-    function paint(delta = 0, immediate = false) { animate(elapsed, delta, configuration.current.action, immediate, blend, explodedBlend); updateCamera(); renderer.render(scene, camera); }
+    function paint(delta = 0, immediate = false) { animate(elapsed, delta, configuration.current.action, immediate, blend, explodedBlend); updateCamera(); renderer.render(scene, camera); anchors.forEach((anchor,i)=>{const el=labelRefs.current[i];if(!el)return;const p=anchor.clone().project(camera);el.style.left=(((p.x+1)/2)*100)+'%';el.style.top=(((1-p.y)/2)*100)+'%';el.style.visibility=(p.z<1&&p.z>-1&&Math.abs(p.x)<.94&&Math.abs(p.y)<.94)?'visible':'hidden';}); }
     function shouldRun() { return !disposed && visible && !document.hidden && !configuration.current.paused; }
     function tick(now) {
       frame = 0;
@@ -298,9 +331,9 @@ export default function LiveScene({ index = 0, lang = 'en', onReady }) {
   const states = fr ? [action ? 'Boîtier ouvert · chaîne de mesure visible' : 'Boîtier fermé · scan du capteur', action ? 'Incident illustratif · délestage par étapes' : 'Réseau alimenté · départs disponibles', action ? 'Freinage · retour d’énergie illustratif' : 'Traction · énergie vers le train', action ? 'Houle active · injection réseau coupée' : 'Houle active · conversion et injection réseau', action ? 'Charge · énergie vers les cellules' : 'Décharge · énergie vers la charge', action ? 'Commande inversée · rotation inverse' : 'Commande directe · rotation du rotor'] : [action ? 'Enclosure open · measurement chain exposed' : 'Enclosure closed · sensor scan', action ? 'Illustrative incident · staged shedding' : 'Grid supplied · feeders available', action ? 'Braking · illustrative energy return' : 'Traction · energy to the train', action ? 'Waves active · grid injection disconnected' : 'Waves active · conversion and grid injection', action ? 'Charging · energy into cells' : 'Discharging · energy to load', action ? 'Reversed control · reverse rotation' : 'Forward control · rotor rotation'];
   return <div className="u-live-scene">
     {failed ? <div className="u-live-fallback"><img src={fallbackImages[index]} alt={fr ? 'Illustration du projet' : 'Project illustration'}/><p role="status">{fr ? 'La vue 3D est indisponible sur cet appareil. L’illustration et l’étude restent accessibles.' : 'The 3D view is unavailable on this device. The illustration and case study remain available.'}</p></div> : <>
-      <div className="u-live-canvas" ref={mount} role="img" aria-label={fr ? `Vue 3D conceptuelle interactive. ${states[index]}.` : `Interactive conceptual 3D view. ${states[index]}.`}/>
-      <div className="u-live-controls"><button type="button" onClick={() => setAction(value => !value)} aria-pressed={action}>{action ? activeLabels[index] : labels[index]}</button><button type="button" onClick={() => setPaused(value => !value)} aria-pressed={paused}>{paused ? fr ? 'Reprendre' : 'Play' : fr ? 'Pause' : 'Pause'}</button><button type="button" onClick={() => runtime.current?.rotate(-1)} aria-label={fr ? 'Tourner la vue vers la gauche' : 'Rotate the view left'}>↶</button><button type="button" onClick={() => runtime.current?.rotate(1)} aria-label={fr ? 'Tourner la vue vers la droite' : 'Rotate the view right'}>↷</button>{(index===4||index===5)&&<button type="button" onClick={()=>setExploded(v=>!v)} aria-pressed={exploded}>{exploded?(fr?"Refermer":"Assemble"):(fr?"Vue éclatée":"Exploded view")}</button>}<button type="button" onClick={() => runtime.current?.inspect()}>{fr ? "Zoom / vue d’ensemble" : "Zoom / overview"}</button><button type="button" onClick={() => runtime.current?.reset()}>{fr ? 'Réinitialiser la vue' : 'Reset view'}</button></div>
-      <p className="u-live-status" aria-live="polite">{states[index]} · {fr ? 'Faire glisser pour tourner' : 'Drag to rotate'}</p>
+      <div className="bd-viewport" style={{"--scene-accent":view.accent}}><div className="bd-viewport-header"><span>BD / 0{index+1}</span><span>{fr?"VUE TECHNIQUE":"ENGINEERING VIEW"}</span><span>3D · {fr?"PRINCIPE":"CONCEPT"}</span></div><div className="bd-canvas-wrap"><div className="u-live-canvas" ref={mount} role="img" aria-label={fr ? `Vue 3D conceptuelle interactive. ${states[index]}.` : `Interactive conceptual 3D view. ${states[index]}.`}/><div className="bd-anchors" aria-hidden="true" style={{opacity:annotated?1:0}}>{view[lang].map((label,i)=><span className="bd-anchor" key={i} ref={el=>{labelRefs.current[i]=el}}><b>{String(i+1).padStart(2,"0")}</b></span>)}</div></div><div className="bd-component-key">{view[lang].map((label,i)=><div key={label}><span>0{i+1}</span>{label}</div>)}</div></div>
+      <div className="u-live-controls"><button type="button" onClick={() => setAction(value => !value)} aria-pressed={action}>{action ? activeLabels[index] : labels[index]}</button><button type="button" onClick={() => setPaused(value => !value)} aria-pressed={paused}>{paused ? fr ? 'Reprendre' : 'Play' : fr ? 'Pause' : 'Pause'}</button><button type="button" onClick={() => runtime.current?.rotate(-1)} aria-label={fr ? 'Tourner la vue vers la gauche' : 'Rotate the view left'}>↶</button><button type="button" onClick={() => runtime.current?.rotate(1)} aria-label={fr ? 'Tourner la vue vers la droite' : 'Rotate the view right'}>↷</button>{(index===2||index===4||index===5)&&<button type="button" onClick={()=>setExploded(v=>!v)} aria-pressed={exploded}>{exploded?(fr?"Refermer":"Assemble"):(fr?"Vue éclatée":"Exploded view")}</button>}<button type="button" onClick={()=>setAnnotated(v=>!v)} aria-pressed={annotated}>{fr?"Repères":"Labels"}</button><button type="button" onClick={() => runtime.current?.inspect()}>{fr ? "Zoom / vue d’ensemble" : "Zoom / overview"}</button><button type="button" onClick={() => runtime.current?.reset()}>{fr ? 'Réinitialiser la vue' : 'Reset view'}</button></div>
+      <motion.p className="u-live-status" aria-live="polite" key={states[index]} initial={{opacity:reduce?1:.4}} animate={{opacity:1}} transition={{duration:reduce?0:.35}}>{states[index]} · {fr ? 'Faire glisser pour tourner' : 'Drag to rotate'}</motion.p>
     </>}
   </div>;
 }
