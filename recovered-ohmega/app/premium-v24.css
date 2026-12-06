@@ -1,0 +1,36 @@
+
+/* V2.4 integration, scoped to the portfolio home. No route changes. */
+.premiumHome{--max:1192px;--line:#dfe2e3;--ink:#151719;--mut:#596066;--navy:#151719}
+html body .site.premiumHome :is(h1,h2,h3,h4){font-family:Arial,Helvetica,sans-serif!important;font-style:normal!important;letter-spacing:-.035em!important}
+html body .site.premiumHome :is(p,span,div,a,button,li,figcaption){font-family:Arial,Helvetica,sans-serif!important}
+.site.premiumHome .topbar .brandMark{width:42px!important;height:42px!important;flex-basis:42px!important;border:0!important;border-radius:9px!important;background:#151515!important;color:white!important}
+.site.premiumHome .sectionHead .sectionTitle::after,.site.premiumHome .footerSectionTitle::after{content:none!important}
+.site.premiumHome .section{padding:clamp(42px,6vw,82px) 0!important}
+.site.premiumHome .heroPrimaryPanel h1{font-size:clamp(48px,8vw,106px)!important}
+.site.premiumHome .heroPrimaryPanel .lead{font-size:clamp(23px,3vw,34px)!important;line-height:1.18!important;text-transform:none!important}
+.site.premiumHome .heroPrimaryPanel .introCopy{font-size:16px!important}
+.site.premiumHome #about .aboutStatement p{font-size:17px!important;line-height:1.65!important}
+.site.premiumHome #projects .premiumWorkGrid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px!important;border:0!important}
+.site.premiumHome #projects #aerovolt-preview{grid-column:1/-1!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:18px 28px!important;border:1px solid var(--line)!important;padding:26px!important;background:#f7f8f7!important;min-width:0}
+.site.premiumHome #projects #aerovolt-preview .workRowIndex{grid-column:1/-1!important;grid-row:auto!important}
+.site.premiumHome #projects #aerovolt-preview .workRowMain{grid-column:1!important;grid-row:auto!important}
+.site.premiumHome #projects #aerovolt-preview .aeroPreviewSummary{grid-column:2!important;grid-row:2/4!important}
+.site.premiumHome #projects #aerovolt-preview .workRowMeta{grid-column:1!important;grid-row:auto!important}
+.site.premiumHome #projects #aerovolt-preview .aeroOngoing{color:#9a4708!important;background:#fff4e8!important;border-color:#eab880!important}
+.site.premiumHome .premiumFilters{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;padding:8px 0}
+.site.premiumHome .premiumFilters button{border:1px solid var(--line);background:white;padding:9px 14px;min-height:44px;color:var(--ink);cursor:pointer;font-size:13px}
+.site.premiumHome .premiumFilters button[aria-pressed=true]{background:#151719;color:white;border-color:#151719}
+.site.premiumHome #projects .premiumProjectCard{display:flex!important;flex-direction:column!important;gap:0!important;min-width:0!important;overflow:hidden;border:1px solid var(--line)!important;padding:0!important;background:white!important;transition:border-color .2s,box-shadow .2s}
+.site.premiumHome #projects .premiumProjectCard:hover{border-color:#9ba6a2!important;box-shadow:0 12px 28px #0000000b}
+.site.premiumHome .premiumProjectVisual{display:block;width:100%;aspect-ratio:16/10;background:#f4f5f4;overflow:hidden;border-bottom:1px solid var(--line)}
+.site.premiumHome .premiumProjectVisual img{display:block;width:100%;height:100%;object-fit:contain}
+.site.premiumHome .premiumVisualCaption{font-size:11px;line-height:1.4;color:#596066;padding:9px 20px;margin:0;border-bottom:1px solid var(--line);text-transform:uppercase;letter-spacing:.05em}
+.site.premiumHome #projects .premiumProjectCard .workRowIndex{padding:18px 20px 0!important}
+.site.premiumHome #projects .premiumProjectCard .workRowMain{padding:8px 20px 0!important;width:100%!important}
+.site.premiumHome #projects .premiumProjectCard h3{font-size:clamp(21px,2.5vw,29px)!important;line-height:1.15!important}
+.site.premiumHome #projects .premiumProjectCard .workRowSummary{padding:0 20px 18px!important;max-width:none!important;width:100%!important;margin:0!important}
+.site.premiumHome #projects .premiumProjectCard .workRowMeta{margin-top:auto!important;padding:0 20px 20px!important;align-items:flex-start!important;gap:10px!important;width:100%!important}
+.site.premiumHome .premiumProjectCard .workAnimationLink{color:#276553!important}
+.site.premiumHome .premiumFilters button:focus-visible,.site.premiumHome .premiumProjectVisual:focus-visible{outline:3px solid #276553;outline-offset:3px}
+@media(max-width:760px){.site.premiumHome #projects .premiumWorkGrid{grid-template-columns:minmax(0,1fr)!important}.site.premiumHome #projects #aerovolt-preview{display:flex!important;flex-direction:column!important;padding:20px!important;gap:14px!important}}
+@media(prefers-reduced-motion:reduce){.site.premiumHome .premiumProjectCard{transition:none!important}}

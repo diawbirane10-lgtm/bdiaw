@@ -8,6 +8,7 @@ import SiteAnalytics from './SiteAnalytics';
 import MotionEngine from './MotionEngine';
 import Splash from './Splash';
 import './bd-motion.css';
+import './premium-v24.css';
 
 const siteUrl = 'https://b-diaw.com';
 const orcidUrl = 'https://orcid.org/0009-0003-4015-7854';
@@ -152,7 +153,7 @@ const profileJsonLd = [
 export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head><script dangerouslySetInnerHTML={{__html:`try{if(location.pathname==="/"&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.getItem("bd-intro-v1")){sessionStorage.setItem("bd-intro-v1","1");window.__bdIntroStart=performance.now();document.documentElement.dataset.bdIntro="1";setTimeout(()=>{delete document.documentElement.dataset.bdIntro},1950)}}catch(e){}`}}/></head>
+      <head><script dangerouslySetInnerHTML={{__html:`try{if(location.pathname==="/"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){window.__bdIntroStart=performance.now();document.documentElement.dataset.bdIntro="1";setTimeout(()=>{delete document.documentElement.dataset.bdIntro},1950)}}catch(e){}`}}/></head>
       <body>
         <Splash />
         <MotionEngine />
