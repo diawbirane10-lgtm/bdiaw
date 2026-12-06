@@ -150,7 +150,7 @@ export function driveWorld(world) {
 // start/stop sequence, not a numerical solver or a wiring-ready cabinet.
 export function circuitFlowWorld(world) {
   // Coordinates are taken from the actual 03.1/03.2 browser-rendered QET folios.
-  // 20 power conductors + 8 command conductors, plus the two matched folio references.
+  // 21 power conductors + 8 command conductors, plus the two matched folio references.
   // This is a schematic 3D layout, not a panel manufacturing drawing.
   const dark=mat(0x263746), light=mat(0xf3f6f8), metal=mat(C.metal), navy=mat(C.navy);
   const p=(x,y,z=.25)=>[-3.98+(x-230)*.008,3.48-(y-60)*.0056,z];
@@ -207,6 +207,7 @@ export function circuitFlowWorld(world) {
     [[[293,100],[410,100],[410,120]],dc,'q2']
   ];
   D.forEach(([pts,col,gate])=>wirePath(c,pts,col,gate));
+  stud(c(410,370));stud(c(410,440));
   // Matched folio references: PSU L+ -> upper command rail; L- -> return.
   const bridge=(a,b,offset,color,gate)=>{
     const pts=[a,[offset,a[1],.25],[offset,b[1],.25],b];
@@ -237,7 +238,13 @@ export function circuitFlowWorld(world) {
   moduleAt(p,440,350,4,.74,.235,'coil',dark);
   moduleAt(p,450,440,3,.58,.235,'healthy');
   moduleAt(p,570,180,2,.39,.44,'q2');
-  moduleAt(p,650,275,2,.43,.24,'q2');
+  // AC/DC supply has lateral L,N and +,- terminals in the QET symbol.
+  const psu=new THREE.Group();psu.position.set(...p(650,275,.02));world.add(psu);
+  box(psu,[.33,.21,.30],[0,0,0],light);
+  box(psu,[.22,.045,.04],[0,.055,.17],navy);
+  const psuLamp=box(psu,[.055,.045,.035],[.095,-.035,.19],mat(0x75828b));
+  lamps.push({lever:null,lamp:psuLamp,gate:'q2',h:0});
+  for(const x of [630,670])for(const y of [270,280])stud(p(x,y));
   // SOURCE five terminals (L1, L2, L3, N, PE) and motor terminal block.
   box(world,[.20,.58,.25],p(230,100,.02),light);
   for(let i=0;i<5;i++)stud(p(240,60+20*i));
@@ -269,7 +276,7 @@ export function circuitFlowWorld(world) {
   return (time,delta,action,immediate,blend=Number(action),exploded=0,starter={q1:true,q2:true,trip:false,k1:false})=>{
     const state={source:true,q1:starter.q1,q2:starter.q2,healthy:!starter.trip,ready:starter.q2&&!starter.trip,coil:starter.k1,power:starter.q1&&starter.k1,always:true,never:false};
     for(const {material,color,gate} of wires){material.color.setHex(color);material.emissive.setHex(state[gate]?0xc58337:0x000000);material.emissiveIntensity=state[gate]?.42:0;}
-    for(const {lever,lamp,gate,h} of lamps){lever.position.y=state[gate]?h*.06:-h*.08;lamp.material.color.setHex(state[gate]?C.green:0x75828b);}
+    for(const {lever,lamp,gate,h} of lamps){if(lever&&gate!=='healthy')lever.position.y=state[gate]?h*.06:-h*.08;lamp.material.color.setHex(state[gate]?C.green:gate==='healthy'?0xba4141:0x75828b);}
     for(const {arm,gate} of contacts){arm.rotation.z=state[gate]?0:.62;arm.material.color.setHex(state[gate]?C.green:0x536675);}
     if(state.power)angle+=delta*3;
     shaft.rotation.x=angle;
