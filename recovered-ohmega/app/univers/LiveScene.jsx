@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
+import { animate as motionAnimate } from 'framer-motion';
 import { waveWorld, batteryWorld, driveWorld } from './additional-scenes';
 import { SVGRenderer } from 'three/addons/renderers/SVGRenderer.js';
 
@@ -46,21 +47,22 @@ function sensorWorld(world) {
   box(world, [.13, .85, 2.6], [-1.84, .72, 0], shell);
   box(world, [.13, .85, 2.6], [1.84, .72, 0], shell);
   box(world, [3.8, .85, .13], [0, .72, 1.24], shell);
-  box(world, [3.35, .08, 2.12], [0, .47, 0], pcb);
-  box(world, [.58, .12, .58], [0, .59, -.02], chip);
+  const board = new THREE.Group(); world.add(board);
+  box(board, [3.35, .08, 2.12], [0, .47, 0], pcb);
+  box(board, [.58, .12, .58], [0, .59, -.02], chip);
   for (let i = 0; i < 6; i++) {
-    box(world, [.04, .04, .2], [-.23 + i * .09, .59, -.4], metal);
-    box(world, [.04, .04, .2], [-.23 + i * .09, .59, .38], metal);
+    box(board, [.04, .04, .2], [-.23 + i * .09, .59, -.4], metal);
+    box(board, [.04, .04, .2], [-.23 + i * .09, .59, .38], metal);
   }
   for (let i = 0; i < 4; i++) {
     const x = -1.24 + i * .8;
     const port = cylinder(world, .17, .5, [x, .67, 1.43], metal); port.rotation.x = Math.PI / 2;
     const cable = cylinder(world, .065, .7, [x, .67, 1.98], chip); cable.rotation.x = Math.PI / 2;
-    box(world, [.3, .18, .37], [x, .61, -.7], metal);
-    wire(world, [[x, .53, -.3], [x, .53, .05], [.4, .53, .6]], gold, .012);
+    box(board, [.3, .18, .37], [x, .61, -.7], metal);
+    wire(board, [[x, .53, -.3], [x, .53, .05], [.4, .53, .6]], gold, .012);
   }
   for (const x of [-1.55, 1.55]) for (const z of [-.94, .94]) cylinder(world, .07, .35, [x, .58, z], gold);
-  const coil = new THREE.Mesh(new THREE.TorusGeometry(.43, .055, 8, 32), gold); coil.rotation.x = Math.PI / 2; coil.position.set(-.82, .65, -.03); world.add(coil);
+  const coil = new THREE.Mesh(new THREE.TorusGeometry(.43, .055, 8, 32), gold); coil.rotation.x = Math.PI / 2; coil.position.set(-.82, .65, -.03); board.add(coil);
   const lid = new THREE.Group(); world.add(lid);
   box(lid, [3.8, .16, 2.6], [0, 0, 0], blue);
   box(lid, [1.5, .04, .65], [0, .1, 0], chip);
@@ -73,9 +75,10 @@ function sensorWorld(world) {
   const signal = wire(world, [[-1.2, .7, 1.5], [-1.2, 1, .2], [0, .8, 0], [1, 1.1, -.6]], material(0x70b7d8), .015);
   const updatePulses = pulses(world, signal, material(0x91d5f5, { emissive: 0x2e7b9d, emissiveIntensity: .8 }), 3, .05);
   let opening = 0;
-  return (time, delta, action, immediate) => {
-    opening = immediate ? Number(action) : THREE.MathUtils.damp(opening, Number(action), 5, delta);
-    lid.position.set(0, 1.24 + opening * 2.1, -opening * .35);
+  return (time, delta, action, immediate, blend = Number(action)) => {
+    opening = blend;
+    board.position.y = .55 * opening;
+    lid.position.set(0, 1.24 + opening * 2.1, -opening * .75);
     lid.rotation.z = opening * -.12;
     rings.forEach((ring, index) => {
       const phase = (time * .45 + index / 3) % 1;
@@ -113,14 +116,15 @@ function gridWorld(world) {
     flows.push(pulses(world, path, material(0x3993bf, { emissive: palette.blue, emissiveIntensity: .4 }), 3, .055));
   }
   let incidentTime = null;
-  return (time, delta, action, immediate) => {
+  return (time, delta, action, immediate, blend = Number(action)) => {
     if (action && incidentTime === null) incidentTime = time;
     if (!action) incidentTime = null;
     states.forEach(({ lampMat, breaker }, i) => {
-      const disconnected = action && i > 0 && (immediate || time - incidentTime >= (i - 1) * .75);
+      const stage = i === 0 ? 0 : THREE.MathUtils.smoothstep(blend, (i-1)*.36, (i-1)*.36+.55);
+      const disconnected = stage > .55;
       lampMat.color.set(disconnected ? palette.amber : palette.blue);
       lampMat.emissive.set(disconnected ? 0x6b3e0e : palette.blue);
-      breaker.rotation.z = disconnected ? -.7 : 0;
+      breaker.rotation.z = -.7 * stage;
       flows[i](time, 1, !disconnected);
     });
   };
@@ -170,13 +174,14 @@ function trainWorld(world) {
   box(world, [.5, .25, .04], [-2.6, 1.01, 2.52], blue);
   const route = wire(world, [[-2.6, .28, 1.7], [-2.6, .28, 1.1], [.6, .28, 1.1], [.6, .28, .65]], material(0x97b8ce), .025);
   const moving = pulses(world, route, material(0x3a9cc6, { emissive: palette.blue, emissiveIntensity: .6 }), 6, .065);
-  let distance = 0, wheelAngle = 0;
-  return (time, delta, action) => {
-    distance += delta * (action ? .3 : .9);
-    wheelAngle -= delta * (action ? .9 : 2.3);
+  let distance = 0, wheelAngle = 0, flowPhase=0;
+  return (time, delta, action, immediate, blend=Number(action)) => {
+    distance += delta * THREE.MathUtils.lerp(.9,.3,blend);
+    wheelAngle -= delta * THREE.MathUtils.lerp(2.3,.9,blend);
+    flowPhase += delta * (1-2*blend);
     wheels.forEach(wheel => { wheel.rotation.y = wheelAngle; });
     ties.forEach((tie, i) => { tie.position.x = -3.8 + ((i * .45 - distance) % 7.65 + 7.65) % 7.65; });
-    moving(time, action ? -1 : 1);
+    moving(flowPhase, 1);
   };
 }
 
@@ -201,7 +206,7 @@ export default function LiveScene({ index = 0, lang = 'en', onReady }) {
     const camera = new THREE.PerspectiveCamera(34, 1, .1, 60);
     const world = new THREE.Group(); scene.add(world);
     const floor = box(world, [9, .15, 6.4], [0, .08, .1], material(0xf2f7fb)); floor.castShadow = false;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.65));
+    renderer.setPixelRatio?.(Math.min(window.devicePixelRatio || 1, 1.5));
     if (renderer.shadowMap) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; }
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.setClearColor(0xffffff, 0);
@@ -215,12 +220,15 @@ export default function LiveScene({ index = 0, lang = 'en', onReady }) {
     const animate = [sensorWorld, gridWorld, trainWorld, waveWorld, batteryWorld, driveWorld][index](world);
     let yaw = .68, elevation = .53, elapsed = 0, last = 0, frame = 0, visible = false, disposed = false;
     const target = new THREE.Vector3(0, index === 0 ? 1.35 : 1.45, 0);
+    let blend=Number(configuration.current.action), desired=blend, zoom=1, cameraJob=null, actionJob=null;
+    const stopJobs=()=>{cameraJob?.stop();actionJob?.stop();cameraJob=null;actionJob=null;};
     function updateCamera() {
-      const radius = camera.aspect < 1.1 ? 15 : 12.5;
+      const radius = (camera.aspect < 1.1 ? 15 : 12.5) / zoom;
+      target.y=(index===0?1.35:1.45)+(index===0?.3*blend:0);
       camera.position.set(Math.sin(yaw) * Math.cos(elevation) * radius, Math.sin(elevation) * radius + target.y, Math.cos(yaw) * Math.cos(elevation) * radius);
       camera.lookAt(target);
     }
-    function paint(delta = 0, immediate = false) { animate(elapsed, delta, configuration.current.action, immediate); updateCamera(); renderer.render(scene, camera); }
+    function paint(delta = 0, immediate = false) { animate(elapsed, delta, configuration.current.action, immediate, blend); updateCamera(); renderer.render(scene, camera); }
     function shouldRun() { return !disposed && visible && !document.hidden && !configuration.current.paused; }
     function tick(now) {
       frame = 0;
@@ -232,6 +240,12 @@ export default function LiveScene({ index = 0, lang = 'en', onReady }) {
     function sync() {
       if (disposed) return;
       if (frame) cancelAnimationFrame(frame); frame = 0; last = 0;
+      const next=Number(configuration.current.action);
+      if(next!==desired || (configuration.current.paused && blend!==next)){
+        desired=next;actionJob?.stop();
+        if(preference.matches||configuration.current.paused||!visible){blend=next;}
+        else {actionJob=motionAnimate(blend,next,{duration:index===1?1.55:1.0,ease:[.22,1,.36,1],onUpdate:v=>{if(!disposed){blend=v;}}});}
+      }
       paint(0, configuration.current.paused);
       if (shouldRun()) frame = requestAnimationFrame(tick);
     }
@@ -242,7 +256,7 @@ export default function LiveScene({ index = 0, lang = 'en', onReady }) {
     }); size.observe(host);
     const observer = new IntersectionObserver(entries => { visible = entries[0]?.isIntersecting ?? false; sync(); }, { threshold: .03 }); observer.observe(host);
     let drag = null;
-    const onDown = event => { if (event.button !== 0) return; drag = { x: event.clientX, y: event.clientY }; renderer.domElement.setPointerCapture(event.pointerId); };
+    const onDown = event => { if (event.button !== 0) return; cameraJob?.stop(); drag = { x: event.clientX, y: event.clientY }; renderer.domElement.setPointerCapture(event.pointerId); };
     const onMove = event => {
       if (!drag) return;
       yaw -= (event.clientX - drag.x) * .007;
@@ -254,11 +268,16 @@ export default function LiveScene({ index = 0, lang = 'en', onReady }) {
     const onPreference = () => { if (preference.matches) { configuration.current.paused = true; setPaused(true); sync(); } };
     renderer.domElement.addEventListener('pointerdown', onDown); renderer.domElement.addEventListener('pointermove', onMove); renderer.domElement.addEventListener('pointerup', onUp); renderer.domElement.addEventListener('pointercancel', onUp); renderer.domElement.addEventListener('lostpointercapture', onUp); renderer.domElement.addEventListener('webglcontextlost', onLost);
     document.addEventListener('visibilitychange', sync); preference.addEventListener('change', onPreference);
-    runtime.current = { sync, reset() { yaw = .68; elevation = .53; sync(); }, rotate(direction) { yaw += direction * .24; paint(0, configuration.current.paused); } };
+    function moveCamera(nextYaw,nextElevation,nextZoom){
+      cameraJob?.stop();const from=[yaw,elevation,zoom];
+      if(preference.matches){yaw=nextYaw;elevation=nextElevation;zoom=nextZoom;paint(0,true);return;}
+      cameraJob=motionAnimate(0,1,{duration:.65,ease:[.22,1,.36,1],onUpdate:v=>{if(disposed)return;yaw=THREE.MathUtils.lerp(from[0],nextYaw,v);elevation=THREE.MathUtils.lerp(from[1],nextElevation,v);zoom=THREE.MathUtils.lerp(from[2],nextZoom,v);if(!shouldRun())paint(0,configuration.current.paused);}});
+    }
+    runtime.current = { sync, reset() { moveCamera(.68,.53,1); }, rotate(direction) { moveCamera(yaw+direction*.42,elevation,zoom); }, inspect(){moveCamera(yaw,.44,zoom>1.1?1:1.32);} };
     sync();
     onReady?.();
     return () => {
-      disposed = true; cancelAnimationFrame(frame); observer.disconnect(); size.disconnect(); document.removeEventListener('visibilitychange', sync); preference.removeEventListener('change', onPreference);
+      disposed = true; stopJobs(); cancelAnimationFrame(frame); observer.disconnect(); size.disconnect(); document.removeEventListener('visibilitychange', sync); preference.removeEventListener('change', onPreference);
       const canvas = renderer.domElement;
       canvas.removeEventListener('pointerdown', onDown); canvas.removeEventListener('pointermove', onMove); canvas.removeEventListener('pointerup', onUp); canvas.removeEventListener('pointercancel', onUp); canvas.removeEventListener('lostpointercapture', onUp); canvas.removeEventListener('webglcontextlost', onLost);
       const geometries = new Set(), materials = new Set();
@@ -274,7 +293,7 @@ export default function LiveScene({ index = 0, lang = 'en', onReady }) {
   return <div className="u-live-scene">
     {failed ? <div className="u-live-fallback"><img src={fallbackImages[index]} alt={fr ? 'Illustration du projet' : 'Project illustration'}/><p role="status">{fr ? 'La vue 3D est indisponible sur cet appareil. L’illustration et l’étude restent accessibles.' : 'The 3D view is unavailable on this device. The illustration and case study remain available.'}</p></div> : <>
       <div className="u-live-canvas" ref={mount} role="img" aria-label={fr ? `Vue 3D conceptuelle interactive. ${states[index]}.` : `Interactive conceptual 3D view. ${states[index]}.`}/>
-      <div className="u-live-controls"><button type="button" onClick={() => setAction(value => !value)} aria-pressed={action}>{action ? activeLabels[index] : labels[index]}</button><button type="button" onClick={() => setPaused(value => !value)} aria-pressed={paused}>{paused ? fr ? 'Reprendre' : 'Play' : fr ? 'Pause' : 'Pause'}</button><button type="button" onClick={() => runtime.current?.rotate(-1)} aria-label={fr ? 'Tourner la vue vers la gauche' : 'Rotate the view left'}>↶</button><button type="button" onClick={() => runtime.current?.rotate(1)} aria-label={fr ? 'Tourner la vue vers la droite' : 'Rotate the view right'}>↷</button><button type="button" onClick={() => runtime.current?.reset()}>{fr ? 'Réinitialiser la vue' : 'Reset view'}</button></div>
+      <div className="u-live-controls"><button type="button" onClick={() => setAction(value => !value)} aria-pressed={action}>{action ? activeLabels[index] : labels[index]}</button><button type="button" onClick={() => setPaused(value => !value)} aria-pressed={paused}>{paused ? fr ? 'Reprendre' : 'Play' : fr ? 'Pause' : 'Pause'}</button><button type="button" onClick={() => runtime.current?.rotate(-1)} aria-label={fr ? 'Tourner la vue vers la gauche' : 'Rotate the view left'}>↶</button><button type="button" onClick={() => runtime.current?.rotate(1)} aria-label={fr ? 'Tourner la vue vers la droite' : 'Rotate the view right'}>↷</button><button type="button" onClick={() => runtime.current?.inspect()}>{fr ? "Zoom / vue d’ensemble" : "Zoom / overview"}</button><button type="button" onClick={() => runtime.current?.reset()}>{fr ? 'Réinitialiser la vue' : 'Reset view'}</button></div>
       <p className="u-live-status" aria-live="polite">{states[index]} · {fr ? 'Faire glisser pour tourner' : 'Drag to rotate'}</p>
     </>}
   </div>;
