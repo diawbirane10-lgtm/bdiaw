@@ -149,54 +149,129 @@ export function driveWorld(world) {
 // CircuitFlow: conceptual direct-on-line motor feeder. This is an illustrative
 // start/stop sequence, not a numerical solver or a wiring-ready cabinet.
 export function circuitFlowWorld(world) {
-  const navy=mat(C.navy), metal=mat(C.metal), light=mat(C.white), dark=mat(0x303f49);
-  const rail=mat(0x9bafbf), copper=mat(0xb77541);
-  const panel=new THREE.Group(); panel.position.set(-1.8,0,-.45); world.add(panel);
-  box(panel,[3.7,3.0,.14],[0,1.66,-.28],mat(0xe5edf2));
-  box(panel,[3.4,.13,.10],[0,2.25,-.12],rail);
-  box(panel,[3.4,.13,.10],[0,1.05,-.12],rail);
-  const devices=[];
-  for(const [i,x] of [-1.02,0,1.02].entries()){
-    const g=new THREE.Group();g.position.set(x,1.72,0);panel.add(g);
-    box(g,[.82,1.1,.56],[0,0,.18],i===1?dark:light);
-    box(g,[.66,.27,.06],[0,.27,.49],i===1?navy:mat(0xbed1df));
-    for(const k of [-.22,0,.22]){
-      for(const y of [-.44,.44]){
-        box(g,[.15,.13,.07],[k,y,.48],metal);
-        cyl(g,.035,.055,[k,y,.53],dark).rotation.x=Math.PI/2;
+  // Coordinates are taken from the actual 03.1/03.2 browser-rendered QET folios.
+  // 20 power conductors + 8 command conductors, plus the two matched folio references.
+  // This is a schematic 3D layout, not a panel manufacturing drawing.
+  const dark=mat(0x263746), light=mat(0xf3f6f8), metal=mat(C.metal), navy=mat(C.navy);
+  const p=(x,y,z=.25)=>[-3.98+(x-230)*.008,3.48-(y-60)*.0056,z];
+  const c=(x,y,z=.25)=>[.83+(x-280)*.010,3.27-(y-100)*.0056,z];
+  box(world,[4.22,3.55,.12],[-2.07,1.98,-.30],mat(0xe5edf2));
+  box(world,[2.35,3.55,.12],[1.72,1.98,-.30],mat(0xe5edf2));
+  const terminals=new Set(), wires=[], lamps=[];
+  function stud(pos) {
+    const key=pos.map(x=>x.toFixed(3)).join(',');
+    if(terminals.has(key))return;terminals.add(key);
+    const terminal=cyl(world,.028,.075,pos,metal);terminal.rotation.x=Math.PI/2;
+  }
+  const phase=[0x986344,0x364b61,0x738190], neutral=0x377ba8, pe=0x49824d, dc=0x9a5f36;
+  function wirePath(map,points,color,gate,ends=true){
+    const pts=points.map(([x,y])=>map(x,y));
+    const material=mat(color);
+    for(let i=1;i<pts.length;i++) if(new THREE.Vector3(...pts[i-1]).distanceTo(new THREE.Vector3(...pts[i]))>1e-5)beam(world,pts[i-1],pts[i],.014,material);
+    if(ends){stud(pts[0]);stud(pts.at(-1));}
+    if(gate)wires.push({material,color,gate});
+  }
+  // Exact QET conductor paths, simplified only by removing collinear intermediate points.
+  const P=[
+    [[[240,140],[490,140],[490,540]],pe,null],
+    [[[560,220],[560,280],[630,280]],neutral,null],
+    [[[580,220],[580,270],[630,270]],phase[0],'q2'],
+    [[[580,140],[580,60],[240,60]],phase[0],'source'],
+    [[[240,120],[410,120],[410,190]],neutral,null],
+    [[[410,330],[410,270]],neutral,null],
+    [[[430,419],[430,370]],phase[0],'power'],
+    [[[450,540],[450,461]],phase[1],'power'],
+    [[[470,419],[470,370]],phase[2],'power'],
+    [[[560,140],[560,120],[240,120]],neutral,null],
+    [[[450,330],[450,270]],phase[1],'q1'],
+    [[[450,419],[450,370]],phase[1],'power'],
+    [[[430,330],[430,270]],phase[0],'q1'],
+    [[[697,270],[670,270]],dc,'q2'],
+    [[[240,100],[470,100],[470,190]],phase[2],'source'],
+    [[[697,280],[670,280]],neutral,null],
+    [[[430,540],[430,461]],phase[0],'power'],
+    [[[240,60],[430,60],[430,190]],phase[0],'source'],
+    [[[240,80],[450,80],[450,190]],phase[1],'source'],
+    [[[470,330],[470,270]],phase[2],'q1'],
+    [[[470,540],[470,461]],phase[2],'power']
+  ];
+  P.forEach(([pts,col,gate])=>wirePath(p,pts,col,gate));
+  const D=[
+    [[[293,550],[410,550],[410,510]],neutral,null],
+    [[[410,379],[410,370],[450,370],[450,380]],dc,'ready'],
+    [[[410,320],[410,379]],dc,'ready'],
+    [[[410,421],[410,470]],dc,'coil'],
+    [[[410,280],[410,231]],dc,'q2'],
+    [[[410,160],[410,189]],dc,'q2'],
+    [[[410,470],[410,440],[450,440],[450,420]],dc,'coil'],
+    [[[293,100],[410,100],[410,120]],dc,'q2']
+  ];
+  D.forEach(([pts,col,gate])=>wirePath(c,pts,col,gate));
+  // Matched folio references: PSU L+ -> upper command rail; L- -> return.
+  const bridge=(a,b,offset,color,gate)=>{
+    const pts=[a,[offset,a[1],.25],[offset,b[1],.25],b];
+    const material=mat(color);
+    for(let i=1;i<pts.length;i++)beam(world,pts[i-1],pts[i],.014,material);
+    if(gate)wires.push({material,color,gate});
+  };
+  bridge(p(697,270),c(293,100),.10,dc,'q2');
+  bridge(p(697,280),c(293,550),.42,neutral,null);
+  // Multi-pole devices, with explicit pole counts matching their QET symbols.
+  function moduleAt(map,x,y,poles,w,h,gate,colour=light,spacing=.16){
+    const [X,Y]=map(x,y);const g=new THREE.Group();g.position.set(X,Y,.02);world.add(g);
+    box(g,[w,h,.30],[0,0,0],colour);
+    box(g,[w*.84,h*.25,.045],[0,h*.22,.173],navy);
+    for(let j=0;j<poles;j++){
+      const dx=(j-(poles-1)/2)*spacing;
+      for(const yy of [-h/2+.025,h/2-.025]){
+        box(g,[.09,.068,.10],[dx,yy,.18],metal);
+        cyl(g,.024,.045,[dx,yy,.248],dark).rotation.x=Math.PI/2;
       }
     }
-    devices.push(g);
+    const lever=box(g,[w*.56,.075,.075],[0,-h*.08,.19],dark);
+    const lamp=box(g,[.075,.065,.04],[w*.35,h*.22,.207],mat(0x77838a));
+    lamps.push({lever,lamp,gate,h});
+    return g;
   }
-  const contact=box(devices[1],[.46,.18,.08],[0,-.05,.51],mat(0xb2bac1));
-  const pilot=box(devices[1],[.12,.12,.05],[.25,.27,.54],mat(0x75828b));
-  const pushStart=cyl(panel,.105,.10,[-.52,.72,.05],mat(C.green));pushStart.rotation.x=Math.PI/2;
-  const pushStop=cyl(panel,.105,.10,[.52,.72,.05],mat(0xba4141));pushStop.rotation.x=Math.PI/2;
-  // Three separate phase paths between the concept devices, not terminal assignments.
-  const flows=[];
-  for(let i=0;i<3;i++){
-    const z=.18+i*.16;
-    flows.push(flow(world,[[.25,.36,z],[.7,.36,z],[1.15,.36,z],[1.7,.75,z]],C.blue));
+  moduleAt(p,440,230,4,.74,.44,'q1');
+  moduleAt(p,440,350,4,.74,.235,'coil',dark);
+  moduleAt(p,450,440,3,.58,.235,'healthy');
+  moduleAt(p,570,180,2,.39,.44,'q2');
+  moduleAt(p,650,275,2,.43,.24,'q2');
+  // SOURCE five terminals (L1, L2, L3, N, PE) and motor terminal block.
+  box(world,[.20,.58,.25],p(230,100,.02),light);
+  for(let i=0;i<5;i++)stud(p(240,60+20*i));
+  const motor=new THREE.Group();motor.position.set(...p(450,580,.14));world.add(motor);
+  const body=cyl(motor,.26,.65,[0,0,0],navy);body.rotation.z=Math.PI/2;
+  for(let i=0;i<10;i++){const a=i*Math.PI/5;const fin=box(motor,[.56,.065,.025],[0,.28*Math.cos(a),.28*Math.sin(a)],navy);fin.rotation.x=a;}
+  for(const x of [-.34,.34])cyl(motor,.275,.07,[x,0,0],metal).rotation.z=Math.PI/2;
+  box(motor,[.51,.10,.22],[0,.24,.02],navy);
+  const shaft=new THREE.Group();shaft.position.x=.38;motor.add(shaft);
+  cyl(shaft,.06,.25,[.12,0,0],metal).rotation.z=Math.PI/2;
+  box(shaft,[.045,.045,.13],[.21,.06,0],mat(C.gold));
+  // The command folio shows logical contacts separately from the physical power devices.
+  const contacts=[];
+  function contactAt(x,y,gate,nc=false,buttonColor=null){
+    const [X,Y]=c(x,y);const g=new THREE.Group();g.position.set(X,Y,.24);world.add(g);
+    box(g,[.23,.24,.13],[0,0,-.10],light);
+    for(const yy of [-.105,.105])cyl(g,.026,.06,[0,yy,.02],metal).rotation.x=Math.PI/2;
+    const arm=box(g,[.045,.21,.04],[0,0,.04],mat(dark.color.getHex()));
+    contacts.push({arm,gate,nc});
+    if(buttonColor!==null){const b=cyl(g,.063,.06,[-.115,0,.03],mat(buttonColor));b.rotation.x=Math.PI/2;}
   }
-  const motor=new THREE.Group();motor.position.set(2.6,.96,.05);world.add(motor);
-  const body=cyl(motor,.61,1.48,[0,0,0],navy);body.rotation.z=Math.PI/2;
-  for(let i=0;i<12;i++){
-    const a=i*Math.PI/6;
-    const fin=box(motor,[1.30,.13,.05],[0,.65*Math.cos(a),.65*Math.sin(a)],navy);fin.rotation.x=a;
-  }
-  for(const x of [-.78,.78]){
-    const bell=cyl(motor,.64,.16,[x,0,0],metal);bell.rotation.z=Math.PI/2;
-  }
-  box(motor,[.54,.26,.48],[0,.72,0],navy);
-  box(motor,[1.20,.20,.93],[0,-.72,0],metal);
-  const shaft=new THREE.Group();shaft.position.set(.88,0,0);motor.add(shaft);
-  const rod=cyl(shaft,.13,.7,[.35,0,0],metal);rod.rotation.z=Math.PI/2;
-  box(shaft,[.13,.15,.32],[.65,.13,0],copper);
+  contactAt(410,140,'q2');
+  contactAt(410,210,'always',true,0xba4141);
+  contactAt(410,300,'healthy',true);
+  contactAt(410,400,'never',false,C.green);
+  contactAt(450,400,'coil');
+  moduleAt(c,410,490,1,.34,.22,'coil',dark);
   let angle=0;
-  return (time,delta,action,immediate,blend=Number(action))=>{
-    angle+=delta*3*blend;shaft.rotation.x=angle;
-    contact.position.y=-.05+.12*blend;
-    pilot.material.color.set(action?C.green:0x75828b);
-    flows.forEach(f=>f(time,1,action));
+  return (time,delta,action,immediate,blend=Number(action),exploded=0,starter={q1:true,q2:true,trip:false,k1:false})=>{
+    const state={source:true,q1:starter.q1,q2:starter.q2,healthy:!starter.trip,ready:starter.q2&&!starter.trip,coil:starter.k1,power:starter.q1&&starter.k1,always:true,never:false};
+    for(const {material,color,gate} of wires){material.color.setHex(color);material.emissive.setHex(state[gate]?0xc58337:0x000000);material.emissiveIntensity=state[gate]?.42:0;}
+    for(const {lever,lamp,gate,h} of lamps){lever.position.y=state[gate]?h*.06:-h*.08;lamp.material.color.setHex(state[gate]?C.green:0x75828b);}
+    for(const {arm,gate} of contacts){arm.rotation.z=state[gate]?0:.62;arm.material.color.setHex(state[gate]?C.green:0x536675);}
+    if(state.power)angle+=delta*3;
+    shaft.rotation.x=angle;
   };
 }
