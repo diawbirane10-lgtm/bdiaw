@@ -90,10 +90,10 @@ export function batteryWorld(world) {
   const lid=new THREE.Group();pack.add(lid);
   box(lid,[4.2,.12,2.9],[0,2.1,0],new THREE.MeshStandardMaterial({color:C.metal,transparent:true,opacity:.24,depthWrite:false,roughness:.4}));
   let phase=0;
-  return (time,delta,action,immediate,blend=Number(action)) => {
+  return (time,delta,action,immediate,blend=Number(action),exploded=0) => {
     phase+=delta*(1-2*blend);wireFlow(phase,1);
     arrow.rotation.z=THREE.MathUtils.lerp(-Math.PI/2,Math.PI/2,blend);
-    lid.position.y=.9*blend;lid.position.z=-.55*blend;
+    lid.position.y=.9*exploded;lid.position.z=-.55*exploded;
   };
 }
 
@@ -121,9 +121,9 @@ export function driveWorld(world) {
   const switchA=box(world,[.28,.1,.28],[-2.3,.38,.5],mat(C.gold));
   const switchB=box(world,[.28,.1,.28],[-2.3,.38,1.1],mat(C.blue));
   let angle=0;
-  return (time,delta,action,immediate,blend=Number(action)) => {
+  return (time,delta,action,immediate,blend=Number(action),exploded=0) => {
     angle+=delta*(1-2*blend)*2;
-    rotor.position.x=.68*blend;
+    rotor.position.x=1.05*exploded;
     rotor.rotation.x=angle;
     energy(time);
     switchA.material.color.set(action?C.blue:C.gold);switchB.material.color.set(action?C.gold:C.blue);
