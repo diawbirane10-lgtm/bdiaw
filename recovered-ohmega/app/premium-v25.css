@@ -36,3 +36,40 @@
 /* Explicit functional example, not a wiring schematic. */
 .pv-root .pv-voltage-panel{margin:0;min-width:0;max-width:100%}.pv-voltage-svg{display:block;width:100%;height:auto;margin:12px 0;font-family:Arial,Helvetica,sans-serif}.pv-v-node{font-size:12px;font-weight:600;fill:#243b31}.pv-v-var{font-size:13px;fill:#243b31}.pv-v-label{font-size:13px;font-weight:600;fill:#276553}.pv-v-small{font-size:10px;fill:#52665d}.pv-voltage-panel .pv-panel-foot{flex-wrap:wrap;gap:8px 12px}.pv-voltage-panel .pv-panel-foot a{text-decoration:underline;text-underline-offset:3px}@media(max-width:760px){.pv-v-node{font-size:14px}.pv-v-var,.pv-v-label{font-size:15px}.pv-v-small{font-size:12px}.pv-voltage-svg{margin:8px 0}.pv-voltage-panel .pv-panel-foot{font-size:9px}}
 .pv-voltage-motion-note{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px;color:#52665d;font-size:11px;line-height:1.45}.pv-root .pv-voltage-motion-note button{padding:5px 9px;border:1px solid #dce3df;min-height:32px;font-size:11px}.pv-root .pv-voltage-motion-note button:hover{background:#edf3ef}.pv-root .pv-voltage-motion-note button:disabled{opacity:.5;cursor:default}
+
+/* BD — engineering motion language. SVG controls are font-independent. */
+.bd-ui-icon{display:inline-block;width:1em;height:1em;vertical-align:-.12em;flex:none;color:inherit}
+.pv-visual-open .bd-ui-icon,.pv-menu .bd-ui-icon{width:17px;height:17px;vertical-align:middle}
+.pv-btn .bd-ui-icon{width:15px;height:15px}
+.bd-section-kicker{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bd-section-signal{display:block;flex:none;color:var(--pv-green,#276553);opacity:.85;transform-origin:center}
+.bd-trace{stroke-dasharray:1;stroke-dashoffset:0}
+#research .abstractDisclosure summary::after{content:"";width:10px;height:10px;display:inline-block;flex:none;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);margin-inline:4px}
+#research .abstractDisclosure[open] summary::after{transform:rotate(45deg)}
+@keyframes bd-enter{from{opacity:.72;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bd-signal-trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes bd-signal-settle{from{transform:rotate(-7deg) scale(.94)}to{transform:rotate(0) scale(1)}}
+@keyframes bd-visual-settle{from{transform:rotate(-.65deg) scale(.99)}to{transform:rotate(0) scale(1)}}
+@media(prefers-reduced-motion:no-preference){
+  .bd-reveal-active{animation:bd-enter .52s cubic-bezier(.22,1,.36,1)}
+  .pv-projects>.bd-reveal-active:nth-child(even),.pv-cert-grid>.bd-reveal-active:nth-child(even){animation-delay:45ms}
+  .bd-reveal-active .bd-section-signal{animation:bd-signal-settle .65s cubic-bezier(.22,1,.36,1)}
+  .bd-reveal-active .bd-trace{animation:bd-signal-trace .7s ease-out}
+  .pv-project.bd-reveal-active .pv-visual{animation:bd-visual-settle .55s cubic-bezier(.22,1,.36,1)}
+  .pv-root a .bd-ui-icon,.pv-root button .bd-ui-icon{transition:transform .2s ease}
+  .pv-root a:focus-visible .bd-ui-icon{transform:translate(1px,-1px)}
+  .pv-root .pv-tool .pv-tool-image{transition:transform .25s ease}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .pv-root a:hover .bd-ui-icon{transform:translate(1px,-1px)}
+  .pv-root .pv-tool:hover .pv-tool-image{transform:rotate(-4deg) scale(1.045)}
+}
+@media(max-width:760px) and (prefers-reduced-motion:no-preference){
+  @keyframes bd-enter{from{opacity:.78;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+  .bd-reveal-active{animation-duration:.42s}
+  .pv-project.bd-reveal-active .pv-visual{animation:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .bd-reveal-active,.bd-reveal-active .bd-section-signal,.bd-reveal-active .bd-trace,.pv-project.bd-reveal-active .pv-visual{animation:none!important;transform:none!important;opacity:1!important}
+  html{scroll-behavior:auto}
+}
