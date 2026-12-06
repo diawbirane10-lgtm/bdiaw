@@ -58,7 +58,7 @@ export default function Universe() {
   return <div className="u-universe" lang={lang} ref={wrapper}>
     <a className="u-skip" href="#u-main">{fr ? 'Aller au parcours' : 'Skip to the journey'}</a>
     <header className="u-header">
-      <a className="u-brand" href="/" aria-label={fr ? 'OHMEGA — retour au portfolio' : 'OHMEGA — back to portfolio'}><span aria-hidden="true">Ω</span> OHMEGA</a>
+      <a className="u-brand" href="/" aria-label={fr ? 'BD — retour au portfolio' : 'BD — back to portfolio'}><img src="/icon.svg" width="36" height="36" alt="BD"/></a>
       <span className="u-header-title">{fr ? 'Un univers d’ingénierie' : 'An engineering world'}</span>
       <div className="u-header-actions"><a href="/">Portfolio</a><button onClick={changeLanguage} type="button" aria-label={fr ? 'Switch to English' : 'Passer en français'}>{fr ? 'EN' : 'FR'}</button></div>
     </header>
