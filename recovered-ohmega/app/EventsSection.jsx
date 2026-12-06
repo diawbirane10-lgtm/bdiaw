@@ -41,9 +41,9 @@ const copy={
   }
 };
 
-export default function EventsSection({lang="en"}){
+export default function EventsSection({lang="en",sectionId="engagement"}){
   const t=copy[lang]||copy.en;
-  return <aside id="engagement" className="engagement motionSection" aria-labelledby="engagement-title">
+  return <aside id={sectionId} className="engagement motionSection" aria-labelledby="engagement-title">
     <div className="engagementLabel">
       <span>{lang==="fr"?"ENGAGEMENT INSTITUTIONNEL":"INSTITUTIONAL ENGAGEMENT"}</span>
       <span>{t.date}</span>
