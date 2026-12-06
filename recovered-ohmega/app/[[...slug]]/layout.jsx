@@ -52,13 +52,13 @@ export async function generateMetadata({ params }) {
       url: siteUrl + path,
       title: project.title,
       description: project.description,
-      images: [{ url: '/opengraph-image?brand=bd', width: 1200, height: 630, alt: 'BD — Birane DIAW' }],
+      images: [{ url: '/bd-share-v2.png', width: 1200, height: 630, alt: 'BD — Birane DIAW' }],
     },
     twitter: {
       card: 'summary_large_image',
       title: project.title,
       description: project.description,
-      images: ['/opengraph-image?brand=bd'],
+      images: ['/bd-share-v2.png'],
     },
   };
 }
