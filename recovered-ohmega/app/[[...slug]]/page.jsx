@@ -178,25 +178,37 @@ function ProfileStats({lang,experienceCount}){
 
 function PremiumSection({id,no,title,kicker,subtitle,children}){return <section id={id} className="pv-section"><div className="pv-section-head"><div><div className="pv-mono pv-muted">{no} / {kicker}</div><h2>{title}</h2></div><p>{subtitle}</p></div>{children}</section>}
 function VoltageControlVisual({fr,disabled}){
- const signal=(d,key,delay)=><g key={key}><path d={d} fill="none" stroke="#276553" strokeWidth="1.5" strokeDasharray="5 4" markerEnd="url(#pv-signal-arrow)"/>{!disabled&&<motion.path d={d} fill="none" stroke="#276553" strokeWidth="2.3" initial={{pathLength:0,opacity:0}} animate={{pathLength:[0,1,1],opacity:[0,.65,0]}} transition={{duration:1.3,delay,ease:"easeInOut"}}/>}</g>;
- const power=(d)=><path d={d} fill="none" stroke="#263b33" strokeWidth="2" markerEnd="url(#pv-energy-arrow)"/>;
+ const [introFinished,setIntroFinished]=useState(false),[replay,setReplay]=useState(0);
+ useEffect(()=>{
+  const root=document.documentElement;
+  const sync=()=>{if(root.dataset.bdIntro!=="1")setIntroFinished(true)};
+  const observer=new MutationObserver(sync);
+  observer.observe(root,{attributes:true,attributeFilter:["data-bd-intro"]});
+  sync();
+  return()=>observer.disconnect();
+ },[]);
+ const active=introFinished&&!disabled;
+ // A visual walkthrough, not a simulated waveform or real control timing.
+ const highlight=(d,key,delay,duration,color)=><motion.path key={key+"-"+replay} d={d} fill="none" stroke={color} strokeWidth="2.8" strokeLinecap="round" pointerEvents="none" initial={{pathLength:0,opacity:0}} animate={{pathLength:[0,1,1],opacity:[0,.9,0]}} transition={{duration,delay,times:[0,.68,1],ease:"easeInOut"}}/>;
+ const signal=(d,key,delay)=><g key={key}><path d={d} fill="none" stroke="#276553" strokeWidth="1.5" strokeDasharray="5 4" markerEnd="url(#pv-signal-arrow)"/>{active&&highlight(d,key,delay,1.25,"#276553")}</g>;
+ const power=(d,key,delay)=><g key={key}><path d={d} fill="none" stroke="#263b33" strokeWidth="2" markerEnd="url(#pv-energy-arrow)"/>{active&&highlight(d,key,delay,1.1,"#64796e")}</g>;
  return <figure className="pv-panel pv-system-panel pv-voltage-panel"><div className="pv-panel-head pv-mono"><span>{fr?"Régulation de tension DC":"DC voltage regulation"}</span><span>{fr?"01 / PRINCIPE":"01 / CONCEPT"}</span></div>
  <svg className="pv-voltage-svg" viewBox="0 0 480 314" role="img" aria-label={fr?"Exemple fonctionnel : une source DC alimente un convertisseur abaisseur et une charge. La mesure de tension de sortie est comparée à la consigne dans le correcteur PI. La tension d’entrée mesurée fournit une compensation anticipatrice. La modulation PWM pilote le convertisseur.":"Functional example: a DC source supplies a buck converter and a load. The PI controller compares measured output voltage with the reference. Measured input voltage provides feedforward compensation. PWM drives the converter."}>
  <defs><pattern id="pv-v-grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".65" fill="#cdd8d1"/></pattern><marker id="pv-energy-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 8 4 0 8" fill="#263b33"/></marker><marker id="pv-signal-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 8 4 0 8" fill="#276553"/></marker></defs>
  <rect width="480" height="314" fill="url(#pv-v-grid)" opacity=".5"/>
  <text x="16" y="30" fontSize="10" letterSpacing="1.2" fill="#52665d">{fr?"CHAÎNE DE PUISSANCE":"POWER PATH"}</text>
- {power("M116 96H174")}{power("M306 96H366")}
+ {power("M116 96H174","source-power",.1)}{power("M306 96H366","load-power",.35)}
  <g><rect x="16" y="57" width="100" height="78" rx="3" fill="white" stroke="#bac8c0"/><path d="M47 84H61M54 77V91M73 84H87" fill="none" stroke="#33443c" strokeWidth="1.7"/><text x="66" y="116" textAnchor="middle" className="pv-v-node">{fr?"Source DC":"DC source"}</text></g>
  <g><rect x="174" y="57" width="132" height="78" rx="3" fill="white" stroke="#bac8c0"/><path d="M214 77H266V99H214ZM214 99L266 77M223 84H235M229 90H235M247 92H259" fill="none" stroke="#33443c" strokeWidth="1.5"/><text x="240" y="116" textAnchor="middle" className="pv-v-node">{fr?"Convertisseur buck":"Buck converter"}</text></g>
  <g><rect x="366" y="57" width="98" height="78" rx="3" fill="white" stroke="#bac8c0"/><path d="M397 88H403L407 81L414 95L421 81L428 95L433 88H438" fill="none" stroke="#33443c" strokeWidth="1.7"/><text x="415" y="116" textAnchor="middle" className="pv-v-node">{fr?"Charge DC":"DC load"}</text></g>
  <circle cx="145" cy="96" r="3" fill="#276553"/><circle cx="336" cy="96" r="3" fill="#276553"/>
  <text x="145" y="83" textAnchor="middle" className="pv-v-var">vᵢₙ</text><text x="336" y="83" textAnchor="middle" className="pv-v-var">vₒ</text>
- {signal("M145 99V224H174","in",.35)}{signal("M336 99V248H306","out",.7)}{signal("M36 264H174","ref",.15)}{signal("M240 208V135","pwm",1.2)}
+ {signal("M145 99V224H174","in",.85)}{signal("M336 99V248H306","out",.85)}{signal("M36 264H174","ref",.85)}{signal("M240 208V135","pwm",2.1)}
  <text x="134" y="170" textAnchor="end" className="pv-v-label">vᵢₙ,ₘ</text><text x="134" y="185" textAnchor="end" className="pv-v-small">{fr?"Anticipation":"Feedforward"}</text>
  <text x="346" y="170" className="pv-v-label">vₒ,ₘ</text><text x="346" y="185" className="pv-v-small">{fr?"Mesure":"Feedback"}</text>
  <text x="45" y="253" className="pv-v-label">v*</text><text x="45" y="283" className="pv-v-small">{fr?"Consigne":"Reference"}</text><text x="251" y="173" className="pv-v-small">PWM</text>
  <rect x="174" y="208" width="132" height="82" rx="3" fill="#edf3ef" stroke="#829e8d"/><text x="240" y="228" textAnchor="middle" className="pv-v-node">{fr?"Correcteur PI":"PI controller"}</text><text x="240" y="249" textAnchor="middle" className="pv-v-var">e = v* − vₒ,ₘ</text><text x="240" y="272" textAnchor="middle" className="pv-v-small">+ {fr?"anticipation & PWM":"feedforward & PWM"}</text>
- </svg><figcaption className="pv-panel-foot pv-mono"><span><i className="pv-system-legend"/> {fr?"Puissance":"Power path"}</span><span><i className="pv-system-legend pv-system-dashed"/> {fr?"Signaux":"Signals"}</span><a href="https://www.mathworks.com/help/mcb/ug/desing-and-simulate-nonisolated-converter-control.html" target="_blank" rel="noreferrer">{fr?"Référence":"Reference"} ↗</a></figcaption></figure>;
+ </svg><figcaption className="pv-panel-foot pv-mono"><span><i className="pv-system-legend"/> {fr?"Puissance":"Power path"}</span><span><i className="pv-system-legend pv-system-dashed"/> {fr?"Signaux":"Signals"}</span><a href="https://www.mathworks.com/help/mcb/ug/desing-and-simulate-nonisolated-converter-control.html" target="_blank" rel="noreferrer">{fr?"Référence":"Reference"} ↗</a></figcaption><div className="pv-voltage-motion-note"><span>{fr?"Animation illustrative, hors échelle temporelle":"Illustrative animation · not to time scale"}</span>{!disabled&&<button type="button" disabled={!introFinished} onClick={()=>setReplay(n=>n+1)}>{fr?"Rejouer":"Replay"} <span aria-hidden="true">↻</span></button>}</div></figure>;
 }
 function Home({t,lang,setLang,navOpen,setNavOpen}){
  const fr=lang==="fr",reduced=useReducedMotion(),[filter,setFilter]=useState("all"),[motionOff,setMotionOff]=useState(false);
