@@ -187,9 +187,9 @@ function trainWorld(world) {
 
 export default function LiveScene({ index = 0, lang = 'en', onReady }) {
   const mount = useRef(null), runtime = useRef(null), configuration = useRef({ paused: false, action: false });
-  const [paused, setPaused] = useState(false), [action, setAction] = useState(false), [failed, setFailed] = useState(false);
+  const [paused, setPaused] = useState(false), [action, setAction] = useState(false), [exploded,setExploded]=useState(false), [failed, setFailed] = useState(false);
   const fr = lang === 'fr';
-  configuration.current = { paused, action };
+  configuration.current = { paused, action, exploded };
 
   useEffect(() => {
     const host = mount.current;
@@ -220,15 +220,15 @@ export default function LiveScene({ index = 0, lang = 'en', onReady }) {
     const animate = [sensorWorld, gridWorld, trainWorld, waveWorld, batteryWorld, driveWorld][index](world);
     let yaw = .68, elevation = .53, elapsed = 0, last = 0, frame = 0, visible = false, disposed = false;
     const target = new THREE.Vector3(0, index === 0 ? 1.35 : 1.45, 0);
-    let blend=Number(configuration.current.action), desired=blend, zoom=1, cameraJob=null, actionJob=null;
-    const stopJobs=()=>{cameraJob?.stop();actionJob?.stop();cameraJob=null;actionJob=null;};
+    let blend=Number(configuration.current.action), desired=blend, zoom=1, cameraJob=null, actionJob=null, explodedBlend=Number(configuration.current.exploded), explodedTarget=explodedBlend, explodeJob=null;
+    const stopJobs=()=>{cameraJob?.stop();actionJob?.stop();explodeJob?.stop();cameraJob=null;actionJob=null;explodeJob=null;};
     function updateCamera() {
       const radius = (camera.aspect < 1.1 ? 15 : 12.5) / zoom;
       target.y=(index===0?1.35:1.45)+(index===0?.3*blend:0);
       camera.position.set(Math.sin(yaw) * Math.cos(elevation) * radius, Math.sin(elevation) * radius + target.y, Math.cos(yaw) * Math.cos(elevation) * radius);
       camera.lookAt(target);
     }
-    function paint(delta = 0, immediate = false) { animate(elapsed, delta, configuration.current.action, immediate, blend); updateCamera(); renderer.render(scene, camera); }
+    function paint(delta = 0, immediate = false) { animate(elapsed, delta, configuration.current.action, immediate, blend, explodedBlend); updateCamera(); renderer.render(scene, camera); }
     function shouldRun() { return !disposed && visible && !document.hidden && !configuration.current.paused; }
     function tick(now) {
       frame = 0;
@@ -245,6 +245,12 @@ export default function LiveScene({ index = 0, lang = 'en', onReady }) {
         desired=next;actionJob?.stop();
         if(preference.matches||configuration.current.paused||!visible){blend=next;}
         else {actionJob=motionAnimate(blend,next,{duration:index===1?1.55:1.0,ease:[.22,1,.36,1],onUpdate:v=>{if(!disposed){blend=v;}}});}
+      }
+      const nextExploded=Number(configuration.current.exploded);
+      if(nextExploded!==explodedTarget || (configuration.current.paused&&explodedBlend!==nextExploded)){
+        explodedTarget=nextExploded;explodeJob?.stop();
+        if(preference.matches||configuration.current.paused||!visible){explodedBlend=nextExploded;}
+        else {explodeJob=motionAnimate(explodedBlend,nextExploded,{duration:.95,ease:[.22,1,.36,1],onUpdate:v=>{if(!disposed)explodedBlend=v;}});}
       }
       paint(0, configuration.current.paused);
       if (shouldRun()) frame = requestAnimationFrame(tick);
@@ -286,14 +292,14 @@ export default function LiveScene({ index = 0, lang = 'en', onReady }) {
     };
   }, [index, failed]);
 
-  useEffect(() => { runtime.current?.sync(); }, [paused, action]);
+  useEffect(() => { runtime.current?.sync(); }, [paused, action, exploded]);
   const labels = fr ? ['Ouvrir le boîtier', 'Déclencher un incident', 'Passer en freinage', 'Couper l’injection réseau', 'Passer en charge', 'Inverser la rotation'] : ['Open the enclosure', 'Trigger an incident', 'Switch to braking', 'Disconnect grid injection', 'Switch to charging', 'Reverse rotation'];
   const activeLabels = fr ? ['Fermer le boîtier', 'Restaurer les départs', 'Reprendre la traction', 'Rétablir l’injection réseau', 'Passer en décharge', 'Rétablir la rotation'] : ['Close the enclosure', 'Restore the feeders', 'Resume traction', 'Reconnect grid injection', 'Switch to discharging', 'Restore rotation'];
   const states = fr ? [action ? 'Boîtier ouvert · chaîne de mesure visible' : 'Boîtier fermé · scan du capteur', action ? 'Incident illustratif · délestage par étapes' : 'Réseau alimenté · départs disponibles', action ? 'Freinage · retour d’énergie illustratif' : 'Traction · énergie vers le train', action ? 'Houle active · injection réseau coupée' : 'Houle active · conversion et injection réseau', action ? 'Charge · énergie vers les cellules' : 'Décharge · énergie vers la charge', action ? 'Commande inversée · rotation inverse' : 'Commande directe · rotation du rotor'] : [action ? 'Enclosure open · measurement chain exposed' : 'Enclosure closed · sensor scan', action ? 'Illustrative incident · staged shedding' : 'Grid supplied · feeders available', action ? 'Braking · illustrative energy return' : 'Traction · energy to the train', action ? 'Waves active · grid injection disconnected' : 'Waves active · conversion and grid injection', action ? 'Charging · energy into cells' : 'Discharging · energy to load', action ? 'Reversed control · reverse rotation' : 'Forward control · rotor rotation'];
   return <div className="u-live-scene">
     {failed ? <div className="u-live-fallback"><img src={fallbackImages[index]} alt={fr ? 'Illustration du projet' : 'Project illustration'}/><p role="status">{fr ? 'La vue 3D est indisponible sur cet appareil. L’illustration et l’étude restent accessibles.' : 'The 3D view is unavailable on this device. The illustration and case study remain available.'}</p></div> : <>
       <div className="u-live-canvas" ref={mount} role="img" aria-label={fr ? `Vue 3D conceptuelle interactive. ${states[index]}.` : `Interactive conceptual 3D view. ${states[index]}.`}/>
-      <div className="u-live-controls"><button type="button" onClick={() => setAction(value => !value)} aria-pressed={action}>{action ? activeLabels[index] : labels[index]}</button><button type="button" onClick={() => setPaused(value => !value)} aria-pressed={paused}>{paused ? fr ? 'Reprendre' : 'Play' : fr ? 'Pause' : 'Pause'}</button><button type="button" onClick={() => runtime.current?.rotate(-1)} aria-label={fr ? 'Tourner la vue vers la gauche' : 'Rotate the view left'}>↶</button><button type="button" onClick={() => runtime.current?.rotate(1)} aria-label={fr ? 'Tourner la vue vers la droite' : 'Rotate the view right'}>↷</button><button type="button" onClick={() => runtime.current?.inspect()}>{fr ? "Zoom / vue d’ensemble" : "Zoom / overview"}</button><button type="button" onClick={() => runtime.current?.reset()}>{fr ? 'Réinitialiser la vue' : 'Reset view'}</button></div>
+      <div className="u-live-controls"><button type="button" onClick={() => setAction(value => !value)} aria-pressed={action}>{action ? activeLabels[index] : labels[index]}</button><button type="button" onClick={() => setPaused(value => !value)} aria-pressed={paused}>{paused ? fr ? 'Reprendre' : 'Play' : fr ? 'Pause' : 'Pause'}</button><button type="button" onClick={() => runtime.current?.rotate(-1)} aria-label={fr ? 'Tourner la vue vers la gauche' : 'Rotate the view left'}>↶</button><button type="button" onClick={() => runtime.current?.rotate(1)} aria-label={fr ? 'Tourner la vue vers la droite' : 'Rotate the view right'}>↷</button>{(index===4||index===5)&&<button type="button" onClick={()=>setExploded(v=>!v)} aria-pressed={exploded}>{exploded?(fr?"Refermer":"Assemble"):(fr?"Vue éclatée":"Exploded view")}</button>}<button type="button" onClick={() => runtime.current?.inspect()}>{fr ? "Zoom / vue d’ensemble" : "Zoom / overview"}</button><button type="button" onClick={() => runtime.current?.reset()}>{fr ? 'Réinitialiser la vue' : 'Reset view'}</button></div>
       <p className="u-live-status" aria-live="polite">{states[index]} · {fr ? 'Faire glisser pour tourner' : 'Drag to rotate'}</p>
     </>}
   </div>;
