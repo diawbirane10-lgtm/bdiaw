@@ -136,6 +136,159 @@ export const softwareGroups = [
 
 export const projects = [
 {
+  "slug": "circuitflow",
+  "field": {
+    "en": "Industrial automation · Engineering software",
+    "fr": "Automatisation industrielle · Logiciel d’ingénierie"
+  },
+  "title": "CircuitFlow — Industrial Electrical Circuit Simulation",
+  "image": "/project-images/circuitflow/cover.svg",
+  "visualNote": {
+    "en": "Cover composed from the actual two-sheet direct-on-line starter in the QElectroTech project. Browser-rendered vector views, not hardware photographs.",
+    "fr": "Couverture composée à partir des deux folios réels de démarrage direct du projet QElectroTech. Rendus vectoriels du navigateur, non photographiques."
+  },
+  "body": {
+    "en": "A functional software prototype for exploring and checking industrial electrical control logic in a unified QElectroTech multi-sheet project, before wiring or commissioning.",
+    "fr": "Prototype logiciel fonctionnel permettant d’explorer et de vérifier la logique des circuits de commande industriels dans un projet QElectroTech multifolio, avant câblage ou mise en service."
+  },
+  "problem": {
+    "en": "A drawing alone does not demonstrate that relay logic, interlocks and timing behave as intended. Checking sequences before panel wiring can help identify logic errors and support training and troubleshooting.",
+    "fr": "Un schéma seul ne prouve pas le bon fonctionnement des relais, verrouillages et temporisations. Vérifier les séquences avant câblage peut aider à repérer des erreurs logiques, former les techniciens et préparer le dépannage."
+  },
+  "solution": {
+    "en": "Adapt the open-source qet-simulador project to a single QElectroTech file containing 13 circuits across 14 sheets. Isolate each circuit, preserve linked power/control sheets and use Python and JavaScript logic engines to explore switching states.",
+    "fr": "Adapter le projet libre qet-simulador à un fichier QElectroTech regroupant 13 circuits sur 14 folios. Isoler les circuits, conserver les liaisons puissance/commande et exploiter les moteurs logiques Python et JavaScript pour explorer les états de commutation."
+  },
+  "steps": {
+    "en": [
+      "Consolidate and localize the 13 upstream circuit examples.",
+      "Implement circuit selection, isolation and cross-reference checks.",
+      "Compare the states obtained by both engines against reference scenarios.",
+      "Render each of the 14 actual schematic sheets."
+    ],
+    "fr": [
+      "Regrouper et franciser les 13 exemples amont.",
+      "Implémenter la sélection, l’isolation et le contrôle des références croisées.",
+      "Comparer les états des deux moteurs aux scénarios de référence.",
+      "Rendre chacun des 14 folios réels consultable séparément."
+    ]
+  },
+  "discussion": {
+    "en": "Local tests: 12 reference scenarios and 94 matching functional states in Python and JavaScript (after normalizing display order); 14 rendered sheets, 184 components and 305 conductors. The electropneumatic sheet is view-only. These are logic and topology checks, not physical electrical calculations or protection sizing. No industrial deployment, safety certification or hardware validation is claimed.",
+    "fr": "Essais locaux : 12 scénarios de référence et 94 états fonctionnels concordants en Python et JavaScript (après normalisation de l’ordre d’affichage) ; 14 folios rendus, 184 composants et 305 conducteurs. Le folio électropneumatique est uniquement consultable. Il s’agit de vérifications logiques et topologiques, non de calculs électriques physiques ni de dimensionnement des protections. Aucun déploiement industriel, certification ou validation matérielle n’est revendiqué."
+  },
+  "gallery": [
+    {
+      "src": "/project-images/circuitflow/folio-01.svg",
+      "caption": {
+        "en": "01 — Direct-on-line starting — control",
+        "fr": "01 — Démarrage direct — commande"
+      }
+    },
+    {
+      "src": "/project-images/circuitflow/folio-02.svg",
+      "caption": {
+        "en": "02 — Direct-on-line starting — power and control",
+        "fr": "02 — Démarrage direct — puissance et commande"
+      }
+    },
+    {
+      "src": "/project-images/circuitflow/folio-03.svg",
+      "caption": {
+        "en": "03.1 — Direct-on-line starting — power",
+        "fr": "03.1 — Démarrage direct — puissance"
+      }
+    },
+    {
+      "src": "/project-images/circuitflow/folio-04.svg",
+      "caption": {
+        "en": "03.2 — Direct-on-line starting — control",
+        "fr": "03.2 — Démarrage direct — commande"
+      }
+    },
+    {
+      "src": "/project-images/circuitflow/folio-05.svg",
+      "caption": {
+        "en": "04 — Direct-on-line starting — Ubuntu variant",
+        "fr": "04 — Démarrage direct — variante Ubuntu"
+      }
+    },
+    {
+      "src": "/project-images/circuitflow/folio-06.svg",
+      "caption": {
+        "en": "05 — Timed starting",
+        "fr": "05 — Démarrage temporisé"
+      }
+    },
+    {
+      "src": "/project-images/circuitflow/folio-07.svg",
+      "caption": {
+        "en": "06 — Reversing starter — control",
+        "fr": "06 — Inversion de rotation — commande"
+      }
+    },
+    {
+      "src": "/project-images/circuitflow/folio-08.svg",
+      "caption": {
+        "en": "07 — Reversing starter — power and control",
+        "fr": "07 — Inversion de rotation — puissance et commande"
+      }
+    },
+    {
+      "src": "/project-images/circuitflow/folio-09.svg",
+      "caption": {
+        "en": "08 — Star-delta starting — control",
+        "fr": "08 — Étoile-triangle — commande"
+      }
+    },
+    {
+      "src": "/project-images/circuitflow/folio-10.svg",
+      "caption": {
+        "en": "09 — Star-delta starting — six-terminal motor",
+        "fr": "09 — Étoile-triangle — moteur six bornes"
+      }
+    },
+    {
+      "src": "/project-images/circuitflow/folio-11.svg",
+      "caption": {
+        "en": "10 — Star-delta starting — signalling",
+        "fr": "10 — Étoile-triangle — signalisation"
+      }
+    },
+    {
+      "src": "/project-images/circuitflow/folio-12.svg",
+      "caption": {
+        "en": "11 — Inductive sensor",
+        "fr": "11 — Capteur inductif"
+      }
+    },
+    {
+      "src": "/project-images/circuitflow/folio-13.svg",
+      "caption": {
+        "en": "12 — Electropneumatic A+ A− (view only)",
+        "fr": "12 — Électropneumatique — A+ A− (consultation)"
+      }
+    },
+    {
+      "src": "/project-images/circuitflow/folio-14.svg",
+      "caption": {
+        "en": "13 — Automated conveyor",
+        "fr": "13 — Convoyeur automatisé"
+      }
+    }
+  ],
+  "links": [
+    [
+      "GitHub · CircuitFlow",
+      "https://github.com/diawbirane10-lgtm/CircuitFlow"
+    ],
+    [
+      "Upstream simulator · qet-simulador",
+      "https://github.com/tonymarim/qet-simulador"
+    ]
+  ]
+},
+{
   "slug": "smartsense",
   "field": {
     "en": "Industrial sensing · Railway applications (R&D)",
@@ -588,6 +741,7 @@ export const projects = [
 ].map((project, index) => ({ ...project, no: String(index + 1).padStart(2, "0") }));
 
 export const projectTags = {
+  circuitflow: {"skills":{"en":["Industrial automation","Logic simulation"],"fr":["Automatisation industrielle","Simulation logique"]},"tools":["QElectroTech","Python","JavaScript"],"standards":[]},
   "smartsense": {
   "skills": {
     "en": [
