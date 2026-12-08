@@ -1,5 +1,5 @@
 import Universe from './Universe';
-import './univers.css';
+
 
 export const metadata = {
   title: 'Mon univers d’ingénierie',

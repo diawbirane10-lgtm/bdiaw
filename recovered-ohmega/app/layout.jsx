@@ -1,17 +1,7 @@
-import './globals.css';
-import './navigation-polish.css';
-import './premium-engineer.css';
-import './v3-2-polish.css';
-import './virage-typography.css';
-import './layout-refinements.css';
+import './public-design.css';
 import SiteAnalytics from './SiteAnalytics';
 import MotionEngine from './MotionEngine';
 import Splash from './Splash';
-import './bd-motion.css';
-import './premium-v24.css';
-import './premium-v25.css';
-import './immersive-v05.css';
-import './monochrome-system.css';
 
 const siteUrl = 'https://b-diaw.com';
 const orcidUrl = 'https://orcid.org/0009-0003-4015-7854';

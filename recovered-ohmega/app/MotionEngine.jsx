@@ -8,7 +8,7 @@ const targets=[
   ".pv-section-head",".pv-about-copy",".pv-education",".pv-strip",".pv-featured",
   ".pv-project",".pv-research-row",".pv-timeline",".pv-cert-grid>article",
   ".pv-subhead",".pv-tools","#engagement-details",".pv-contact .pv-wrap",
-  ".site .motionSection",".site .motionItem",".site .detailGrid>article",".detail-shell .projectHero",".detail-shell .bd-engineering-demo",".detail-shell .research-scene",".u-intro",".u-scene-copy"
+  ".detail-main .motionSection",".detail-main .motionItem",".detail-main .detailGrid>article",".detail-shell .projectHero",".detail-shell .bd-engineering-demo",".detail-shell .research-scene",".u-intro",".u-scene-copy"
 ].join(",");
 
 export default function MotionEngine(){
