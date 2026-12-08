@@ -10,8 +10,7 @@ import {copy as sharedCopy, projects as sharedProjects, projectTags as sharedPro
 import {readLanguage,saveLanguage} from "../browser-preferences.mjs";
 import {reportDownloadHref} from "../report-catalog.mjs";
 import {Aircraft,ControlHero,CountryFlag} from "../ImmersiveVisuals";
-import dynamic from "next/dynamic";
-const ResearchScene=dynamic(()=>import("../HVDCScene"),{ssr:false});
+import ResearchScene from "../HVDCScene";
 
 const github="https://github.com/diawbirane10-lgtm";
 const linkedin="https://www.linkedin.com/in/birane-diaw-b83b47374";
