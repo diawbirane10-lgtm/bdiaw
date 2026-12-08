@@ -7,14 +7,14 @@
 :root[data-theme="light"]{
   --bg:#ffffff;
   --panel:#ffffff;
-  --ink:#111317;
-  --mut:#4b5159;
-  --soft:#747b84;
-  --line:#cfd3d6;
-  --navy:#102f4c;
-  --navy-2:#173f63;
+  --ink:#131313;
+  --mut:#505050;
+  --soft:#7a7a7a;
+  --line:#d2d2d2;
+  --navy:#2b2b2b;
+  --navy-2:#393939;
   --navy-ink:#ffffff;
-  --btn:#102f4c;
+  --btn:#2b2b2b;
   --bt:#ffffff;
   --max:1180px;
 }
@@ -804,7 +804,7 @@ body{background:#fff!important;color:var(--ink)!important}
 }
 
 
-/* FINAL WHITE LOCK — all principal page surfaces stay true #FFFFFF. */
+/* FINAL WHITE LOCK — all principal page surfaces stay true #ffffff. */
 html,
 body,
 .site,
@@ -953,11 +953,11 @@ body,
   fill:currentColor!important;
 }
 .orcidIcon{
-  color:#a6ce39!important;
+  color:#bbbbbb!important;
 }
 .orcidIcon svg circle{
   fill:#fff!important;
-  stroke:#a6ce39!important;
+  stroke:#bbbbbb!important;
   stroke-width:1.5!important;
 }
 
@@ -1177,8 +1177,8 @@ body,
 /* PREMIUM V3 — ECC-informed editorial engineering pass */
 :root{
   --max:1240px;
-  --hairline:#d7dadd;
-  --muted-2:#8a9097;
+  --hairline:#dadada;
+  --muted-2:#8f8f8f;
 }
 
 /* Global rhythm: calmer, more deliberate, less template-like */
@@ -1354,7 +1354,7 @@ body,
 }
 .workRow:hover{
   padding-left:8px!important;
-  border-bottom-color:#aeb4b9!important;
+  border-bottom-color:#b3b3b3!important;
 }
 .workRowIndex{color:var(--muted-2)!important}
 .workField{margin-bottom:10px!important;font-size:10px!important}
@@ -1378,8 +1378,8 @@ body,
 .projectTag,.experienceTag{
   min-height:26px!important;
   padding:4px 7px!important;
-  border-color:#d8dcdf!important;
-  color:#5f666e!important;
+  border-color:#dbdbdb!important;
+  color:#656565!important;
   font-size:10px!important;
 }
 .workRowLink{
@@ -1454,7 +1454,7 @@ body,
 .experienceBody{line-height:1.72!important}
 .experienceLogo{
   width:92px!important;height:58px!important;flex-basis:92px!important;
-  border-color:#dde0e3!important;
+  border-color:#e0e0e0!important;
 }
 
 /* Footer: strong but restrained */
@@ -1609,12 +1609,12 @@ a:focus-visible,button:focus-visible{
   --max:1280px;
   --rail:190px;
   --gap:42px;
-  --hair:#d9dde0;
-  --hair-dark:#b9c0c6;
-  --navy:#0b2942;
-  --ink:#0f1216;
-  --mut:#4d5560;
-  --soft:#7a838d;
+  --hair:#dcdcdc;
+  --hair-dark:#bfbfbf;
+  --navy:#242424;
+  --ink:#121212;
+  --mut:#545454;
+  --soft:#828282;
 }
 .site{
   width:min(var(--max),calc(100% - 72px))!important;
@@ -1850,7 +1850,7 @@ a:focus-visible,button:focus-visible{
 .workRow:hover{
   padding-left:10px!important;
   padding-right:10px!important;
-  background:#f8f9fa!important;
+  background:#f9f9f9!important;
 }
 .workRowIndex{
   padding-top:6px!important;
@@ -1897,7 +1897,7 @@ a:focus-visible,button:focus-visible{
 }
 .projectTags{gap:5px!important}
 .projectTag{
-  border-color:#d5d9dd!important;
+  border-color:#d8d8d8!important;
   font-size:9.5px!important;
 }
 .workRowLink{

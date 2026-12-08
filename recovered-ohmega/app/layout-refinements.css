@@ -80,7 +80,7 @@
   min-width: 0;
   padding: 26px 20px;
   border-right: 1px solid var(--line);
-  background: #f8fafb;
+  background: #fafafa;
 }
 #engagement .engagementPartner {
   display: flex;
@@ -112,10 +112,10 @@
 #engagement .engagementPartnerName {
   font-size: 11px;
   line-height: 1.45;
-  color: #4c555d;
+  color: #545454;
   overflow-wrap: anywhere;
 }
-#engagement .engagementPartner:hover .engagementPartnerName { color: #145dff; }
+#engagement .engagementPartner:hover .engagementPartnerName { color: #595959; }
 #engagement > .engagementCopy {
   grid-column: 2 !important;
   grid-row: 2 !important;
@@ -176,8 +176,8 @@
 .site .workProgressLabel,
 .site .projectStageLabel {
   display:inline-flex; align-items:center; width:fit-content; max-width:100%;
-  padding:5px 9px; margin-left:12px; border:1px solid #b5cdd1;
-  border-radius:3px; background:#e9f2f3; color:#2f5661;
+  padding:5px 9px; margin-left:12px; border:1px solid #c8c8c8;
+  border-radius:3px; background:#f0f0f0; color:#4f4f4f;
   font-family:inherit; font-size:11px; font-weight:700; letter-spacing:.06em;
   line-height:1.4; vertical-align:middle;
 }
@@ -190,23 +190,23 @@
 .site .smartSenseGalleryHeading .category { margin:0 0 10px; }
 .site .smartSenseGalleryHeading h2 {
   margin:0 0 12px; font-family:inherit; font-size:clamp(26px,3vw,40px);
-  line-height:1.2; letter-spacing:-.025em; color:#132937;
+  line-height:1.2; letter-spacing:-.025em; color:#252525;
 }
 .site .smartSenseGalleryHeading > p:last-child {
-  max-width:65ch; color:#5e6d77; font-size:14px; line-height:1.65;
+  max-width:65ch; color:#6b6b6b; font-size:14px; line-height:1.65;
 }
 .site .smartSenseGalleryGrid {
   display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px;
 }
 .site .smartSenseGalleryItem {
-  min-width:0; margin:0; overflow:hidden; border:1px solid #d6e0e4; background:#fff;
+  min-width:0; margin:0; overflow:hidden; border:1px solid #dedede; background:#fff;
 }
 .site .smartSenseGalleryItem.is-diagram { grid-column:auto; }
 .site .smartSenseGalleryItem > .smartSenseImageOpen {
   appearance:none; border:0; border-radius:0; box-shadow:none;
   padding:12px; margin:0; width:100%; height:auto; aspect-ratio:16 / 10;
   display:flex; align-items:center; justify-content:center; overflow:hidden;
-  background:#f5f8fa; cursor:zoom-in;
+  background:#f8f8f8; cursor:zoom-in;
 }
 .site .smartSenseGalleryItem > .smartSenseImageOpen img,
 .site .smartSenseGalleryItem.is-diagram img {
@@ -219,21 +219,21 @@
 }
 .site .smartSenseGalleryItem figcaption {
   display:flex; align-items:center; gap:12px; min-height:80px;
-  margin:0; padding:14px 16px; border-top:1px solid #e0e7eb;
-  color:#425865; font-size:13px; line-height:1.5;
+  margin:0; padding:14px 16px; border-top:1px solid #e6e6e6;
+  color:#545454; font-size:13px; line-height:1.5;
 }
 .site .smartSenseGalleryItem figcaption > span:first-child {
-  flex:none; font-size:11px; font-weight:700; color:#4e8793;
+  flex:none; font-size:11px; font-weight:700; color:#7c7c7c;
 }
 .site .smartSenseGalleryCaption { min-width:0; flex:1; }
 .site .smartSenseFullsizeLink {
   appearance:none; border:0; border-radius:0; background:transparent;
-  font:inherit; font-weight:700; font-size:12px; color:#145b72;
+  font:inherit; font-weight:700; font-size:12px; color:#4e4e4e;
   text-decoration:underline; text-underline-offset:3px; cursor:pointer;
   padding:6px 0; margin:0 0 0 auto; text-align:left; white-space:nowrap;
 }
 .site .smartSenseFullsizeLink:hover,
-.site .smartSenseFullsizeLink:focus-visible { color:#08364a; }
+.site .smartSenseFullsizeLink:focus-visible { color:#2e2e2e; }
 .site .smartSenseCoverOpen {
   appearance:none; border:0; border-radius:0; box-shadow:none; padding:0;
   background:transparent; cursor:zoom-in; width:100%; display:flex;
@@ -262,7 +262,7 @@
 }
 .smartSenseLightboxImage {
   display:flex; align-items:center; justify-content:center;
-  min-width:0; min-height:0; overflow:hidden; background:#f5f8fa;
+  min-width:0; min-height:0; overflow:hidden; background:#f8f8f8;
 }
 .smartSenseLightboxImage img {
   display:block; width:auto!important; height:auto!important;
@@ -270,17 +270,17 @@
   object-fit:contain!important;
 }
 .smartSenseLightboxCaption {
-  margin:0; padding:12px 4px 0; color:#254352; font-size:13px; line-height:1.5;
+  margin:0; padding:12px 4px 0; color:#3e3e3e; font-size:13px; line-height:1.5;
   overflow-wrap:anywhere;
 }
 .smartSenseLightboxClose {
   position:absolute; top:4px; right:4px; z-index:3;
   display:grid; place-items:center; width:40px; height:40px; border-radius:50%;
-  border:1px solid #c1d2d9; background:#fff; color:#113d4b;
+  border:1px solid #cfcfcf; background:#fff; color:#353535;
   font-size:30px; line-height:1; cursor:pointer;
 }
 .smartSenseLightboxClose:focus-visible,
-.site .smartSenseImageOpen:focus-visible { outline:3px solid #167a87; outline-offset:2px; }
+.site .smartSenseImageOpen:focus-visible { outline:3px solid #666666; outline-offset:2px; }
 
 @media (max-width:720px) {
   .site .smartSenseGallery { margin-bottom:48px; padding:12px 16px; }
@@ -292,7 +292,7 @@
   .site .smartSenseGalleryItem > .smartSenseImageOpen { aspect-ratio:4 / 3; }
   .site .smartSenseGalleryItem.is-diagram > .smartSenseImageOpen {
     height:auto; aspect-ratio:auto; padding:0;
-    overflow:hidden; background:#f5f8fa;
+    overflow:hidden; background:#f8f8f8;
   }
   .site .smartSenseGalleryItem.is-diagram img {
     width:100%; min-width:0; max-width:100%;
@@ -310,23 +310,23 @@
   }
   .site .smartSenseMobileHierarchy {
     display:grid; grid-template-columns:minmax(0,1fr);
-    gap:10px; padding:14px; border-top:1px solid #d6e0e4; background:#f7f9fa;
+    gap:10px; padding:14px; border-top:1px solid #dedede; background:#f9f9f9;
   }
   .site .smartSenseMobileIntro {
-    margin:0 0 3px; color:#4e6570; font-size:13px; line-height:1.55;
+    margin:0 0 3px; color:#616161; font-size:13px; line-height:1.55;
   }
   .site .smartSenseMobileSheetGroup {
     min-width:0; padding:14px; background:#fff;
-    border:1px solid #d7e3e7; border-radius:6px;
+    border:1px solid #e1e1e1; border-radius:6px;
   }
   .site .smartSenseMobileSheetGroup h3 {
-    margin:0 0 10px; font-size:14px; line-height:1.4; font-weight:750; color:#155c71;
+    margin:0 0 10px; font-size:14px; line-height:1.4; font-weight:750; color:#4e4e4e;
   }
   .site .smartSenseMobileSheetGroup ul {
     margin:0; padding:0; list-style:none; display:grid; gap:7px;
   }
   .site .smartSenseMobileSheetGroup li {
-    margin:0; overflow-wrap:anywhere; color:#28434f; font-size:14px; line-height:1.4;
+    margin:0; overflow-wrap:anywhere; color:#3e3e3e; font-size:14px; line-height:1.4;
   }
   .smartSenseLightboxPanel { height:min(90dvh,960px); }
 }
@@ -491,10 +491,10 @@
 
 /* Dedicated engineering journey entry point. */
 .hero .heroUniverseLink{display:flex;align-items:center;justify-content:center;gap:12px;width:fit-content;max-width:100%;min-height:52px;margin-top:24px;padding:14px 20px;background:#111;color:#fff;border:1px solid #111;text-decoration:none;font-size:16px;font-weight:650;line-height:1.4;transition:background .18s ease,transform .18s ease}
-.hero .heroUniverseLink:hover{background:#1742ad;border-color:#1742ad;transform:translateY(-2px)}
-.hero .heroUniverseLink:focus-visible{outline:3px solid #2455dc;outline-offset:4px}
+.hero .heroUniverseLink:hover{background:#414141;border-color:#414141;transform:translateY(-2px)}
+.hero .heroUniverseLink:focus-visible{outline:3px solid #545454;outline-offset:4px}
 .hero .heroUniverseLink svg{flex-shrink:0}
 @media(max-width:520px){.hero .heroUniverseLink{width:100%;padding:13px 14px;font-size:15px}}
 @media(prefers-reduced-motion:reduce){.hero .heroUniverseLink{transition:none}.hero .heroUniverseLink:hover{transform:none}}
-.projectHero .projectAnimationLink{display:inline-flex;align-items:center;min-height:48px;padding:12px 20px;margin-top:24px;background:#102f4c;color:#fff;font-size:16px;text-decoration:none;line-height:1.4}.projectHero .projectAnimationLink:hover{background:#155da0}.projectHero .projectAnimationLink:focus-visible{outline:3px solid #155da0;outline-offset:4px}
-.workRowMeta .workAnimationLink{display:inline-flex;align-items:center;min-height:44px;color:#155da0;font-size:14px;font-weight:650;text-decoration:underline;text-underline-offset:4px}.workRowMeta .workAnimationLink:focus-visible{outline:3px solid #155da0;outline-offset:3px}
+.projectHero .projectAnimationLink{display:inline-flex;align-items:center;min-height:48px;padding:12px 20px;margin-top:24px;background:#2b2b2b;color:#fff;font-size:16px;text-decoration:none;line-height:1.4}.projectHero .projectAnimationLink:hover{background:#535353}.projectHero .projectAnimationLink:focus-visible{outline:3px solid #535353;outline-offset:4px}
+.workRowMeta .workAnimationLink{display:inline-flex;align-items:center;min-height:44px;color:#535353;font-size:14px;font-weight:650;text-decoration:underline;text-underline-offset:4px}.workRowMeta .workAnimationLink:focus-visible{outline:3px solid #535353;outline-offset:3px}

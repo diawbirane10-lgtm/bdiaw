@@ -10,7 +10,7 @@ import { initialStarter, starterStep, starterOutputs } from './circuitflow-start
 
 // These procedural scenes illustrate a principle, rather than live measurements.
 const fallbackImages = ['/project-images/smartsense/assembly-open.webp', '/project-images/ufls-smartgrid.svg', '/project-images/railway-traction-25kv.svg', '/project-images/wave-energy-conversion.svg', '/project-images/digital-twin-liion-battery.svg', '/project-images/digital-twin-electric-drive.svg', '/project-images/circuitflow/cover.svg'];
-const palette = { navy: 0x143954, blue: 0x297eb2, pale: 0xdcebf5, white: 0xf8fcff, metal: 0x829cb0, green: 0x257469, amber: 0xdc943b };
+const palette = { navy: 0x333333, blue: 0x297eb2, pale: 0xdcebf5, white: 0xf8fcff, metal: 0x829cb0, green: 0x257469, amber: 0xdc943b };
 
 function material(color, options = {}) { return new THREE.MeshStandardMaterial({ color, roughness: .39, metalness: .19, ...options }); }
 function box(group, size, position, mat) {
@@ -50,8 +50,8 @@ const views=[
 {en:['Power bridge','Stator & windings','Rotor & shaft'],fr:['Pont de puissance','Stator et bobinages','Rotor et arbre'],positions:[[-2.8,1.35,-.6],[.25,2.0,0],[2.5,1.45,0]],accent:'#b56e32'},
 {en:['Q1 · power breaker','K1 · power contacts','F1 · thermal relay','M1 · three-phase motor','Q2 · control breaker','24 V DC supply','S0 · stop / F1 auxiliary','S1 · start / K1 holding','K1 · coil'],fr:['Q1 · disjoncteur puissance','K1 · contacts de puissance','F1 · relais thermique','M1 · moteur triphasé','Q2 · disjoncteur commande','Alimentation 24 V CC','S0 · arrêt / auxiliaire F1','S1 · marche / auto-maintien K1','K1 · bobine'],positions:[[-2.30,2.53,.26],[-2.30,1.86,.26],[-2.22,1.35,.26],[-2.22,.56,.26],[-1.26,2.81,.26],[-.62,2.27,.26],[2.13,2.49,.29],[2.33,1.59,.29],[2.13,1.09,.26]],accent:'#22846f'}];
 function sensorWorld(world) {
-  const shell = material(0x2b3640,{roughness:.38,metalness:.25}), pcb = material(0x175c43,{roughness:.55}), metal = material(0xadb8c0, { metalness: .72,roughness:.3 });
-  const gold = material(0xc6a050), blue = material(palette.blue), chip = material(0x13222b);
+  const shell = material(0x343434,{roughness:.38,metalness:.25}), pcb = material(0x175c43,{roughness:.55}), metal = material(0xadb8c0, { metalness: .72,roughness:.3 });
+  const gold = material(0xc6a050), blue = material(palette.blue), chip = material(0x1f1f1f);
   box(world, [3.8, .13, 2.6], [0, .25, 0], shell);
   box(world, [3.8, .85, .13], [0, .72, -1.24], shell);
   box(world, [.13, .85, 2.6], [-1.84, .72, 0], shell);
@@ -84,7 +84,7 @@ function sensorWorld(world) {
   for(let i=0;i<9;i++)box(lid,[.075,.065,.48],[-1.48+i*.16,.11,.68],metal);
   for(const x of [-1.65,1.65])for(const z of [-1.1,1.1])cylinder(lid,.085,.035,[x,.11,z],metal);
   box(lid, [1.5, .04, .65], [0, .1, 0], chip);
-  box(lid, [1.24, .02, .42], [0, .13, 0], material(0x96cadb, { emissive: 0x164358, emissiveIntensity: .25 }));
+  box(lid, [1.24, .02, .42], [0, .13, 0], material(0x96cadb, { emissive: 0x3b3b3b, emissiveIntensity: .25 }));
   const ringMat = new THREE.MeshBasicMaterial({ color: palette.blue, transparent: true, opacity: .5, depthWrite: false });
   const rings = Array.from({ length: 3 }, () => {
     const ring = new THREE.Mesh(new THREE.TorusGeometry(.25, .018, 6, 48), ringMat.clone());
@@ -123,7 +123,7 @@ function gridWorld(world) {
   box(world,[1.52,.14,1.3],[.1,.24,-.7],metal);
   for(const x of [-3.25,3.25])for(const z of [-2.45,2.45]){cylinder(world,.045,.68,[x,.55,z],metal,8);}
   for(const z of [-2.45,2.45])for(const y of [.52,.77])beam(world,[-3.25,y,z],[3.25,y,z],.018,metal);
-  box(world, [.76, .51, .04], [.1, 1.36, -.18], material(0x92c9de, { emissive: 0x24516a, emissiveIntensity: .4 }));
+  box(world, [.76, .51, .04], [.1, 1.36, -.18], material(0x92c9de, { emissive: 0x494949, emissiveIntensity: .4 }));
   for (let i = 0; i < 3; i++) box(world, [.64, .035, .06], [.1, .73 + i * .12, -.17], metal);
   for(const z of [-.55,-.9,-1.25]){for(let j=0;j<4;j++)cylinder(world,.065,.045,[-1.2,1.9-j*.105,z],pale,20);wire(world,[[-2.0,2.45,z],[-1.2,2.0,z],[.1,2.4,z]],metal,.013);} const states = [], flows = [];
   for (let i = 0; i < 3; i++) {

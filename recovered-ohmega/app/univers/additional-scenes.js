@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 
 // Illustrations of operating principles only. No solver results or live telemetry.
-const C = { navy: 0x143954, blue: 0x297eb2, pale: 0xdcebf5, metal: 0x829cb0, green: 0x257469, white: 0xf8fcff, gold: 0xc99c4b };
+const C = { navy: 0x333333, blue: 0x297eb2, pale: 0xdcebf5, metal: 0x829cb0, green: 0x257469, white: 0xf8fcff, gold: 0xc99c4b };
 const mat = (color,options={}) => new THREE.MeshStandardMaterial({ color, roughness: .35, metalness: .28,...options });
 function mesh(parent, geometry, material, position = [0,0,0]) {
   const m = new THREE.Mesh(geometry, material); m.position.set(...position);
@@ -78,7 +78,7 @@ export function waveWorld(world) {
 }
 
 export function batteryWorld(world) {
-  const shell=mat(0x293d4b,{metalness:.45}), metal=mat(0xc4cdd3,{metalness:.68,roughness:.28}), green=mat(0x1d765b), gold=mat(0xb97831,{metalness:.6,roughness:.27});
+  const shell=mat(0x3a3a3a,{metalness:.45}), metal=mat(0xc4cdd3,{metalness:.68,roughness:.28}), green=mat(0x1d765b), gold=mat(0xb97831,{metalness:.6,roughness:.27});
   const pack = new THREE.Group();pack.position.set(-.8,0,0);world.add(pack);
   box(pack,[4.2,.18,2.9],[0,.35,0],shell);
   box(pack,[4.2,.45,.1],[0,.64,-1.4],shell);
@@ -112,7 +112,7 @@ export function batteryWorld(world) {
 }
 
 export function driveWorld(world) {
-  const navy=mat(0x29404e,{metalness:.45}),metal=mat(0xb9c4cc,{metalness:.72,roughness:.3}),copper=mat(0xb9652e,{metalness:.54,roughness:.27}),blue=mat(C.blue),dark=mat(0x1c2d38);
+  const navy=mat(0x3c3c3c,{metalness:.45}),metal=mat(0xb9c4cc,{metalness:.72,roughness:.3}),copper=mat(0xb9652e,{metalness:.54,roughness:.27}),blue=mat(C.blue),dark=mat(0x2a2a2a);
   const motor=new THREE.Group();motor.position.set(.1,1.52,0);world.add(motor);
   const housing=new THREE.Group(), stator=new THREE.Group(), rotor=new THREE.Group(), endbell=new THREE.Group();
   motor.add(housing,stator,rotor,endbell);
@@ -152,7 +152,7 @@ export function circuitFlowWorld(world) {
   // Coordinates are taken from the actual 03.1/03.2 browser-rendered QET folios.
   // 21 power conductors + 8 command conductors, plus the two matched folio references.
   // This is a schematic 3D layout, not a panel manufacturing drawing.
-  const dark=mat(0x263746), light=mat(0xf3f6f8), metal=mat(C.metal), navy=mat(C.navy);
+  const dark=mat(0x343434), light=mat(0xf3f6f8), metal=mat(C.metal), navy=mat(C.navy);
   const p=(x,y,z=.25)=>[-3.98+(x-230)*.008,3.48-(y-60)*.0056,z];
   const c=(x,y,z=.25)=>[.83+(x-280)*.010,3.27-(y-100)*.0056,z];
   box(world,[4.22,3.55,.12],[-2.07,1.98,-.30],mat(0xe5edf2));
@@ -163,7 +163,7 @@ export function circuitFlowWorld(world) {
     if(terminals.has(key))return;terminals.add(key);
     const terminal=cyl(world,.028,.075,pos,metal);terminal.rotation.x=Math.PI/2;
   }
-  const phase=[0x986344,0x364b61,0x738190], neutral=0x377ba8, pe=0x49824d, dc=0x9a5f36;
+  const phase=[0x986344,0x484848,0x738190], neutral=0x377ba8, pe=0x49824d, dc=0x9a5f36;
   function wirePath(map,points,color,gate,ends=true){
     const pts=points.map(([x,y])=>map(x,y));
     const material=mat(color);
