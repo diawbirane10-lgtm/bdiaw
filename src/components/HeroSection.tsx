@@ -1,12 +1,44 @@
-import { ArrowDown, ChevronRight } from "lucide-react";
-import { motion } from "framer-motion";
+import { ArrowDown, ArrowUpRight, ChevronRight } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 import { useLenis } from "lenis/react";
 import { useLanguage } from "@/i18n/LanguageContext";
 
 const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
+const affiliation = {
+  en: {
+    label: "Professional affiliation",
+    role: "Member",
+    period: "December 2026 – Present",
+    description: "Member of a professional network dedicated to railway engineering, technical collaboration and the advancement of railway systems in Senegal and Africa.",
+    interests: "Areas of interest",
+    topics: ["Railway Electrification", "Electrical Power Systems", "Control & Systems Engineering"],
+    website: "Official website",
+  },
+  fr: {
+    label: "Affiliation professionnelle",
+    role: "Membre",
+    period: "Décembre 2026 – Aujourd’hui",
+    description: "Membre d’un réseau professionnel consacré à l’ingénierie ferroviaire, à la collaboration technique et au développement du ferroviaire au Sénégal et en Afrique.",
+    interests: "Domaines d’intérêt",
+    topics: ["Électrification ferroviaire", "Systèmes électriques", "Contrôle-commande et ingénierie système"],
+    website: "Site officiel",
+  },
+  ar: {
+    label: "العضوية المهنية",
+    role: "عضو",
+    period: "ديسمبر 2026 – حتى الآن",
+    description: "عضو في شبكة مهنية تُعنى بهندسة السكك الحديدية والتعاون التقني وتطوير أنظمة النقل بالسكك الحديدية في السنغال وأفريقيا.",
+    interests: "مجالات الاهتمام",
+    topics: ["كهربة السكك الحديدية", "أنظمة الطاقة الكهربائية", "هندسة التحكم والأنظمة"],
+    website: "الموقع الرسمي",
+  },
+} as const;
+
 const HeroSection = () => {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  const membership = affiliation[lang];
+  const reduceMotion = useReducedMotion();
   const lenis = useLenis();
 
   return (
@@ -118,6 +150,48 @@ const HeroSection = () => {
             </div>
           </div>
         </motion.div>
+
+        <motion.aside
+          aria-labelledby="gefes-affiliation-title"
+          initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: reduceMotion ? 0 : 0.55, ease }}
+          className="mt-10 rounded-lg border border-border bg-background p-5 sm:p-7"
+        >
+          <p className="section-label">{membership.label}</p>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+            <div className="min-w-0">
+              <h3 id="gefes-affiliation-title" className="text-xl sm:text-2xl font-black text-primary tracking-tight">
+                {membership.role}
+              </h3>
+              <p lang="fr" dir="ltr" className="mt-1 text-base sm:text-lg font-bold text-foreground break-words [text-align:match-parent]">
+                Groupement des Experts Ferroviaires Sénégalais (GEFES)
+              </p>
+            </div>
+            <p className="text-xs font-semibold text-muted-foreground sm:shrink-0">
+              {membership.period}
+            </p>
+          </div>
+          <p className="mt-4 border-t border-border pt-4 text-sm leading-relaxed text-muted-foreground max-w-3xl">
+            {membership.description}
+          </p>
+          <p className="mt-4 mb-2 text-xs font-semibold text-foreground">{membership.interests}</p>
+          <div className="flex flex-wrap gap-2">
+            {membership.topics.map((topic) => (
+              <span key={topic} className="skill-tag">{topic}</span>
+            ))}
+          </div>
+          <a
+            href="https://www.gefesasso.org"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-primary underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+          >
+            {membership.website}
+            <ArrowUpRight size={15} aria-hidden="true" />
+          </a>
+        </motion.aside>
       </div>
     </section>
   );
