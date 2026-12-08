@@ -12,7 +12,7 @@ import { initialStarter, starterStep, starterOutputs } from './circuitflow-start
 const fallbackImages = ['/project-images/smartsense/assembly-open.webp', '/project-images/ufls-smartgrid.svg', '/project-images/railway-traction-25kv.svg', '/project-images/wave-energy-conversion.svg', '/project-images/digital-twin-liion-battery.svg', '/project-images/digital-twin-electric-drive.svg', '/project-images/circuitflow/cover.svg'];
 const palette = { navy: 0x143954, blue: 0x297eb2, pale: 0xdcebf5, white: 0xf8fcff, metal: 0x829cb0, green: 0x257469, amber: 0xdc943b };
 
-function material(color, options = {}) { return new THREE.MeshStandardMaterial({ color, roughness: .54, metalness: .13, ...options }); }
+function material(color, options = {}) { return new THREE.MeshStandardMaterial({ color, roughness: .39, metalness: .19, ...options }); }
 function box(group, size, position, mat) {
   const mesh = new THREE.Mesh(new THREE.BoxGeometry(...size), mat);
   mesh.position.set(...position); mesh.castShadow = true; mesh.receiveShadow = true; group.add(mesh); return mesh;
@@ -77,6 +77,7 @@ function sensorWorld(world) {
     wire(board, [[x, .53, -.3], [x, .53, .05], [.4, .53, .6]], gold, .012);
   }
   for (const x of [-1.55, 1.55]) for (const z of [-.94, .94]) cylinder(world, .07, .35, [x, .58, z], gold);
+  for(let j=0;j<12;j++){const x=-1.42+j*.245;box(board,[.12,.055,.075],[x,.57,-.91],chip);for(const z of [-.97,-.85])box(board,[.065,.025,.035],[x,.53,z],gold);}for(const x of [-.57,.89]){cylinder(board,.115,.25,[x,.655,.54],metal,32);cylinder(board,.097,.012,[x,.788,.54],chip,32);}for(let j=0;j<10;j++){const x=-.85+j*.16;wire(board,[[x,.53,-.42],[x,.53,-.3],[x+.045,.53,-.22]],gold,.009);}
   const coil = new THREE.Mesh(new THREE.TorusGeometry(.43, .055, 8, 32), gold); coil.rotation.x = Math.PI / 2; coil.position.set(-.82, .65, -.03); board.add(coil);
   const lid = new THREE.Group(); world.add(lid);
   box(lid, [3.8, .16, 2.6], [0, 0, 0], shell);
@@ -124,7 +125,7 @@ function gridWorld(world) {
   for(const z of [-2.45,2.45])for(const y of [.52,.77])beam(world,[-3.25,y,z],[3.25,y,z],.018,metal);
   box(world, [.76, .51, .04], [.1, 1.36, -.18], material(0x92c9de, { emissive: 0x24516a, emissiveIntensity: .4 }));
   for (let i = 0; i < 3; i++) box(world, [.64, .035, .06], [.1, .73 + i * .12, -.17], metal);
-  const states = [], flows = [];
+  for(const z of [-.55,-.9,-1.25]){for(let j=0;j<4;j++)cylinder(world,.065,.045,[-1.2,1.9-j*.105,z],pale,20);wire(world,[[-2.0,2.45,z],[-1.2,2.0,z],[.1,2.4,z]],metal,.013);} const states = [], flows = [];
   for (let i = 0; i < 3; i++) {
     const x = -1.7 + i * 1.9, z = 1.65;
     box(world, [.84, 1.05, .84], [x, .73, z], pale);
@@ -185,6 +186,7 @@ function trainWorld(world) {
   const nose = box(train, [.68, .78, 1.2], [2.22, 1.08, 0], white); nose.rotation.z = -.24;
   box(train, [.05, .39, .97], [2.52, 1.25, 0], navy).rotation.z = -.24;
   for (let i = 0; i < 6; i++) for (const z of [-.655, .655]) sidePanels.push(box(train, [.4, .38, .025], [-1.67 + i * .57, 1.34, z], navy));
+  for(const z of [-.66,.66]){box(train,[.08,.62,.025],[-.98,1.19,z],metal);box(train,[.08,.62,.025],[1.31,1.19,z],metal);for(let j=0;j<8;j++)box(train,[.19,.025,.03],[-1.72+j*.22,.99,z],navy);}
   const wheels = [];
   for (const x of [-1.45, 1.35]) for (const z of [-.66, .66]) {
     const wheel = cylinder(train, .25, .13, [x, .57, z], navy); wheel.rotation.x = Math.PI / 2;
@@ -217,7 +219,7 @@ function trainWorld(world) {
 
 export default function LiveScene({ index = 0, lang = 'en', onReady }) {
   const mount = useRef(null), runtime = useRef(null), configuration = useRef({ paused: false, action: false });
-  const [paused, setPaused] = useState(false), [action, setAction] = useState(false), [exploded,setExploded]=useState(false), [failed, setFailed] = useState(false),[annotated,setAnnotated]=useState(true);
+  const [paused, setPaused] = useState(false), [action, setAction] = useState(index===0), [exploded,setExploded]=useState(false), [failed, setFailed] = useState(false),[annotated,setAnnotated]=useState(true);
   const labelRefs=useRef([]), reduce=useReducedMotion(), view=views[index];
   const fr = lang === 'fr';
   const [starter,setStarter]=useState(initialStarter);
@@ -239,30 +241,30 @@ export default function LiveScene({ index = 0, lang = 'en', onReady }) {
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(34, 1, .1, 60);
     const world = new THREE.Group(); scene.add(world);
-    const floor = box(world, [9.4, .20, 6.8], [0, .05, .1], material(0xe8eef2,{roughness:.83})); floor.castShadow = false;
-    const stage=new THREE.GridHelper(9.1,18,0x9db4c2,0xc9d7df);stage.position.y=.161;stage.material.transparent=true;stage.material.opacity=.47;world.add(stage);
-    const edges=new THREE.LineSegments(new THREE.EdgesGeometry(floor.geometry),new THREE.LineBasicMaterial({color:0x8298a8}));edges.position.copy(floor.position);world.add(edges);
+    const floor = box(world, [9.4, .12, 6.8], [0, .09, .1], material(0xf4f6f8,{roughness:.72})); floor.castShadow = false;
+    const stage=new THREE.GridHelper(9.1,18,0x9db4c2,0xc9d7df);stage.position.y=.161;stage.material.transparent=true;stage.material.opacity=.10;world.add(stage);
+    const edges=new THREE.LineSegments(new THREE.EdgesGeometry(floor.geometry),new THREE.LineBasicMaterial({color:0xc4d0d8}));edges.position.copy(floor.position);world.add(edges);
     const anchors=view.positions.map(p=>new THREE.Vector3(...p));
     renderer.setPixelRatio?.(Math.min(window.devicePixelRatio || 1, 1.5));
     if (renderer.shadowMap) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; }
     renderer.outputColorSpace = THREE.SRGBColorSpace;
-    if(renderer.isWebGLRenderer){renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;}
+    if(renderer.isWebGLRenderer){renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.03;}
     renderer.setClearColor(0xffffff, 0);
     renderer.domElement.setAttribute('aria-hidden', 'true'); renderer.domElement.style.touchAction = 'pan-y';
     renderer.domElement.style.display = 'block'; renderer.domElement.style.width = '100%'; renderer.domElement.style.height = '100%';
     host.appendChild(renderer.domElement);
-    scene.add(new THREE.HemisphereLight(0xffffff, 0xa7bed1, 2.0));
-    const fill=new THREE.DirectionalLight(0xd9eaff,1.4);fill.position.set(-6,4,-5);scene.add(fill);
-    scene.add(new THREE.AmbientLight(0xffffff, .6));
-    const light = new THREE.DirectionalLight(0xffffff, 3.2); light.position.set(4, 9, 6); light.castShadow = true;
-    light.shadow.mapSize.set(1024, 1024); light.shadow.camera.left = -7; light.shadow.camera.right = 7; light.shadow.camera.top = 7; light.shadow.camera.bottom = -7; light.shadow.normalBias = .04; if (renderer.domElement.tagName.toLowerCase() === 'svg') light.intensity = .65; scene.add(light);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x9fb0bf, 1.45));
+    const fill=new THREE.DirectionalLight(0xe6eef8,1.2);fill.position.set(-6,4,-5);scene.add(fill);
+    scene.add(new THREE.AmbientLight(0xffffff, .18));
+    const light = new THREE.DirectionalLight(0xffffff, 3.6); light.position.set(4, 9, 6); light.castShadow = true;
+    light.shadow.mapSize.set(2048, 2048); light.shadow.camera.left = -7; light.shadow.camera.right = 7; light.shadow.camera.top = 7; light.shadow.camera.bottom = -7; light.shadow.normalBias = .04; if (renderer.domElement.tagName.toLowerCase() === 'svg') light.intensity = .65; scene.add(light);const rim=new THREE.DirectionalLight(0xffffff,1.7);rim.position.set(-4,5,6);scene.add(rim);
     const animate = [sensorWorld, gridWorld, trainWorld, waveWorld, batteryWorld, driveWorld, circuitFlowWorld][index](world);
-    let yaw = .68, elevation = .53, elapsed = 0, last = 0, frame = 0, visible = false, disposed = false;
+    let yaw = .80, elevation = .62, elapsed = 0, last = 0, frame = 0, visible = false, disposed = false;
     const target = new THREE.Vector3(0, index === 0 ? 1.35 : 1.45, 0);
     let blend=Number(configuration.current.action), desired=blend, zoom=1, cameraJob=null, actionJob=null, explodedBlend=Number(configuration.current.exploded), explodedTarget=explodedBlend, explodeJob=null;
     const stopJobs=()=>{cameraJob?.stop();actionJob?.stop();explodeJob?.stop();cameraJob=null;actionJob=null;explodeJob=null;};
     function updateCamera() {
-      const radius = (camera.aspect < 1.1 ? 15 : 12.5) / zoom;
+      const radius = (camera.aspect < .9 ? 16 : camera.aspect < 1.1 ? 14.4 : 11.9) / zoom;
       target.y=(index===0?1.35:1.45)+(index===0?.3*blend:0);
       camera.position.set(Math.sin(yaw) * Math.cos(elevation) * radius, Math.sin(elevation) * radius + target.y, Math.cos(yaw) * Math.cos(elevation) * radius);
       camera.lookAt(target);
@@ -273,6 +275,7 @@ export default function LiveScene({ index = 0, lang = 'en', onReady }) {
       frame = 0;
       if (!shouldRun()) return;
       const delta = Math.min((now - (last || now)) / 1000, .05); last = now; elapsed += delta;
+      if(!drag&&!cameraJob&&index!==6)yaw+=delta*.065;
       paint(delta);
       frame = requestAnimationFrame(tick);
     }
@@ -327,7 +330,7 @@ export default function LiveScene({ index = 0, lang = 'en', onReady }) {
       canvas.removeEventListener('pointerdown', onDown); canvas.removeEventListener('pointermove', onMove); canvas.removeEventListener('pointerup', onUp); canvas.removeEventListener('pointercancel', onUp); canvas.removeEventListener('lostpointercapture', onUp); canvas.removeEventListener('webglcontextlost', onLost);
       const geometries = new Set(), materials = new Set();
       scene.traverse(object => { if (object.geometry) geometries.add(object.geometry); if (object.material) (Array.isArray(object.material) ? object.material : [object.material]).forEach(item => materials.add(item)); });
-      geometries.forEach(item => item.dispose()); materials.forEach(item => item.dispose()); renderer.dispose?.(); canvas.remove(); runtime.current = null;
+      geometries.forEach(item => item.dispose()); materials.forEach(item => item.dispose()); renderer.dispose?.(); renderer.forceContextLoss?.(); canvas.remove(); runtime.current = null;
     };
   }, [index, failed]);
 

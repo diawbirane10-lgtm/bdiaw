@@ -2,7 +2,7 @@ import * as THREE from 'three';
 
 // Illustrations of operating principles only. No solver results or live telemetry.
 const C = { navy: 0x143954, blue: 0x297eb2, pale: 0xdcebf5, metal: 0x829cb0, green: 0x257469, white: 0xf8fcff, gold: 0xc99c4b };
-const mat = (color,options={}) => new THREE.MeshStandardMaterial({ color, roughness: .45, metalness: .22,...options });
+const mat = (color,options={}) => new THREE.MeshStandardMaterial({ color, roughness: .35, metalness: .28,...options });
 function mesh(parent, geometry, material, position = [0,0,0]) {
   const m = new THREE.Mesh(geometry, material); m.position.set(...position);
   m.castShadow = true; m.receiveShadow = true; parent.add(m); return m;
@@ -36,14 +36,14 @@ function cabinet(parent, x, z, color = C.navy) {
 
 export function waveWorld(world) {
   const navy=mat(C.navy), metal=mat(C.metal), blue=mat(C.blue), gold=mat(C.gold);
-  const waterGeometry = new THREE.PlaneGeometry(4.65,4.2,36,32);
+  const waterGeometry = new THREE.PlaneGeometry(4.65,4.2,52,44);
   waterGeometry.rotateX(-Math.PI/2);
   const water = mesh(world,waterGeometry,mat(0x4196bb,{roughness:.28,metalness:.16,transparent:true,opacity:.85}),[-2,.45,0]);
   const positions = waterGeometry.attributes.position;
   const buoy = new THREE.Group(); world.add(buoy); buoy.position.set(-2,.85,0);
   cyl(buoy,.68,.35,[0,0,0],mat(0xd58d36));
-  mesh(buoy,new THREE.CylinderGeometry(.42,.66,.26,40),mat(0xe1a24e),[0,.30,0]);
-  const belt=mesh(buoy,new THREE.TorusGeometry(.64,.065,12,48),navy,[0,.02,0]);belt.rotation.x=Math.PI/2;
+  mesh(buoy,new THREE.CylinderGeometry(.42,.66,.26,64),mat(0xe1a24e),[0,.30,0]);
+  for(let j=0;j<12;j++){let a=j*Math.PI/6;box(buoy,[.075,.19,.075],[.59*Math.cos(a),.14,.59*Math.sin(a)],metal);}const belt=mesh(buoy,new THREE.TorusGeometry(.64,.065,12,48),navy,[0,.02,0]);belt.rotation.x=Math.PI/2;
   for(const x of [-.36,.36])for(const z of [-.3,.3])beam(buoy,[x,.22,z],[0,1.05,0],.035,metal);
   for(let i=0;i<3;i++){const ring=mesh(world,new THREE.TorusGeometry(.85+i*.36,.018,8,60),mat(0xb9e6f4,{transparent:true,opacity:.6}),[-2,.50,0]);ring.rotation.x=Math.PI/2;}
   cyl(buoy,.1,.9,[0,.7,0],metal);
@@ -89,7 +89,7 @@ export function batteryWorld(world) {
     const x=-1.55+col*.77,z=-.88+row*.88;
     cyl(cells,.29,1.1,[x,1.03,z],green);
     cyl(cells,.29,.055,[x,.51,z],metal);
-    cyl(cells,.27,.06,[x,1.57,z],metal);
+    cyl(cells,.27,.06,[x,1.57,z],metal);cyl(cells,.292,.055,[x,.66,z],metal);cyl(cells,.292,.04,[x,1.43,z],mat(C.navy));
     cyl(cells,.105,.045,[x,1.62,z],gold);
     box(terminals,[.65,.03,.13],[x,1.65,z],gold);
   }
@@ -122,9 +122,9 @@ export function driveWorld(world) {
   const shell=new THREE.CylinderGeometry(1.06,1.06,1.9,64,1,true,Math.PI*.38,Math.PI*1.5);shell.rotateZ(Math.PI/2);
   mesh(housing,shell,new THREE.MeshStandardMaterial({color:0x546c7a,metalness:.35,roughness:.38,side:THREE.DoubleSide}));
   for(const x of [-.95,.95])axialRing(housing,1.04,.075,[x,0,0],metal);
-  for(let i=0;i<15;i++){const a=Math.PI*.4+i*Math.PI*1.45/14;const fin=box(housing,[1.65,.12,.055],[0,1.09*Math.cos(a),1.09*Math.sin(a)],navy);fin.rotation.x=a;}
+  for(let i=0;i<23;i++){const a=Math.PI*.4+i*Math.PI*1.45/22;const fin=box(housing,[1.65,.12,.055],[0,1.09*Math.cos(a),1.09*Math.sin(a)],navy);fin.rotation.x=a;}
   for(const x of [-.68,.68])box(world,[.6,.42,1.25],[x+.1,.43,0],navy);
-  for(let i=0;i<12;i++) {const a=i*Math.PI/6;const coil=axisCylinder(stator,.12,1.58,[0,.81*Math.cos(a),.81*Math.sin(a)],copper);const tooth=box(stator,[1.58,.19,.16],[0,.69*Math.cos(a),.69*Math.sin(a)],metal);tooth.rotation.x=a;}
+  for(let i=0;i<12;i++) {const a=i*Math.PI/6;for(const x of [-.66,.66])axialRing(stator,.84,.022,[x+i*.003,0,0],copper);const coil=axisCylinder(stator,.12,1.58,[0,.81*Math.cos(a),.81*Math.sin(a)],copper);const tooth=box(stator,[1.58,.19,.16],[0,.69*Math.cos(a),.69*Math.sin(a)],metal);tooth.rotation.x=a;}
   for(const x of [-.82,.82]){axialRing(stator,.84,.10,[x,0,0],copper);axialRing(stator,.97,.045,[x,0,0],metal);}
   axisCylinder(rotor,.48,1.52,[0,0,0],metal);
   axisCylinder(rotor,.12,3.28,[.1,0,0],metal);
@@ -220,7 +220,7 @@ export function circuitFlowWorld(world) {
   // Multi-pole devices, with explicit pole counts matching their QET symbols.
   function moduleAt(map,x,y,poles,w,h,gate,colour=light,spacing=.16){
     const [X,Y]=map(x,y);const g=new THREE.Group();g.position.set(X,Y,.02);world.add(g);
-    box(g,[w,h,.30],[0,0,0],colour);
+    box(g,[w,h,.30],[0,0,0],colour);for(let j=0;j<3;j++)box(g,[w*.7,.013,.018],[0,-h*.30+j*.025,.162],metal);
     box(g,[w*.84,h*.25,.045],[0,h*.22,.173],navy);
     for(let j=0;j<poles;j++){
       const dx=(j-(poles-1)/2)*spacing;

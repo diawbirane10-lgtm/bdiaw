@@ -3,6 +3,7 @@ import { projects } from './portfolio-data';
 // Keep the public sitemap synchronized with the single portfolio catalogue.
 const pages = [
   { path: '/', changeFrequency: 'weekly', priority: 1 },
+  { path: '/experience/quadra-asrs', changeFrequency: 'monthly', priority: 0.6 },
   { path: '/univers', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/research/grid-forming-vsm-hvdc-bess', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/research/synthetic-inertia-hvdc-wind-bess', changeFrequency: 'monthly', priority: 0.8 },

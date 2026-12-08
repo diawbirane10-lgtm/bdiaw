@@ -21,5 +21,5 @@ export default function Splash(){
   }
   return()=>jobs.forEach(j=>j.stop());
  },[]);
- return <div className="bd-splash" ref={overlay} aria-hidden="true"><svg viewBox="0 0 64 64" width="140" height="140"><rect width="64" height="64" rx="14" fill="#151515"/><g transform="translate(5.6 12.8) scale(.6)" stroke="#fff" strokeWidth="5.8" fill="none" strokeLinejoin="miter"><path pathLength="1" d="M8 54 V10 H26 L38 21 L26 32 H8 M26 32 L40 43 L26 54 H8"/><path pathLength="1" d="M49 10 H62 L79 27 V37 L62 54 H49 V10"/></g></svg></div>;
+ return <div className="bd-splash" ref={overlay} aria-hidden="true"><svg viewBox="0 0 64 64" width="140" height="140"><rect width="64" height="64" rx="14" fill="#132d4b"/><g transform="translate(5.6 12.8) scale(.6)" stroke="#fff" strokeWidth="5.8" fill="none" strokeLinejoin="miter"><path pathLength="1" d="M8 54 V10 H26 L38 21 L26 32 H8 M26 32 L40 43 L26 54 H8"/><path pathLength="1" d="M49 10 H62 L79 27 V37 L62 54 H49 V10"/></g></svg></div>;
 }
