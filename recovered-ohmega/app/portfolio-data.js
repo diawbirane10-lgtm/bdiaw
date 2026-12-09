@@ -287,8 +287,8 @@ export const projects = [
 {
   "slug": "smartsense",
   "field": {
-    "en": "Industrial sensing · Railway applications (R&D)",
-    "fr": "Capteurs industriels · Applications ferroviaires (R&D)"
+    "en": "Industrial Sensing & Diagnostics (R&D)",
+    "fr": "Instrumentation et diagnostic industriels (R&D)"
   },
   "title": "SmartSense — Intelligent Industrial Sensor System",
   "image": "/project-images/smartsense/pcb-front.svg",
@@ -297,16 +297,16 @@ export const projects = [
     "fr": "Vue CAO générée à partir du fichier PCB KiCad SmartSense V1 original. La carte quatre couches routée n’a pas encore été fabriquée ni testée physiquement."
   },
   "body": {
-    "en": "SmartSense explores sensor-chain diagnostics for automated industrial equipment, with potential uses in railway facilities (doors, access points and technical areas) and Industry 4.0. This infrared/ultrasonic laboratory prototype studies how to tell real disturbances from sensor faults.",
-    "fr": "SmartSense explore le diagnostic des capteurs d’équipements automatisés, avec des applications envisagées dans les installations ferroviaires (portes, accès et zones techniques) et l’Industrie 4.0. Ce prototype infrarouge/ultrason étudie comment distinguer une perturbation réelle d’un défaut de capteur."
+    "en": "SmartSense explores sensor-chain diagnostics for automated industrial equipment, for Industry 4.0 applications. This infrared/ultrasonic laboratory prototype studies how to tell real disturbances from sensor faults.",
+    "fr": "SmartSense explore le diagnostic des capteurs d’équipements automatisés, avec des applications envisagées dans l’Industrie 4.0. Ce prototype infrarouge/ultrason étudie comment distinguer une perturbation réelle d’un défaut de capteur."
   },
   "problem": {
-    "en": "In industrial and railway automation, an unexpected sensor signal may indicate an actual obstruction, interference or degradation of the sensing chain. Confusing these causes can produce false alarms or unreliable diagnostics.",
-    "fr": "Dans les automatismes industriels et ferroviaires, un signal anormal peut provenir d’une obstruction réelle, d’interférences ou d’une dégradation de la chaîne de mesure. Confondre ces causes peut entraîner des fausses alertes ou un diagnostic peu fiable."
+    "en": "In industrial automation, an unexpected sensor signal may indicate an actual obstruction, interference or degradation of the sensing chain. Confusing these causes can produce false alarms or unreliable diagnostics.",
+    "fr": "Dans les automatismes industriels, un signal anormal peut provenir d’une obstruction réelle, d’interférences ou d’une dégradation de la chaîne de mesure. Confondre ces causes peut entraîner des fausses alertes ou un diagnostic peu fiable."
   },
   "solution": {
-    "en": "Develop a laboratory test bench combining modulated infrared and 40 kHz ultrasound, analog signal conditioning and STM32G431 processing. Evaluate which disturbances and sensor failures can genuinely be distinguished using controlled reference measurements before considering an industrial or railway application.",
-    "fr": "Développer sur banc une chaîne infrarouge modulée et ultrasonore à 40 kHz, avec conditionnement analogique et traitement STM32G431. Vérifier, avec des mesures de référence contrôlées, les perturbations et défauts réellement identifiables avant d’envisager une application industrielle ou ferroviaire."
+    "en": "Develop a laboratory test bench combining modulated infrared and 40 kHz ultrasound, analog signal conditioning and STM32G431 processing. Evaluate which disturbances and sensor failures can genuinely be distinguished using controlled reference measurements before considering deployment in industrial equipment.",
+    "fr": "Développer sur banc une chaîne infrarouge modulée et ultrasonore à 40 kHz, avec conditionnement analogique et traitement STM32G431. Vérifier, avec des mesures de référence contrôlées, les perturbations et défauts réellement identifiables avant d’envisager un déploiement sur des équipements industriels."
   },
   "steps": {
     "en": [
@@ -325,8 +325,8 @@ export const projects = [
     ]
   },
   "discussion": {
-    "en": "Design files and software evidence exist: the design review reports no ERC/DRC violations, 22 C host tests passed, and the ARM target compilation was checked. The M2 mechanical review reported no unexpected CAD interference; physical fit remains untested. Fabrication, firmware integration on target and physical characterization are still outstanding. This is not a certified railway or safety device.",
-    "fr": "Les fichiers CAO et preuves logicielles sont disponibles : la revue rapporte zéro violation ERC/DRC, 22 tests C réussis sur hôte et une vérification de compilation ARM. La revue mécanique M2 ne rapporte aucune interférence CAO imprévue ; les ajustements physiques restent à tester. La fabrication, l’intégration du firmware sur cible et la caractérisation physique restent à réaliser. Ce n’est pas un dispositif ferroviaire ou de sécurité qualifié."
+    "en": "Design files and software evidence exist: the design review reports no ERC/DRC violations, 22 C host tests passed, and the ARM target compilation was checked. The M2 mechanical review reported no unexpected CAD interference; physical fit remains untested. Fabrication, firmware integration on target and physical characterization are still outstanding. This laboratory prototype is not qualified for industrial deployment or safety-critical applications.",
+    "fr": "Les fichiers CAO et preuves logicielles sont disponibles : la revue rapporte zéro violation ERC/DRC, 22 tests C réussis sur hôte et une vérification de compilation ARM. La revue mécanique M2 ne rapporte aucune interférence CAO imprévue ; les ajustements physiques restent à tester. La fabrication, l’intégration du firmware sur cible et la caractérisation physique restent à réaliser. Ce prototype de laboratoire n’est pas qualifié pour un déploiement industriel ni pour des applications critiques de sécurité."
   },
   "hierarchyGroups": [
     {
