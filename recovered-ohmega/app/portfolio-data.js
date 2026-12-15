@@ -802,7 +802,7 @@ export const projectTags = {
 export const copy = {
   en: {
     lang: "FR",
-    title: "Birane DIAW",
+    title: "Birane Idriss DIAW",
     subtitle:
       "State Engineering Student — Electrical Engineering & Intelligent Systems.",
     intro:
@@ -936,7 +936,7 @@ export const copy = {
   },
   fr: {
     lang: "EN",
-    title: "Birane DIAW",
+    title: "Birane Idriss DIAW",
     subtitle:
       "Élève ingénieur d\'État — Génie électrique & systèmes intelligents.",
     intro:

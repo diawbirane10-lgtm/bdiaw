@@ -5,7 +5,7 @@ import Splash from './Splash';
 
 const siteUrl = 'https://b-diaw.com';
 const orcidUrl = 'https://orcid.org/0009-0003-4015-7854';
-const publicName = 'Birane DIAW';
+const publicName = 'Birane Idriss DIAW';
 // Production refresh: dynamic portfolio architecture.
 
 export const metadata = {
@@ -16,9 +16,9 @@ export const metadata = {
   },
   description:
     `Engineering portfolio of ${publicName}, Electrical Engineering and Intelligent Systems student at EMSI: electrical power systems, advanced control, power electronics, electrification, industrial automation and applied AI.`,
-  authors: [{ name: 'Birane DIAW', url: siteUrl }],
-  creator: 'Birane DIAW',
-  publisher: 'Birane DIAW',
+  authors: [{ name: 'Birane Idriss DIAW', url: siteUrl }],
+  creator: 'Birane Idriss DIAW',
+  publisher: 'Birane Idriss DIAW',
   alternates: {
     canonical: '/',
   },
@@ -26,13 +26,13 @@ export const metadata = {
     type: 'website',
     url: siteUrl,
     siteName: publicName,
-    title: 'Birane DIAW — Engineering Portfolio',
+    title: 'Birane Idriss DIAW — Engineering Portfolio',
     description: 'Electrical Power and Control Systems Engineering',
-    images: [{ url: '/bd-share-v3.png', width: 1200, height: 630, alt: 'Birane DIAW — Electrical Power and Control Systems Engineering' }],
+    images: [{ url: '/bd-share-v3.png', width: 1200, height: 630, alt: 'Birane Idriss DIAW — Electrical Power and Control Systems Engineering' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Birane DIAW — Engineering Portfolio',
+    title: 'Birane Idriss DIAW — Engineering Portfolio',
     description: 'Electrical Power and Control Systems Engineering',
     images: ['/bd-share-v3.png'],
   },
@@ -60,12 +60,12 @@ const profileJsonLd = [
     '@type': 'WebSite',
     '@id': siteUrl + '/#website',
     url: siteUrl,
-    name: 'Birane DIAW — BD',
+    name: 'Birane Idriss DIAW — BD',
     inLanguage: 'en',
     publisher: {
       '@type': 'Person',
       '@id': siteUrl + '/#birane-diaw',
-      name: 'Birane DIAW',
+      name: 'Birane Idriss DIAW',
     },
   },
   {
@@ -78,7 +78,7 @@ const profileJsonLd = [
     author: {
       '@type': 'Person',
       '@id': siteUrl + '/#birane-diaw',
-      name: 'Birane DIAW',
+      name: 'Birane Idriss DIAW',
       sameAs: [orcidUrl],
     },
     isPartOf: {
@@ -102,12 +102,12 @@ const profileJsonLd = [
     '@type': 'ProfilePage',
     '@id': siteUrl + '/#profile',
     url: siteUrl,
-    name: 'Birane DIAW — Electrical Engineering Portfolio',
+    name: 'Birane Idriss DIAW — Electrical Engineering Portfolio',
     isPartOf: { '@id': siteUrl + '/#website' },
     mainEntity: {
       '@type': 'Person',
       '@id': siteUrl + '/#birane-diaw',
-      name: 'Birane DIAW',
+      name: 'Birane Idriss DIAW',
       url: siteUrl,
       identifier: {
         '@type': 'PropertyValue',

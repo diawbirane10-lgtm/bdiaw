@@ -56,7 +56,7 @@ export async function generateMetadata({ params }) {
       url: siteUrl + path,
       title: project.title,
       description: project.description,
-      images: [{ url: '/bd-share-v3.png', width: 1200, height: 630, alt: 'BD — Birane DIAW' }],
+      images: [{ url: '/bd-share-v3.png', width: 1200, height: 630, alt: 'BD — Birane Idriss DIAW' }],
     },
     twitter: {
       card: 'summary_large_image',
@@ -106,7 +106,7 @@ export default async function ProjectSeoLayout({ children, params }) {
           author: {
             '@type': 'Person',
             '@id': siteUrl + '/#birane-diaw',
-            name: 'Birane DIAW',
+            name: 'Birane Idriss DIAW',
           },
           keywords: project.keywords.join(', '),
         },
@@ -117,7 +117,7 @@ export default async function ProjectSeoLayout({ children, params }) {
             {
               '@type': 'ListItem',
               position: 1,
-              name: 'Birane DIAW — BD',
+              name: 'Birane Idriss DIAW — BD',
               item: siteUrl + '/',
             },
             {
