@@ -56,13 +56,13 @@ export async function generateMetadata({ params }) {
       url: siteUrl + path,
       title: project.title,
       description: project.description,
-      images: [{ url: '/bd-share-v2.png', width: 1200, height: 630, alt: 'BD — Birane DIAW' }],
+      images: [{ url: '/bd-share-v3.png', width: 1200, height: 630, alt: 'BD — Birane DIAW' }],
     },
     twitter: {
       card: 'summary_large_image',
       title: project.title,
       description: project.description,
-      images: ['/bd-share-v2.png'],
+      images: ['/bd-share-v3.png'],
     },
   };
 }

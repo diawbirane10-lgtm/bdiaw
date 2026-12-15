@@ -23,20 +23,18 @@ export const metadata = {
     canonical: '/',
   },
   openGraph: {
-    type: 'profile',
+    type: 'website',
     url: siteUrl,
-    siteName: `${publicName} — BD`,
-    title: `${publicName} — Electrical Power and Control Systems Engineering`,
-    description:
-      'Engineering portfolio and research in electrical power systems, advanced control, power electronics, electrification and industrial automation.',
-    images: [{ url: '/bd-share-v2.png', width: 1200, height: 630, alt: `BD — ${publicName}: Electrical Power and Control Systems Engineering` }],
+    siteName: publicName,
+    title: 'Birane DIAW — Engineering Portfolio',
+    description: 'Electrical Power and Control Systems Engineering · Projects, research and experience.',
+    images: [{ url: '/bd-share-v3.png', width: 1200, height: 630, alt: 'Birane DIAW — Electrical Power and Control Systems Engineering' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${publicName} — Electrical Power and Control Systems Engineering`,
-    description:
-      'Engineering portfolio and research in electrical power systems, advanced control, power electronics, electrification and industrial automation.',
-    images: ['/bd-share-v2.png'],
+    title: 'Birane DIAW — Engineering Portfolio',
+    description: 'Electrical Power and Control Systems Engineering · Projects, research and experience.',
+    images: ['/bd-share-v3.png'],
   },
   icons: {
     icon: [{url:'/bd-icon-v2.png',type:'image/png',sizes:'48x48'},{url:'/bd-mark-v2.svg',type:'image/svg+xml'}],
