@@ -451,3 +451,8 @@ html[data-bd-intro="1"] .bd3-intro path:nth-child(2){animation-delay:.66s;animat
 .pv-root.bd3-site :is(.pv-link,.bd3-textlink):hover{text-decoration:underline}
 @media(max-width:850px){.pv-root.bd3-site .bd3-wrap,.pv-root.bd3-site .detail-main.bd3-wrap{width:calc(100% - 36px)!important}.pv-root.bd3-site .pv-tools{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:580px){.pv-root.bd3-site .detail-main{padding:22px 0 36px!important}.pv-root.bd3-site .detail-main .projectHero h1{font-size:clamp(30px,8.5vw,42px)!important}.pv-root.bd3-site .detail-main .detailGrid{grid-template-columns:1fr!important;gap:14px!important}.pv-root.bd3-site .pv-section-head{grid-template-columns:1fr!important}.pv-root.bd3-site .pv-section-head h2{font-size:36px!important}.pv-root.bd3-site .pv-tools{grid-template-columns:repeat(2,minmax(0,1fr))!important}.pv-root.bd3-site .pv-tool{padding:10px!important;font-size:12px!important}.pv-root.bd3-site .pv-tool-image{width:30px!important;height:30px!important;flex-basis:30px!important}}
+
+/* Sticky navigation: same-page anchors remain visible below the header. */
+.bd3-site #about,.bd3-site #projects{scroll-margin-top:88px}
+@media(max-width:850px){.bd3-site #about,.bd3-site #projects{scroll-margin-top:76px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}

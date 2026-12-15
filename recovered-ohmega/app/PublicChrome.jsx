@@ -6,7 +6,7 @@ import {UIIcon} from "./UIIcon";
 import {readLanguage,saveLanguage} from "./browser-preferences.mjs";
 export function PublicHeader({lang,setLang,navOpen,setNavOpen,home=false}){
  const fr=lang==="fr",pathname=usePathname(),[more,setMore]=useState(false);
- const nav=[["/about",fr?"À propos":"About"],["/projects",fr?"Projets":"Projects"],["/research",fr?"Recherche":"Research"],["/experience",fr?"Expérience":"Experience"]];
+ const nav=[["/#about",fr?"À propos":"About"],["/#projects",fr?"Projets":"Projects"],["/research",fr?"Recherche":"Research"],["/experience",fr?"Expérience":"Experience"]];
  const extras=[["/certifications","Certifications"],["/software",fr?"Logiciels":"Software"],["/engagement","Engagement"]];
  const close=()=>{setNavOpen(false);setMore(false)};
  useEffect(()=>{close()},[pathname]);
