@@ -457,7 +457,12 @@ html[data-bd-intro="1"] .bd3-intro path:nth-child(2){animation-delay:.66s;animat
 @media(max-width:850px){.bd3-site #about,.bd3-site #projects{scroll-margin-top:76px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
 
-.bd3-feature-labels{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}.bd3-development-status{display:inline-flex;align-items:center;gap:6px;font:500 11px/1.5 Inter,Arial,sans-serif;color:#4d4d4d;background:#f5f5f5;border:1px solid #ebebeb;border-radius:4px;padding:3px 7px;white-space:nowrap}.bd3-development-status i{width:7px;height:7px;border-radius:50%;background:#dc2626;flex:none;box-shadow:0 0 0 0 rgba(220,38,38,.35);animation:bd3-development-pulse 1.8s ease-out infinite}
-@keyframes bd3-development-pulse{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,0)}25%{box-shadow:0 0 0 2px rgba(220,38,38,.32)}75%{box-shadow:0 0 0 6px rgba(220,38,38,0)}}
+.bd3-feature-labels{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}.bd3-development-status{display:inline-flex;align-items:center;gap:6px;font:500 11px/1.5 Inter,Arial,sans-serif;color:#4d4d4d;background:#f5f5f5;border:1px solid #ebebeb;border-radius:4px;padding:3px 7px;white-space:nowrap}.bd3-development-status i{width:7px;height:7px;border-radius:50%;background:#d97706;flex:none;box-shadow:0 0 0 0 rgba(217,119,6,.35);animation:bd3-development-pulse 1.8s ease-out infinite}
+@keyframes bd3-development-pulse{0%,100%{box-shadow:0 0 0 0 rgba(217,119,6,0)}25%{box-shadow:0 0 0 2px rgba(217,119,6,.32)}75%{box-shadow:0 0 0 6px rgba(217,119,6,0)}}
 @media(prefers-reduced-motion:reduce){.bd3-development-status i{animation:none;box-shadow:none}}
 
+
+/* Semantic status colours only; core identity stays white, ink and blue. */
+.bd3-available{display:inline-flex;align-items:center;gap:7px;color:#4d4d4d;white-space:nowrap}.bd3-available i{width:7px;height:7px;border-radius:50%;background:#16a34a;flex:none;animation:bd3-available-pulse 1.8s ease-out infinite}.bd3-eyebrow-separator{color:#a3a3a3}.bd3-hero .bd3-eyebrow{flex-wrap:wrap;justify-content:center}
+@keyframes bd3-available-pulse{0%,100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}25%{box-shadow:0 0 0 2px rgba(22,163,74,.32)}75%{box-shadow:0 0 0 6px rgba(22,163,74,0)}}
+@media(prefers-reduced-motion:reduce){.bd3-available i{animation:none;box-shadow:none}}

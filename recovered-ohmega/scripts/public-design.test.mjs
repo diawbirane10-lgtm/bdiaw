@@ -13,3 +13,5 @@ test('certifications use a single date-sorted list',async()=>{const {certificate
 test('About and Projects navigation anchors the landing page while the catalogue remains separate',()=>{const page=file('app/[[...slug]]/page.jsx');assert.match(chrome,/\["\/#about",/);assert.match(chrome,/\["\/#projects",/);assert.match(page,/id="about"/);assert.match(page,/id="projects"/);assert.match(page,/href="\/projects"/);assert.match(css,/#about,\.bd3-site #projects\{scroll-margin-top:/);});
 
 test('AeroVolt featured and detail views clearly indicate development status',()=>{const p=file('app/[[...slug]]/page.jsx');assert.match(p,/className="bd3-development-status"/);assert.match(p,/En développement":"In development"/);assert.match(p,/<BD3Aero lang=\{lang\} full\/>/);});
+
+test('availability and development have distinct semantic status indicators',()=>{const p=file('app/[[...slug]]/page.jsx');assert.match(p,/className="bd3-available"/);assert.match(css,/\.bd3-available i\{[^}]*background:#16a34a/);assert.match(css,/\.bd3-development-status i\{[^}]*background:#d97706/);});
