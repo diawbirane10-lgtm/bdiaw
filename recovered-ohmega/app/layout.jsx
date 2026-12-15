@@ -27,13 +27,13 @@ export const metadata = {
     url: siteUrl,
     siteName: publicName,
     title: 'Birane DIAW — Engineering Portfolio',
-    description: 'Electrical Power and Control Systems Engineering · Projects, research and experience.',
+    description: 'Electrical Power and Control Systems Engineering',
     images: [{ url: '/bd-share-v3.png', width: 1200, height: 630, alt: 'Birane DIAW — Electrical Power and Control Systems Engineering' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Birane DIAW — Engineering Portfolio',
-    description: 'Electrical Power and Control Systems Engineering · Projects, research and experience.',
+    description: 'Electrical Power and Control Systems Engineering',
     images: ['/bd-share-v3.png'],
   },
   icons: {
