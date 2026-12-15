@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { projects as projectCatalog, projectTags } from '../portfolio-data';
 
+const landingPages = ["about","projects","research","experience","certifications","software","engagement","contact"];
 const siteUrl = 'https://b-diaw.com';
 
 // Routes and SEO metadata use the same catalogue as the visible project list.
@@ -25,6 +26,8 @@ export const dynamicParams = false;
 export function generateStaticParams() {
   return [
     { slug: [] },
+    ...landingPages.map(slug=>({slug:[slug]})),
+    {slug:["projects","aerovolt"]},
     ...Object.keys(projects).map(slug => ({ slug: ['projects', slug] })),
   ];
 }
@@ -37,7 +40,8 @@ export async function generateMetadata({ params }) {
 
   if (!project) {
     return {
-      alternates: { canonical: '/' },
+      title: slugParts.join("/") === "projects/aerovolt" ? "AeroVolt" : (slug ? slug.charAt(0).toUpperCase()+slug.slice(1) : undefined),
+      alternates: { canonical: slugParts.length ? "/"+slugParts.join("/") : "/" },
     };
   }
 
@@ -77,7 +81,9 @@ export default async function ProjectSeoLayout({ children, params }) {
     slugParts[0] === 'projects' &&
     Boolean(projects[slugParts[1]]);
 
-  if (!isHome && !isProjectPath) {
+  const isLanding=slugParts.length===1&&landingPages.includes(slugParts[0]);
+  const isAero=slugParts.join("/")==="projects/aerovolt";
+  if (!isHome && !isProjectPath && !isLanding && !isAero) {
     notFound();
   }
 

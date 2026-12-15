@@ -146,7 +146,7 @@ const profileJsonLd = [
 export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head><link rel="license" href="/credits"/><script dangerouslySetInnerHTML={{__html:`try{if(location.pathname==="/"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){window.__bdIntroStart=performance.now();document.documentElement.dataset.bdIntro="1";setTimeout(()=>{delete document.documentElement.dataset.bdIntro},1900)}}catch(e){}`}}/></head>
+      <head><link rel="license" href="/credits"/><script dangerouslySetInnerHTML={{__html:`try{if(location.pathname==="/"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.dataset.bdIntro="1";setTimeout(()=>{delete document.documentElement.dataset.bdIntro},1950)}}catch(e){}`}}/></head>
       <body>
         <Splash />
         <MotionEngine />
