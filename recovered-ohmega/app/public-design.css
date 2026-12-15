@@ -456,3 +456,5 @@ html[data-bd-intro="1"] .bd3-intro path:nth-child(2){animation-delay:.66s;animat
 .bd3-site #about,.bd3-site #projects{scroll-margin-top:88px}
 @media(max-width:850px){.bd3-site #about,.bd3-site #projects{scroll-margin-top:76px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+
+.bd3-feature-labels{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}.bd3-development-status{display:inline-flex;align-items:center;gap:6px;font:500 11px/1.5 Inter,Arial,sans-serif;color:#4d4d4d;background:#f5f5f5;border:1px solid #ebebeb;border-radius:4px;padding:3px 7px;white-space:nowrap}.bd3-development-status i{width:6px;height:6px;border-radius:50%;background:#0016d7;flex:none}
