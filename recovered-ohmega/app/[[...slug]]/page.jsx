@@ -1,4 +1,5 @@
 "use client";
+import {newestFirst} from "../certifications-data.mjs";
 import {UIIcon,SectionSignal} from "../UIIcon";
 import {useEffect,useMemo,useRef,useState} from "react";
 import {motion, useReducedMotion} from "framer-motion";
@@ -276,13 +277,7 @@ function Home({t,lang,setLang,navOpen,setNavOpen,route=""}){
 {route==="experience"&&<PremiumSection id="experience" no="04" title={fr?"Expérience":"Experience"} kicker={fr?"Expérience professionnelle":"Engineering experience"} subtitle={t.experience.heading}>
  {sharedCopy[lang].experience.items.map(([role,company,date,description,tags,logoKey,standards,id])=><article className="pv-timeline" key={id} id={id}><div className="pv-mono pv-muted">{date}</div><div><h3>{role}</h3>{description.split("\n\n").map(p=><p key={p}>{p}</p>)}<div className="pv-tags">{tags.split(" · ").slice(0,5).map(tag=><span key={tag}>{tag}</span>)}</div>{logoKey==="menara"&&<a className="pv-link" href="/experience/quadra-asrs">{fr?"Visualiser le système AS/RS":"Visualize the AS/RS system"} <UIIcon name="external"/></a>}</div><div className="pv-location"><img src={experienceLogos[logoKey]} alt={company.split(" · ")[0]+" logo"}/><b>{company}</b></div></article>)}</PremiumSection>}
 {route==="certifications"&&<PremiumSection id="certifications" no="05" title={fr?"Certifications & formations":"Certifications & Training"} kicker={fr?"Formation continue":"Continuous learning"} subtitle={fr?"Attestations et formations validées.":"Verified certificates and completed programmes."}>      <div className="pv-cert-grid">
-        {[
-          {title:"AI Foundations: How Artificial Intelligence Works",issuer:"IBM · Coursera",date:"19 Nov 2026",frDate:"19 nov. 2026",kind:"course",verify:"https://coursera.org/verify/EVF66W43MKQA",pdf:"/certificates/IBM_AI_Foundations_2026.pdf"},
-          {title:"Explore Electrical Engineering Job Simulation",issuer:"GE Aerospace · Forage",date:"10 Jun 2026",frDate:"10 juin 2026",kind:"simulation",pdf:"/certificates/GE_Aerospace_Forage_2026.pdf"},
-          {title:"Engineering for New Energy Job Simulation",issuer:"APA Group · Forage",date:"11 Jun 2026",frDate:"11 juin 2026",kind:"simulation",pdf:"/certificates/APA_Group_Forage_2026.pdf"},
-          {title:"EF SET English Certificate · C2 Proficient (71/100)",issuer:"EF SET",date:"29 Mar 2026",frDate:"29 mars 2026",kind:"language",verify:"https://cert.efset.org/gkZ4r8",pdf:"/certificates/EF_SET_C2_2026.pdf"},
-          {title:"Python Programming",issuer:"GoMyCode",date:"Feb 2024",frDate:"févr. 2024",kind:"course",pdf:"/certificates/GoMyCode_Python_2024.pdf"},
-        ].map((cert)=>(
+        {newestFirst().map((cert)=>(
           <article key={cert.title} className="motionItem" style={{border:"1px solid #c8cdd2",padding:"22px",background:"#fff",display:"flex",flexDirection:"column",gap:12,minHeight:205}}>
             <span style={{fontSize:11,fontWeight:800,textTransform:"uppercase",letterSpacing:1,color:"#b64b10"}}>{cert.kind==="simulation"?(lang==="fr"?"Simulation professionnelle · Terminée":"Job simulation · Completed"):cert.kind==="language"?(lang==="fr"?"Certification linguistique":"Language certificate"):(lang==="fr"?"Formation terminée":"Completed course")}</span>
             <h3 style={{fontSize:"clamp(18px, 2vw, 23px)",lineHeight:1.2,margin:0,color:"#171b21"}}>{cert.title}</h3>
@@ -295,15 +290,7 @@ function Home({t,lang,setLang,navOpen,setNavOpen,route=""}){
             </div>
           </article>
         ))}
-        <article className="motionItem" style={{border:"1px solid #c8cdd2",padding:"22px",background:"#fff",display:"flex",flexDirection:"column",gap:12,minHeight:205}}>
-          <span style={{fontSize:11,fontWeight:800,textTransform:"uppercase",letterSpacing:1,color:"#b64b10"}}>{lang==="fr"?"Formation terminée":"Completed course"}</span>
-          <h3 style={{fontSize:"clamp(18px, 2vw, 23px)",lineHeight:1.2,margin:0,color:"#171b21"}}>Sensors and Sensor Circuit Design</h3>
-          <p style={{fontSize:13,color:"#505c68",margin:0}}>University of Colorado Boulder · Coursera · {lang==="fr"?"19 nov. 2026":"19 Nov 2026"}</p>
-          <div style={{display:"flex",gap:12,flexWrap:"wrap",marginTop:"auto",fontSize:13,fontWeight:700}}>
-            <a href="/certificates/Colorado_Boulder_Sensors_Circuit_Design_2026.pdf" download style={{color:"#9b3f09",textDecoration:"underline"}}>{lang==="fr"?"Télécharger le PDF":"Download PDF"}</a>
-            <a href="https://coursera.org/verify/C1MTKZR9DOY3" target="_blank" rel="noopener noreferrer" style={{color:"#273b52",textDecoration:"underline"}}>{lang==="fr"?"Vérifier l’attestation":"Verify credential"}</a>
-          </div>
-        </article>
+
       </div>
 </PremiumSection>}
 {route==="software"&&<PremiumSection id="software" no="06" title={fr?"Logiciels d’ingénierie":"Engineering Software"} kicker={fr?"Environnements techniques":"Engineering tools"} subtitle={fr?"Environnements de conception, simulation et travail.":"Modelling, simulation, design and productivity environments."}>{softwareGroups.map(group=><div key={group.key}><h3 className="pv-subhead">{group.title[lang]}</h3><div className="pv-tools">{group.items.map(item=><div className="pv-tool" key={item.name}><span className="pv-tool-image"><img src={item.logo} alt="" loading="lazy" onError={e=>{e.currentTarget.style.visibility="hidden"}}/></span><span>{item.name}{item.primary&&<small>{fr?"Environnement principal":"Main environment"}</small>}</span></div>)}</div></div>)}</PremiumSection>}
