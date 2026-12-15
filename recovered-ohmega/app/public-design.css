@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
 /* PUBLIC DESIGN SYSTEM — sole public stylesheet. */
 :root{color-scheme:light;--public-font:Arial,Helvetica,sans-serif;--public-mono:ui-monospace,SFMono-Regular,Consolas,monospace;--font-geist-sans:var(--public-font);--font-geist-mono:var(--public-mono);--bg:#fff;--panel:#f7f7f7;--ink:#111;--mut:#505050;--soft:#666;--line:#dedede;--btn:#111;--bt:#fff;--navy:#111;--navy-ink:#fff;--max:1540px;--public-gutter:clamp(20px,5.7vw,96px)}
 *{box-sizing:border-box}html{background:#fff;scroll-behavior:smooth}body{margin:0;background:#fff;color:#111;font:16px/1.65 var(--public-font)}button,input,select,textarea{font:inherit}a{color:inherit;text-underline-offset:3px}img{max-width:100%}button{cursor:pointer}button:disabled{cursor:default}button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid #111;outline-offset:4px}.bd-ui-icon{display:inline-block;vertical-align:middle;flex:none;width:16px;height:16px}.scrollProgress{display:none}
@@ -5,7 +6,7 @@
 /* bd-motion.css — retained current public component rules */
 /* BD opening sequence: independent CSS failsafe even if hydration is slow. */
 .bd-splash{display:none;position:fixed;inset:0;z-index:2147483646;align-items:center;justify-content:center;background:#fff;pointer-events:none}
-html[data-bd-intro="1"] .bd-splash{display:flex;animation:bd-splash-exit 2.1s linear both}
+html[data-bd-intro="1"] .bd-splash{display:flex;animation:bd-splash-exit 1.85s linear both}
 .bd-splash svg{width:clamp(108px,16vw,152px);height:auto}
 @keyframes bd-splash-exit{0%,85%{opacity:1;visibility:visible}99%{opacity:0;visibility:visible}100%{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){html[data-bd-intro="1"] .bd-splash{display:none!important}}
@@ -248,3 +249,51 @@ html[data-bd-intro="1"] .bd-splash path{stroke-dasharray:1;stroke-dashoffset:1;a
   .pv-root .pv-footer .pv-wrap{flex-wrap:wrap!important;gap:10px!important}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pv-root *{animation:none!important;transition:none!important}}
+
+/* Monid-inspired visual system — preserve public routes, data and engineering demos. */
+.pv-root.pv-monid{--pv-ink:#1e1e1e!important;--pv-muted:#6b6b6b!important;--pv-line:#ebebeb!important;--pv-wash:#fafafa!important;--pv-green:#0016d7!important;--public-font:Inter,Arial,Helvetica,sans-serif;--public-mono:"JetBrains Mono",monospace;color:#1e1e1e!important}
+.pv-root.pv-monid .pv-wrap{max-width:1180px!important;width:calc(100% - 48px)!important}
+.pv-root .bd-wordmark{font:600 19px/1.15 Outfit,Inter,Arial,sans-serif;color:#1e1e1e;letter-spacing:-.035em;white-space:nowrap}
+.pv-root.pv-monid .pv-header .pv-wrap{max-width:1240px!important;min-height:64px;height:64px}
+.pv-root.pv-monid .pv-hero{display:block!important;min-height:0!important;padding:76px 0 54px!important;text-align:center}
+.pv-root.pv-monid .pv-eyebrow{display:inline-flex!important;border:1px solid #ebebeb;border-radius:4px;padding:5px 10px;justify-content:center;margin:0 auto 12px!important;font-size:11px}
+.pv-root.pv-monid .pv-dot{background:#0016d7!important;box-shadow:none!important;animation:none!important}
+.pv-root.pv-monid :is(h1,h2,h3){font-family:Outfit,Inter,Arial,sans-serif!important;letter-spacing:-.035em!important;text-transform:none}
+.pv-root.pv-monid .pv-hero h1{max-width:none!important;margin:16px auto 8px!important;font-size:clamp(52px,8vw,98px)!important;line-height:1.07!important;font-weight:600!important}
+.pv-root.pv-monid .pv-role{font-family:Outfit,Inter,Arial,sans-serif!important;font-size:clamp(25px,3.3vw,43px)!important;font-weight:500!important;max-width:850px;margin:0 auto 18px!important;color:#0016d7!important;line-height:1.18!important}
+.pv-root.pv-monid .pv-desc{max-width:650px;margin:0 auto!important;font-size:17px!important;line-height:1.65!important}
+.pv-root.pv-monid .pv-actions{justify-content:center;margin-top:25px!important}
+.pv-root.pv-monid .pv-section{padding:68px 0!important;border-top:1px solid #ebebeb!important}
+.pv-root.pv-monid .pv-section-head{margin-bottom:24px!important}
+.pv-root.pv-monid .pv-section-head h2{font-size:clamp(32px,4vw,48px)!important;font-weight:500!important;line-height:1.12!important}
+.pv-root.pv-monid .pv-about-grid{grid-template-columns:1fr 1fr!important;gap:42px!important}
+.pv-root.pv-monid .bd-profile-heading{font-size:25px!important;line-height:1.2!important;margin-bottom:14px!important;color:#0016d7!important}
+.pv-root.pv-monid .pv-about-copy p{font-size:16px!important;line-height:1.75!important}
+.pv-root.pv-monid .pv-education{background:#fafafa!important;border:1px solid #ebebeb!important;border-radius:6px!important;padding:22px!important}
+.pv-root.pv-monid .pv-education .school-current{margin:0 0 18px!important}
+.pv-root.pv-monid .school-current img{width:64px!important;height:64px!important;object-fit:contain}
+.pv-root.pv-monid .school-current h3{font-size:18px!important;line-height:1.2!important}
+.pv-root.pv-monid .pv-stat strong{color:#0016d7!important}
+.pv-root.pv-monid .pv-primary,.pv-root.pv-monid .pv-progress,.pv-root.pv-monid .pv-contact .pv-btn{background:#0016d7!important;border-color:#0016d7!important;color:white!important}
+.pv-root.pv-monid .pv-primary:hover,.pv-root.pv-monid .pv-contact .pv-btn:hover{background:#0012b0!important;color:white!important}
+.pv-root.pv-monid .pv-link{color:#0016d7!important}
+.pv-root.pv-monid .pv-btn{border-radius:5px!important}
+.pv-root.pv-monid .bd-project-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:8px;margin:0 0 14px}
+.pv-root.pv-monid .bd-project-tabs button{display:flex;align-items:center;gap:10px;justify-content:flex-start;min-height:46px;padding:10px 12px;border:1px solid #ebebeb;border-radius:5px;background:white;color:#1e1e1e;font-size:13px;font-weight:500;text-align:left}
+.pv-root.pv-monid .bd-project-tabs button span{font:11px var(--public-mono);color:#6b6b6b}
+.pv-root.pv-monid .bd-project-tabs button[aria-pressed=true],.pv-root.pv-monid .bd-project-tabs button[aria-expanded=true]{border-color:#0016d7;color:#0016d7;background:#fafaff}
+.pv-root.pv-monid .bd-project-tabs button:last-child{color:#0016d7}
+.pv-root.pv-monid .pv-featured,.pv-root.pv-monid .pv-project{border-radius:7px!important;border:1px solid #ebebeb!important}
+.pv-root.pv-monid .pv-projects.bd-selected-project{display:block!important}
+.pv-root.pv-monid .bd-selected-project:empty{display:none!important}
+.pv-root.pv-monid .bd-selected-project .pv-project{display:grid!important;grid-template-columns:1.2fr 1fr!important;align-items:center}
+.pv-root.pv-monid .bd-selected-project .pv-project-copy{grid-column:2;grid-row:1/3}
+.pv-root.pv-monid .pv-tool{min-height:82px!important;border-radius:4px!important;border-color:#ebebeb!important}
+.pv-root.pv-monid .pv-tool-image{width:35px!important;height:35px!important;flex:0 0 35px!important}
+.pv-root.pv-monid .pv-tools{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.pv-root.pv-monid .pv-contact{background:#0016d7!important;color:white!important;padding:36px 0!important}
+.pv-root.pv-monid .pv-contact :is(h2,p,.pv-mono,a:not(.pv-btn)){color:white!important}
+.pv-root.pv-monid .pv-contact .pv-btn{background:white!important;color:#0016d7!important;border-color:white!important}
+.pv-root.pv-monid :is(a,button,select):focus-visible{outline-color:#0016d7!important}
+@media(max-width:900px){.pv-root.pv-monid .pv-tools{grid-template-columns:repeat(2,minmax(0,1fr))!important}.pv-root.pv-monid .bd-project-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.pv-root.pv-monid .pv-wrap{width:calc(100% - 36px)!important}.pv-root.pv-monid .pv-hero{padding:42px 0 36px!important}.pv-root.pv-monid .pv-section{padding:42px 0!important}.pv-root.pv-monid .pv-about-grid{grid-template-columns:1fr!important;gap:20px!important}.pv-root.pv-monid .pv-desc{font-size:15px!important}.pv-root.pv-monid .pv-tool{min-height:70px!important}.pv-root.pv-monid .bd-selected-project .pv-project{display:flex!important;flex-direction:column!important;align-items:stretch}.pv-root.pv-monid .pv-hero .pv-eyebrow{font-size:9px}.pv-root.pv-monid .bd-project-tabs button{font-size:12px;gap:5px}.pv-root.pv-monid .pv-education{padding:16px!important}}

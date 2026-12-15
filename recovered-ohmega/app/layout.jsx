@@ -11,7 +11,7 @@ const publicName = 'Birane DIAW';
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${publicName} — Electrical Power Systems & Control Systems Engineering`,
+    default: `${publicName} — Electrical Power and Control Systems Engineering`,
     template: `%s | ${publicName}`,
   },
   description:
@@ -26,14 +26,14 @@ export const metadata = {
     type: 'profile',
     url: siteUrl,
     siteName: `${publicName} — BD`,
-    title: `${publicName} — Electrical Power Systems & Control Systems Engineering`,
+    title: `${publicName} — Electrical Power and Control Systems Engineering`,
     description:
       'Engineering portfolio and research in electrical power systems, advanced control, power electronics, electrification and industrial automation.',
-    images: [{ url: '/bd-share-v2.png', width: 1200, height: 630, alt: `BD — ${publicName}: Electrical Power Systems & Control Systems Engineering` }],
+    images: [{ url: '/bd-share-v2.png', width: 1200, height: 630, alt: `BD — ${publicName}: Electrical Power and Control Systems Engineering` }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${publicName} — Electrical Power Systems & Control Systems Engineering`,
+    title: `${publicName} — Electrical Power and Control Systems Engineering`,
     description:
       'Engineering portfolio and research in electrical power systems, advanced control, power electronics, electrification and industrial automation.',
     images: ['/bd-share-v2.png'],
@@ -146,7 +146,7 @@ const profileJsonLd = [
 export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head><link rel="license" href="/credits"/><script dangerouslySetInnerHTML={{__html:`try{if(location.pathname==="/"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){window.__bdIntroStart=performance.now();document.documentElement.dataset.bdIntro="1";setTimeout(()=>{delete document.documentElement.dataset.bdIntro},2200)}}catch(e){}`}}/></head>
+      <head><link rel="license" href="/credits"/><script dangerouslySetInnerHTML={{__html:`try{if(location.pathname==="/"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){window.__bdIntroStart=performance.now();document.documentElement.dataset.bdIntro="1";setTimeout(()=>{delete document.documentElement.dataset.bdIntro},1900)}}catch(e){}`}}/></head>
       <body>
         <Splash />
         <MotionEngine />
