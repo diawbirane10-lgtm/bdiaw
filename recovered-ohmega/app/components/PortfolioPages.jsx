@@ -207,8 +207,8 @@ export function HomePage({ lang }) {
             <p>{t.research.summary}</p>
             <span className="research-status">
               {lang === "fr"
-                ? "Accepté pour publication · DOI à venir"
-                : "Accepted for publication · DOI forthcoming"}
+                ? "Publié · 16 décembre 2026 · Enregistré auprès de Crossref"
+                : "Published · December 16, 2026 · Crossref registered"}
             </span>
           </div>
         </div>
@@ -501,6 +501,7 @@ export function ResearchPage({ lang, publication }) {
         <div className="publication-meta">
           <span className="status-line">{p.status[lang]}</span>
           <p>{p.venue[lang]}</p>
+          {p.doi && <External href={p.doiUrl}>DOI: {p.doi}</External>}
           <External href={orcid}>ORCID 0009-0003-4015-7854</External>
         </div>
         <article>

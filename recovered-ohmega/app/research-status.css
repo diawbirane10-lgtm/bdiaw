@@ -51,19 +51,19 @@
 }
 
 .juriPublication .meta::after{
-  content:"Accepted for publication · DOI pending";
+  content:"Published · December 16, 2026 · Crossref registered";
 }
 
 .juriPublication .journal::after{
-  content:"Journal of Undergraduate Research International, KFUPM · JURI-00314-2026-02 · DOI pending";
+  content:"Journal of Undergraduate Research International, KFUPM · JURI-00314-2026-02 · DOI: 10.64589/juri/241477";
 }
 
 html[lang="fr"] .juriPublication .meta::after{
-  content:"Accepté pour publication · DOI en attente";
+  content:"Publié · 16 décembre 2026 · Enregistré auprès de Crossref";
 }
 
 html[lang="fr"] .juriPublication .journal::after{
-  content:"Journal of Undergraduate Research International, KFUPM · JURI-00314-2026-02 · DOI en attente";
+  content:"Journal of Undergraduate Research International, KFUPM · JURI-00314-2026-02 · DOI : 10.64589/juri/241477";
 }
 
 @media(max-width:760px){

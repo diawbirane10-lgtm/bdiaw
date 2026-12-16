@@ -17,8 +17,8 @@ export const researchPublications = {
     key: "juri",
     type: { en: "Journal article", fr: "Article de revue" },
     status: {
-      en: "Accepted for publication · DOI forthcoming",
-      fr: "Accepté pour publication · DOI à venir",
+      en: "Published · December 16, 2026 · Crossref registered",
+      fr: "Publié · 16 décembre 2026 · Enregistré auprès de Crossref",
     },
     title:
       "Grid-Forming Virtual Synchronous Machine Control with Battery Storage for Frequency Stability in Multiterminal High-Voltage Direct-Current Systems",
@@ -29,6 +29,8 @@ export const researchPublications = {
     abstract: researchAbstracts.juri,
     logo: "https://www.journalssystem.com/juri/_static/juri-head5.jpg",
     logoAlt: "Journal of Undergraduate Research International logo",
+    doi: "10.64589/juri/241477",
+    doiUrl: "https://doi.org/10.64589/juri/241477",
     publisherUrl: juri,
     publisherLabel: { en: "Journal website", fr: "Site de la revue" },
   },
@@ -810,10 +812,10 @@ export const copy = {
     nav: ["About", "Selected work", "Research", "Experience", "Contact"],
     research: {
       eyebrow: "Research",
-      heading: "Accepted manuscript",
+      heading: "Published article",
       summary:
         "This paper studies how grid-forming virtual synchronous machine control, supported by DC-coupled battery storage, can improve frequency stability in a renewable multi-terminal VSC-HVDC system. It connects converter behaviour, storage response and disturbance scenarios while keeping the control assumptions explicit.",
-      meta: "Journal of Undergraduate Research International, KFUPM · JURI-00314-2026-02 · DOI forthcoming",
+      meta: "Journal of Undergraduate Research International, KFUPM · JURI-00314-2026-02 · DOI: 10.64589/juri/241477",
       link: "Journal website",
     },
     projects: {
@@ -950,10 +952,10 @@ export const copy = {
     ],
     research: {
       eyebrow: "Recherche",
-      heading: "Manuscrit accepté",
+      heading: "Article publié",
       summary:
         "Cet article étudie comment une commande grid-forming de type machine synchrone virtuelle, appuyée par un stockage batterie couplé côté DC, peut améliorer la stabilité fréquentielle d’un système VSC-HVDC multi-terminal à forte part renouvelable. Il relie le comportement des convertisseurs, la réponse du stockage et les scénarios de perturbation, avec des hypothèses de commande explicites.",
-      meta: "Journal of Undergraduate Research International, KFUPM · JURI-00314-2026-02 · DOI à venir",
+      meta: "Journal of Undergraduate Research International, KFUPM · JURI-00314-2026-02 · DOI : 10.64589/juri/241477",
       link: "Site du journal",
     },
     projects: {

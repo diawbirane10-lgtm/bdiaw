@@ -85,8 +85,10 @@ const profileJsonLd = [
       '@type': 'Periodical',
       name: 'Journal of Undergraduate Research International',
     },
-    identifier: 'JURI-00314-2026-02',
-    creativeWorkStatus: 'Accepted for publication; DOI pending',
+    identifier: [{ '@type': 'PropertyValue', propertyID: 'DOI', value: '10.64589/juri/241477' }, { '@type': 'PropertyValue', propertyID: 'Manuscript ID', value: 'JURI-00314-2026-02' }],
+    datePublished: '2026-12-16',
+    sameAs: 'https://doi.org/10.64589/juri/241477',
+    creativeWorkStatus: 'Published',
     about: [
       'Grid-forming control',
       'Virtual synchronous machine',
