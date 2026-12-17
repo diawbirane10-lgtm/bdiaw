@@ -1,8 +1,7 @@
 "use client";
 import {newestFirst} from "../certifications-data.mjs";
-import {UIIcon,SectionSignal} from "../UIIcon";
+import {UIIcon} from "../UIIcon";
 import {useEffect,useMemo,useRef,useState} from "react";
-import {motion, useReducedMotion} from "framer-motion";
 import {usePathname} from "next/navigation";
 import { sceneForProject } from "../univers/catalog.mjs";
 import EventsSection from "../EventsSection";
@@ -10,7 +9,7 @@ import {ProjectMotion,ResearchMotion,MenaraMotion} from "../EngineeringDemos";
 import {copy as sharedCopy, projects as sharedProjects, projectTags as sharedProjectTags} from "../portfolio-data";
 import {readLanguage,saveLanguage} from "../browser-preferences.mjs";
 import {reportDownloadHref} from "../report-catalog.mjs";
-import {Aircraft,ControlHero,CountryFlag} from "../ImmersiveVisuals";
+import {CountryFlag} from "../ImmersiveVisuals";
 import ResearchScene from "../HVDCScene";
 import {PublicHeader,PublicFooter,PublicDetail} from "../PublicChrome";
 
@@ -132,100 +131,11 @@ function resourceLabel(label,lang){
   return labels[label]||label;
 }
 function ExtLink({href,children,className=""}){const external=!href.startsWith("/")&&!href.startsWith("mailto:");return <a className={className} href={reportDownloadHref(href)} target={external?"_blank":undefined} rel={external?"noreferrer":undefined}>{children}{external?<span aria-hidden="true"> <UIIcon name="external"/></span>:null}</a>}
-function Top({t,lang,setLang,navOpen,setNavOpen}){
-  const navTargets=["/#about","/#projects","/#research","/#experience","/#contact"];
-  const navItems=[...t.nav.slice(0,4).map((label,i)=>({label,href:navTargets[i]})),{label:"Certifications",href:"/#certifications"},{label:t.nav[4],href:navTargets[4]}];
-  return <div className="topbar">
-    <a className="brand" href="/" aria-label="Birane Idriss DIAW — BD"><span className="brandMark" aria-hidden="true"><svg viewBox="0 0 88 64" width="76%" height="76%" aria-hidden="true" focusable="false" style={{display:"block",flexShrink:0}}><g stroke="currentColor" strokeWidth="5" fill="none" strokeLinejoin="miter"><path d="M8 54 V10 H26 L38 21 L26 32 H8 M26 32 L40 43 L26 54 H8"/><path d="M49 10 H62 L79 27 V37 L62 54 H49 V10"/></g></svg></span></a>
-    <nav className="topNavDesktop" aria-label={lang==="fr"?"Navigation du portfolio":"Portfolio navigation"}>
-      {navItems.map(({label,href})=><a href={href} key={href}>{label}</a>)}
-    </nav>
-    <div className="topbarActions">
-      <div className="switches"><button type="button" onClick={()=>setLang(lang==="en"?"fr":"en")}>{t.lang}</button></div>
-      <button className="topbarMenuButton" type="button" aria-expanded={navOpen} aria-controls="mobile-portfolio-navigation" onClick={()=>setNavOpen(v=>!v)}>
-        <span className="hamburgerIcon" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span className="menuLabel">{lang==="fr"?"Menu":"Menu"}</span>
-      </button>
-    </div>
-    <nav id="mobile-portfolio-navigation" className={`topNavMobile${navOpen?" isOpen":""}`} aria-label={lang==="fr"?"Navigation mobile du portfolio":"Mobile portfolio navigation"}>
-      {navItems.map(({label,href})=><a href={href} key={href} onClick={()=>setNavOpen(false)}>{label}</a>)}
-    </nav>
-  </div>
-}
-function Section({id,title,subtitle,children,cut=false}){return <section id={id} className={`section${cut?" cut":""}`}><div className="sectionHead"><h2 className="sectionTitle">{title}</h2><p className="sectionSubtitle">{subtitle}</p></div><div className="sectionBody">{children}</div></section>}
-
-// 17 total previously reported = five featured projects + 12 archived studies.
-// New featured projects increase the total automatically, without manual edits.
-const archivedProjectCount=12;
-const engineeringProjectTotal=archivedProjectCount+projects.length;
-
-function AnimatedCount({value,suffix=""}){
-  const[display,setDisplay]=useState(0);
-  useEffect(()=>{
-    let frame=0;
-    const duration=700;
-    const started=performance.now();
-    const tick=(now)=>{
-      const progress=Math.min(1,(now-started)/duration);
-      const eased=1-Math.pow(1-progress,3);
-      setDisplay(Math.round(value*eased));
-      if(progress<1) frame=requestAnimationFrame(tick);
-    };
-    frame=requestAnimationFrame(tick);
-    return()=>cancelAnimationFrame(frame);
-  },[value]);
-  return <>{display}{suffix}</>;
-}
-
-function ProfileStats({lang,experienceCount}){
-  const metrics=[
-    {value:engineeringProjectTotal,suffix:"+",label:lang==="fr"?"Projets d’ingénierie":"Engineering projects"},
-    {value:Object.keys(researchPublications).length,suffix:"",label:lang==="fr"?"Publications de recherche":"Research publications"},
-    {value:experienceCount,suffix:"",label:lang==="fr"?"Expériences d’ingénierie":"Engineering experiences"}
-  ];
-  return <dl className="profileStats">{metrics.map(metric=><div className="profileStat" key={metric.label}><dt><AnimatedCount value={metric.value} suffix={metric.suffix}/></dt><dd>{metric.label}</dd></div>)}</dl>
-}
-
-
-function PremiumSection({id,no,title,kicker,subtitle,children}){return <section id={id} className="pv-section"><div className="pv-section-head"><div><div className="pv-mono pv-muted bd-section-kicker">{no} / {kicker}<SectionSignal index={Number(no)-1}/></div><h2>{title}</h2></div><p>{subtitle}</p></div>{children}</section>}
-function VoltageControlVisual({fr,disabled}){
- const [introFinished,setIntroFinished]=useState(false);
- useEffect(()=>{
-  const root=document.documentElement;
-  const sync=()=>{if(root.dataset.bdIntro!=="1")setIntroFinished(true)};
-  const observer=new MutationObserver(sync);
-  observer.observe(root,{attributes:true,attributeFilter:["data-bd-intro"]});
-  sync();
-  return()=>observer.disconnect();
- },[]);
- const active=introFinished&&!disabled;
- // A visual walkthrough, not a simulated waveform or real control timing.
- const highlight=(d,key,delay,duration,color)=><motion.path key={key} d={d} fill="none" stroke={color} strokeWidth="2.8" strokeLinecap="round" pointerEvents="none" initial={{pathLength:0,opacity:0}} animate={{pathLength:[0,1,1],opacity:[0,.9,0]}} transition={{duration,delay,times:[0,.68,1],ease:"easeInOut",repeat:Infinity,repeatType:"loop",repeatDelay:3.2-duration}}/>;
- const signal=(d,key,delay)=><g key={key}><path d={d} fill="none" stroke="#276553" strokeWidth="1.5" strokeDasharray="5 4" markerEnd="url(#pv-signal-arrow)"/>{active&&highlight(d,key,delay,1.25,"#276553")}</g>;
- const power=(d,key,delay)=><g key={key}><path d={d} fill="none" stroke="#263b33" strokeWidth="2" markerEnd="url(#pv-energy-arrow)"/>{active&&highlight(d,key,delay,1.1,"#64796e")}</g>;
- return <figure className="pv-panel pv-system-panel pv-voltage-panel"><div className="pv-panel-head pv-mono"><span>{fr?"Régulation de tension DC":"DC voltage regulation"}</span><span>{fr?"01 / PRINCIPE":"01 / CONCEPT"}</span></div>
- <svg className="pv-voltage-svg" viewBox="0 0 480 314" role="img" aria-label={fr?"Exemple fonctionnel : une source DC alimente un convertisseur abaisseur et une charge. La mesure de tension de sortie est comparée à la consigne dans le correcteur PI. La tension d’entrée mesurée fournit une compensation anticipatrice. La modulation PWM pilote le convertisseur.":"Functional example: a DC source supplies a buck converter and a load. The PI controller compares measured output voltage with the reference. Measured input voltage provides feedforward compensation. PWM drives the converter."}>
- <defs><pattern id="pv-v-grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".65" fill="#cdd8d1"/></pattern><marker id="pv-energy-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 8 4 0 8" fill="#263b33"/></marker><marker id="pv-signal-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 8 4 0 8" fill="#276553"/></marker></defs>
- <rect width="480" height="314" fill="url(#pv-v-grid)" opacity=".5"/>
- <text x="16" y="30" fontSize="10" letterSpacing="1.2" fill="#52665d">{fr?"CHAÎNE DE PUISSANCE":"POWER PATH"}</text>
- {power("M116 96H174","source-power",.1)}{power("M306 96H366","load-power",.35)}
- <g><rect x="16" y="57" width="100" height="78" rx="3" fill="white" stroke="#bac8c0"/><path d="M47 84H61M54 77V91M73 84H87" fill="none" stroke="#33443c" strokeWidth="1.7"/><text x="66" y="116" textAnchor="middle" className="pv-v-node">{fr?"Source DC":"DC source"}</text></g>
- <g><rect x="174" y="57" width="132" height="78" rx="3" fill="white" stroke="#bac8c0"/><path d="M214 77H266V99H214ZM214 99L266 77M223 84H235M229 90H235M247 92H259" fill="none" stroke="#33443c" strokeWidth="1.5"/><text x="240" y="116" textAnchor="middle" className="pv-v-node">{fr?"Convertisseur buck":"Buck converter"}</text></g>
- <g><rect x="366" y="57" width="98" height="78" rx="3" fill="white" stroke="#bac8c0"/><path d="M397 88H403L407 81L414 95L421 81L428 95L433 88H438" fill="none" stroke="#33443c" strokeWidth="1.7"/><text x="415" y="116" textAnchor="middle" className="pv-v-node">{fr?"Charge DC":"DC load"}</text></g>
- <circle cx="145" cy="96" r="3" fill="#276553"/><circle cx="336" cy="96" r="3" fill="#276553"/>
- <text x="145" y="83" textAnchor="middle" className="pv-v-var">vᵢₙ</text><text x="336" y="83" textAnchor="middle" className="pv-v-var">vₒ</text>
- {signal("M145 99V224H174","in",.85)}{signal("M336 99V248H306","out",.85)}{signal("M36 264H174","ref",.85)}{signal("M240 208V135","pwm",2.1)}
- <text x="134" y="170" textAnchor="end" className="pv-v-label">vᵢₙ,ₘ</text><text x="134" y="185" textAnchor="end" className="pv-v-small">{fr?"Anticipation":"Feedforward"}</text>
- <text x="346" y="170" className="pv-v-label">vₒ,ₘ</text><text x="346" y="185" className="pv-v-small">{fr?"Mesure":"Feedback"}</text>
- <text x="45" y="253" className="pv-v-label">v*</text><text x="45" y="283" className="pv-v-small">{fr?"Consigne":"Reference"}</text><text x="251" y="173" className="pv-v-small">PWM</text>
- <rect x="174" y="208" width="132" height="82" rx="3" fill="#edf3ef" stroke="#829e8d"/><text x="240" y="228" textAnchor="middle" className="pv-v-node">{fr?"Correcteur PI":"PI controller"}</text><text x="240" y="249" textAnchor="middle" className="pv-v-var">e = v* − vₒ,ₘ</text><text x="240" y="272" textAnchor="middle" className="pv-v-small">+ {fr?"anticipation & PWM":"feedforward & PWM"}</text>
- </svg><figcaption className="pv-panel-foot pv-mono"><span><i className="pv-system-legend"/> {fr?"Puissance":"Power path"}</span><span><i className="pv-system-legend pv-system-dashed"/> {fr?"Signaux":"Signals"}</span><a href="https://www.mathworks.com/help/mcb/ug/desing-and-simulate-nonisolated-converter-control.html" target="_blank" rel="noreferrer">{fr?"Référence":"Reference"} <UIIcon name="external"/></a></figcaption><div className="pv-voltage-motion-note"><span>{fr?"Animation illustrative, hors échelle temporelle":"Illustrative animation · not to time scale"}</span></div></figure>;
-}
-
+function PremiumSection({id,no,title,kicker,subtitle,children}){return <section id={id} className="pv-section"><div className="pv-section-head"><div><div className="pv-mono pv-muted bd-section-kicker">{kicker}</div><h2>{title}</h2></div><p>{subtitle}</p></div>{children}</section>}
 function AeroVoltSynoptic({fr}){
  const L=fr?["Stockage 900 V","Contacteur / protection","Distribution HVDC","Propulsion A","Propulsion B","DC/DC HT → 28 V","Distribution 28 V","Réserve régulée","Cockpit","Zone avant","Batterie locale A","Batterie locale B"]:["900 V battery storage","Contactor / protection","HVDC distribution","Propulsion A","Propulsion B","HV / 28 V DC/DC","28 V distribution","Regulated reserve","Cockpit","Forward zone","Local battery A","Local battery B"];
  const nodes=[[240,15,200,42,L[0]],[240,78,200,39,L[1]],[240,138,200,43,L[2]],[20,206,164,42,L[3]],[496,206,164,42,L[4]],[240,206,200,42,L[5]],[240,272,200,42,L[6]],[20,272,164,42,L[7]],[136,340,168,42,L[8]],[376,340,168,42,L[9]],[20,405,164,38,L[10]],[496,405,164,38,L[11]]];
- return <figure className="bd3-schematic"><div className="bd3-diagram-head"><span>AEROVOLT / EL-01</span><span>{fr?"ARCHITECTURE DC":"DC ARCHITECTURE"}</span></div><svg viewBox="0 0 680 460" role="img" aria-label={fr?"Synoptique fonctionnel du réseau électrique intégré AeroVolt":"Functional overview of the integrated AeroVolt electrical network"}><defs><pattern id="bd3-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#e9e9e9" strokeWidth=".7"/></pattern><marker id="bd3-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#0016d7"/></marker></defs><rect width="680" height="460" fill="url(#bd3-grid)"/><g fill="none" stroke="#0016d7" strokeWidth="2" strokeLinejoin="round" markerEnd="url(#bd3-arrow)"><path d="M340 57V78"/><path d="M340 117V138"/><path d="M340 181V194H102V206"/><path d="M340 194H578V206"/><path d="M340 194V206"/><path d="M340 248V272"/><path d="M340 314V327H220V340"/><path d="M340 327H460V340"/></g><g fill="none" stroke="#0016d7" strokeDasharray="5 5" strokeWidth="1.8" markerEnd="url(#bd3-arrow)"><path d="M184 293H240"/><path d="M184 424H220V382"/><path d="M496 424H460V382"/></g>{nodes.map(([x,y,w,h,l],i)=><g key={i}><rect x={x} y={y} width={w} height={h} rx="4" fill={i===2?"#0016d7":"#fff"} stroke={i===2?"#0016d7":"#d6d6d6"}/><text x={x+w/2} y={y+h/2+5} textAnchor="middle" fontSize="14" fontWeight="600" fill={i===2?"#fff":"#1e1e1e"}>{l}</text></g>)}<circle cx="340" cy="194" r="3.4" fill="#0016d7"/><circle cx="340" cy="327" r="3.4" fill="#0016d7"/></svg><figcaption><span>{fr?"Puissance principale":"Main power"}</span><span>{fr?"Chemin de secours":"Reserve path"}</span></figcaption></figure>
+ return <figure className="bd3-schematic"><div className="bd3-diagram-head"><span>AEROVOLT / EL-01</span><span>{fr?"ARCHITECTURE DC":"DC ARCHITECTURE"}</span></div><svg viewBox="0 0 680 460" role="img" aria-label={fr?"Synoptique fonctionnel du réseau électrique intégré AeroVolt":"Functional overview of the integrated AeroVolt electrical network"}><defs><pattern id="bd3-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#e9e9e9" strokeWidth=".7"/></pattern><marker id="bd3-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#17365d"/></marker></defs><rect width="680" height="460" fill="url(#bd3-grid)"/><g fill="none" stroke="#17365d" strokeWidth="2" strokeLinejoin="round" markerEnd="url(#bd3-arrow)"><path d="M340 57V78"/><path d="M340 117V138"/><path d="M340 181V194H102V206"/><path d="M340 194H578V206"/><path d="M340 194V206"/><path d="M340 248V272"/><path d="M340 314V327H220V340"/><path d="M340 327H460V340"/></g><g fill="none" stroke="#17365d" strokeDasharray="5 5" strokeWidth="1.8" markerEnd="url(#bd3-arrow)"><path d="M184 293H240"/><path d="M184 424H220V382"/><path d="M496 424H460V382"/></g>{nodes.map(([x,y,w,h,l],i)=><g key={i}><rect x={x} y={y} width={w} height={h} rx="4" fill={i===2?"#17365d":"#fff"} stroke={i===2?"#17365d":"#d6d6d6"}/><text x={x+w/2} y={y+h/2+5} textAnchor="middle" fontSize="14" fontWeight="600" fill={i===2?"#fff":"#1e1e1e"}>{l}</text></g>)}<circle cx="340" cy="194" r="3.4" fill="#17365d"/><circle cx="340" cy="327" r="3.4" fill="#17365d"/></svg><figcaption><span>{fr?"Puissance principale":"Main power"}</span><span>{fr?"Chemin de secours":"Reserve path"}</span></figcaption></figure>
 }
 function BD3ProjectCard({p,lang}){
  const fr=lang==="fr";return <a className="bd3-card" href={"/projects/"+p.slug}><div className="bd3-card-visual"><img src={p.slug==="smartsense"?"/project-images/smartsense/assembly-open.webp":p.image} alt="" loading="lazy" decoding="async"/></div><div className="bd3-card-copy"><span className="bd3-mono">{p.field[lang]}</span><h3>{p.slug==="ufls-smartgrid"?"Smart Grid UFLS":p.slug==="circuitflow"?"CircuitFlow":p.title}</h3><p>{p.body[lang]}</p><span className="bd3-textlink">{fr?"Ouvrir le projet":"Open project"} <UIIcon name="external"/></span></div></a>
@@ -280,15 +190,15 @@ function Home({t,lang,setLang,navOpen,setNavOpen,route=""}){
  {sharedCopy[lang].experience.items.map(([role,company,date,description,tags,logoKey,standards,id])=><article className="pv-timeline" key={id} id={id}><div className="pv-mono pv-muted">{date}</div><div><h3>{role}</h3>{description.split("\n\n").map(p=><p key={p}>{p}</p>)}<div className="pv-tags">{tags.split(" · ").slice(0,5).map(tag=><span key={tag}>{tag}</span>)}</div>{logoKey==="menara"&&<a className="pv-link" href="/experience/quadra-asrs">{fr?"Visualiser le système AS/RS":"Visualize the AS/RS system"} <UIIcon name="external"/></a>}</div><div className="pv-location"><img src={experienceLogos[logoKey]} alt={company.split(" · ")[0]+" logo"}/><b>{company}</b></div></article>)}</PremiumSection>}
 {route==="certifications"&&<PremiumSection id="certifications" no="05" title={fr?"Certifications & formations":"Certifications & Training"} kicker={fr?"Formation continue":"Continuous learning"} subtitle={fr?"Attestations et formations validées.":"Verified certificates and completed programmes."}>      <div className="pv-cert-grid">
         {newestFirst().map((cert)=>(
-          <article key={cert.title} className="motionItem" style={{border:"1px solid #c8cdd2",padding:"22px",background:"#fff",display:"flex",flexDirection:"column",gap:12,minHeight:205}}>
-            <span style={{fontSize:11,fontWeight:800,textTransform:"uppercase",letterSpacing:1,color:"#b64b10"}}>{cert.kind==="simulation"?(lang==="fr"?"Simulation professionnelle · Terminée":"Job simulation · Completed"):cert.kind==="language"?(lang==="fr"?"Certification linguistique":"Language certificate"):(lang==="fr"?"Formation terminée":"Completed course")}</span>
-            <h3 style={{fontSize:"clamp(18px, 2vw, 23px)",lineHeight:1.2,margin:0,color:"#171b21"}}>{cert.title}</h3>
-            <p style={{fontSize:13,color:"#505c68",margin:0}}>{cert.issuer} · {lang==="fr"?cert.frDate:cert.date}</p>
-            <div style={{display:"flex",gap:12,flexWrap:"wrap",marginTop:"auto",fontSize:13,fontWeight:700}}>
-              {cert.pdf&&<a href={cert.pdf} download style={{color:"#9b3f09",textDecoration:"underline"}}>{lang==="fr"?"Télécharger le PDF":"Download PDF"}</a>}
-              {cert.verify&&<a href={cert.verify} target="_blank" rel="noopener noreferrer" style={{color:"#273b52",textDecoration:"underline"}}>{lang==="fr"?"Vérifier l’attestation":"Verify credential"}</a>}
-              {!cert.pdf&&!cert.verify&&<span style={{color:"#67717b",fontWeight:500}}>{lang==="fr"?"Justificatif à ajouter":"PDF evidence pending"}</span>}
-              {!cert.pdf&&cert.verify&&<span style={{color:"#67717b",fontWeight:500}}>{lang==="fr"?"PDF à ajouter":"PDF pending"}</span>}
+          <article key={cert.title} className="motionItem bd3-cert-card">
+            <span className="bd3-cert-kind">{cert.kind==="simulation"?(lang==="fr"?"Simulation professionnelle · Terminée":"Job simulation · Completed"):cert.kind==="language"?(lang==="fr"?"Certification linguistique":"Language certificate"):(lang==="fr"?"Formation terminée":"Completed course")}</span>
+            <h3 >{cert.title}</h3>
+            <p >{cert.issuer} · {lang==="fr"?cert.frDate:cert.date}</p>
+            <div className="bd3-cert-links">
+              {cert.pdf&&<a href={cert.pdf} download className="bd3-textlink">{lang==="fr"?"Télécharger le PDF":"Download PDF"}</a>}
+              {cert.verify&&<a href={cert.verify} target="_blank" rel="noopener noreferrer" className="bd3-textlink">{lang==="fr"?"Vérifier l’attestation":"Verify credential"}</a>}
+              {!cert.pdf&&!cert.verify&&<span className="bd3-cert-kind">{lang==="fr"?"Justificatif à ajouter":"PDF evidence pending"}</span>}
+              {!cert.pdf&&cert.verify&&<span className="bd3-cert-kind">{lang==="fr"?"PDF à ajouter":"PDF pending"}</span>}
             </div>
           </article>
         ))}

@@ -42,6 +42,7 @@ export async function generateMetadata({ params }) {
     return {
       title: slugParts.join("/") === "projects/aerovolt" ? "AeroVolt" : (slug ? slug.charAt(0).toUpperCase()+slug.slice(1) : undefined),
       alternates: { canonical: slugParts.length ? "/"+slugParts.join("/") : "/" },
+      ...(slugParts.length ? { openGraph: {type:"website",url:siteUrl+"/"+slugParts.join("/"),title:"Birane Idriss DIAW",description:"Electrical Power and Control Systems Engineering",images:[{url:"/bd-share-v4.png",width:1200,height:630,alt:"Birane Idriss DIAW"}]} } : {}),
     };
   }
 
@@ -56,13 +57,13 @@ export async function generateMetadata({ params }) {
       url: siteUrl + path,
       title: project.title,
       description: project.description,
-      images: [{ url: '/bd-share-v3.png', width: 1200, height: 630, alt: 'BD — Birane Idriss DIAW' }],
+      images: [{ url: '/bd-share-v4.png', width: 1200, height: 630, alt: 'BD — Birane Idriss DIAW' }],
     },
     twitter: {
       card: 'summary_large_image',
       title: project.title,
       description: project.description,
-      images: ['/bd-share-v3.png'],
+      images: ['/bd-share-v4.png'],
     },
   };
 }

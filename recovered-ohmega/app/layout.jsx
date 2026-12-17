@@ -11,11 +11,10 @@ const publicName = 'Birane Idriss DIAW';
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${publicName} — Electrical Power and Control Systems Engineering`,
+    default: publicName,
     template: `%s | ${publicName}`,
   },
-  description:
-    `Engineering portfolio of ${publicName}, Electrical Engineering and Intelligent Systems student at EMSI: electrical power systems, advanced control, power electronics, electrification, industrial automation and applied AI.`,
+  description: 'Electrical Power and Control Systems Engineering',
   authors: [{ name: 'Birane Idriss DIAW', url: siteUrl }],
   creator: 'Birane Idriss DIAW',
   publisher: 'Birane Idriss DIAW',
@@ -26,20 +25,20 @@ export const metadata = {
     type: 'website',
     url: siteUrl,
     siteName: publicName,
-    title: 'Birane Idriss DIAW — Engineering Portfolio',
+    title: publicName,
     description: 'Electrical Power and Control Systems Engineering',
-    images: [{ url: '/bd-share-v3.png', width: 1200, height: 630, alt: 'Birane Idriss DIAW — Electrical Power and Control Systems Engineering' }],
+    images: [{ url: '/bd-share-v4.png', width: 1200, height: 630, alt: 'Birane Idriss DIAW — Electrical Power and Control Systems Engineering' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Birane Idriss DIAW — Engineering Portfolio',
+    title: publicName,
     description: 'Electrical Power and Control Systems Engineering',
-    images: ['/bd-share-v3.png'],
+    images: ['/bd-share-v4.png'],
   },
   icons: {
-    icon: [{url:'/bd-icon-v2.png',type:'image/png',sizes:'48x48'},{url:'/bd-mark-v2.svg',type:'image/svg+xml'}],
-    shortcut: '/favicon.ico',
-    apple: [{url:'/apple-touch-icon.png?v=bd2',sizes:'180x180',type:'image/png'}],
+    icon: [{url:'/bd-icon-v2.png?v=navy',type:'image/png',sizes:'48x48'},{url:'/bd-mark-blue.svg?v=navy',type:'image/svg+xml'}],
+    shortcut: '/favicon.ico?v=navy',
+    apple: [{url:'/apple-touch-icon.png?v=navy',sizes:'180x180',type:'image/png'}],
   },
   robots: {
     index: true,
