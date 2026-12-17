@@ -481,3 +481,6 @@ html[data-bd-intro="1"] .bd3-intro path:nth-child(2){animation-delay:.66s;animat
 .pv-root.bd3-site .engagementLinks a{color:#17365d!important}
 .bd3-site .bd3-hero h1{overflow-wrap:normal;font-size:clamp(36px,6.5vw,72px)}
 @media(max-width:380px){.bd3-site .bd3-hero h1{font-size:36px}.bd3-metrics strong{font-size:32px!important}.bd3-metrics a>span:not(.bd3-metric-arrow){overflow-wrap:anywhere}}
+
+/* Compact factual publisher note, below publication venue. */
+.pv-root.bd3-site .bd3-journal-note{display:block!important;font:400 13px/1.6 Inter,Arial,sans-serif!important;color:#6b6b6b!important;margin:8px 0 12px!important;max-width:760px;letter-spacing:normal!important;text-transform:none!important}.pv-root.bd3-site .bd3-journal-note a{color:#17365d!important;font-weight:500;text-decoration:underline;text-underline-offset:3px}.bd3-journal-note .bd-ui-icon{width:12px;height:12px}

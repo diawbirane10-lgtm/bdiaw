@@ -30,6 +30,7 @@ const researchAbstracts={
 const researchPublications={
   "synthetic-inertia-hvdc-wind-bess":{
     key:"iet",
+    publicationDate:null,
     type:{en:"Book chapter",fr:"Chapitre d’ouvrage"},
     status:{en:"Accepted for publication · Forthcoming",fr:"Accepté pour publication · À paraître"},
     title:"Risk-Aware Co-Design of Synthetic Inertia and Battery Support for HVDC-Connected Wind Power Plants under Grid and Wind Uncertainty",
@@ -42,6 +43,9 @@ const researchPublications={
   },
   "grid-forming-vsm-hvdc-bess":{
     key:"juri",
+    publicationDate:"2026-12-16",
+    journalNote:{en:"An international peer-reviewed journal dedicated to undergraduate research. Manuscripts undergo editorial screening and double-anonymized peer review by at least two independent experts before a final editorial decision.",fr:"Revue internationale à comité de lecture consacrée à la recherche des étudiants de premier cycle. Les manuscrits font l’objet d’un examen éditorial puis d’une évaluation en double anonymat par au moins deux experts indépendants avant la décision éditoriale finale."},
+    reviewPolicy:"https://www.journalssystem.com/juri/Peer-Review-Process%2C5292.html",
     type:{en:"Journal article",fr:"Article de revue"},
     status:{en:"Published · December 16, 2026 · Crossref registered",fr:"Publié · 16 décembre 2026 · Enregistré auprès de Crossref"},
     title:"Grid-Forming Virtual Synchronous Machine Control with Battery Storage for Frequency Stability in Multiterminal High-Voltage Direct-Current Systems",
@@ -185,7 +189,7 @@ function Home({t,lang,setLang,navOpen,setNavOpen,route=""}){
    </div>
  </div></div></section>}
  {route==="research"&&<PremiumSection id="research" no="03" title={fr?"Recherche":"Research"} kicker={fr?"Publications sélectionnées":"Selected publications"} subtitle={fr?"Travaux de recherche publiés et acceptés pour publication.":"Published research and works accepted for publication."}>
- {Object.entries(researchPublications).map(([slug,p])=><article key={slug} className="pv-research-row"><a href={p.publisherUrl} className="pv-pubmark" target="_blank" rel="noreferrer"><img src={p.logo} alt={p.logoAlt}/></a><div><div className="pv-mono pv-muted">{p.type[lang]} · {p.status[lang]}</div><h3>{p.title}</h3><p>{p.venue[lang]}</p><div className="pv-pub-links"><a className="pv-link" href={"/research/"+slug}>{fr?"Voir le résumé":"View abstract"} <UIIcon name="external"/></a><a className="pv-link" href={p.publisherUrl} target="_blank" rel="noreferrer">{fr?"Éditeur":"Publisher"} <UIIcon name="external"/></a>{p.doi&&<a className="pv-link" href={p.doiUrl} target="_blank" rel="noreferrer">DOI: {p.doi} <UIIcon name="external"/></a>}<a className="pv-link" href={orcid} target="_blank" rel="noreferrer">ORCID <UIIcon name="external"/></a></div></div></article>)}</PremiumSection>}
+ {Object.entries(researchPublications).sort(([,a],[,b])=>(b.publicationDate||"").localeCompare(a.publicationDate||"")).map(([slug,p])=><article key={slug} className="pv-research-row"><a href={p.publisherUrl} className="pv-pubmark" target="_blank" rel="noreferrer"><img src={p.logo} alt={p.logoAlt}/></a><div><div className="pv-mono pv-muted">{p.type[lang]} · {p.status[lang]}</div><h3>{p.title}</h3><p>{p.venue[lang]}</p>{p.journalNote&&<p className="bd3-journal-note">{p.journalNote[lang]} <a href={p.reviewPolicy} target="_blank" rel="noreferrer">{fr?"Politique d’évaluation":"Peer Review Policy"} <UIIcon name="external"/></a></p>}<div className="pv-pub-links"><a className="pv-link" href={"/research/"+slug}>{fr?"Voir le résumé":"View abstract"} <UIIcon name="external"/></a><a className="pv-link" href={p.publisherUrl} target="_blank" rel="noreferrer">{fr?"Éditeur":"Publisher"} <UIIcon name="external"/></a>{p.doi&&<a className="pv-link" href={p.doiUrl} target="_blank" rel="noreferrer">DOI: {p.doi} <UIIcon name="external"/></a>}<a className="pv-link" href={orcid} target="_blank" rel="noreferrer">ORCID <UIIcon name="external"/></a></div></div></article>)}</PremiumSection>}
 {route==="experience"&&<PremiumSection id="experience" no="04" title={fr?"Expérience":"Experience"} kicker={fr?"Expérience professionnelle":"Engineering experience"} subtitle={t.experience.heading}>
  {sharedCopy[lang].experience.items.map(([role,company,date,description,tags,logoKey,standards,id])=><article className="pv-timeline" key={id} id={id}><div className="pv-mono pv-muted">{date}</div><div><h3>{role}</h3>{description.split("\n\n").map(p=><p key={p}>{p}</p>)}<div className="pv-tags">{tags.split(" · ").slice(0,5).map(tag=><span key={tag}>{tag}</span>)}</div>{logoKey==="menara"&&<a className="pv-link" href="/experience/quadra-asrs">{fr?"Visualiser le système AS/RS":"Visualize the AS/RS system"} <UIIcon name="external"/></a>}</div><div className="pv-location"><img src={experienceLogos[logoKey]} alt={company.split(" · ")[0]+" logo"}/><b>{company}</b></div></article>)}</PremiumSection>}
 {route==="certifications"&&<PremiumSection id="certifications" no="05" title={fr?"Certifications & formations":"Certifications & Training"} kicker={fr?"Formation continue":"Continuous learning"} subtitle={fr?"Attestations et formations validées.":"Verified certificates and completed programmes."}>      <div className="pv-cert-grid">
@@ -215,7 +219,7 @@ function ResearchDetail({publication,lang}){return <>
     <ExtLink href="/research"><UIIcon name="left"/> {lang==="fr"?"Retour à la recherche":"Back to Research"}</ExtLink>
     <p>{publication.type[lang]} · {publication.status[lang]}</p>
     <h1>{publication.title}</h1>
-    <h2>{publication.venue[lang]}</h2>
+    <h2>{publication.venue[lang]}</h2>{publication.journalNote&&<p className="bd3-journal-note">{publication.journalNote[lang]} <a href={publication.reviewPolicy} target="_blank" rel="noreferrer">{lang==="fr"?"Politique d’évaluation":"Peer Review Policy"} <UIIcon name="external"/></a></p>}
     <div className="researchDetailBrand"><img src={publication.logo} alt={publication.logoAlt}/></div>
   </header>
   <ResearchScene kind={publication.key==="iet"?"wind":"multiterminal"} fr={lang==="fr"}/><ResearchMotion kind={publication.key} lang={lang}/>
